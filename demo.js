@@ -17,7 +17,15 @@ el('basic').onclick=()=>select(1);
 el('sdk').textContent='SDK '+evidence.sdk+'  ·  '+Object.keys(evidence.checks).length+' checks passed';
 for (const name of Object.keys(evidence.checks)) {
   const li = document.createElement('li');
-  li.textContent = name.replace(/[A-Z]/g, c=>' '+c.toLowerCase());
+  li.textContent = ({
+    wasmInitialized:'Local ARM module loaded',
+    payAddressValid:'Pay Address validated',
+    publicFieldsMatch:'Decoded public fields matched',
+    payAddressRoundTrip:'Address recovered after encoding',
+    truncatedAddressRejected:'Incomplete address rejected',
+    intentRoundTrip:'Encrypted intent recovered',
+    replayOnly:'Estimate remained a recorded example'
+  })[name];
   el('checks').appendChild(li);
 }
 el('date').textContent='Captured '+evidence.at.slice(0,19).replace('T',' ')+' UTC';
@@ -84,3 +92,48 @@ el('receipt-near').onclick = () => checkReceipt(1);
 el('alter').onclick = () => checkReceipt(selected, true);
 el('reset').onclick = () => checkReceipt(selected);
 checkReceipt(0);
+
+// Inspect only a disposable sample. This check does not resolve ownership.
+function inspectAddress(text, expectedSize) {
+  const alphabet = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+  let value = 0n;
+  for (const character of text) {
+    const digit = alphabet.indexOf(character);
+    if (digit < 0) return {length:0,valid:false};
+    value = value * 58n + BigInt(digit);
+  }
+  const decoded = [];
+  while (value) {
+    decoded.unshift(Number(value & 255n));
+    value >>= 8n;
+  }
+  const bytes = new Uint8Array(text.match(/^1*/)[0].length + decoded.length);
+  bytes.set(decoded,bytes.length-decoded.length);
+  const length = bytes.length;
+  if (length !== expectedSize || length < 4) return {length,valid:false};
+  // Standard CRC-32, stored in the final four bytes in big-endian order.
+  let crc = 0xffffffff;
+  for (const byte of bytes.subarray(0,length-4)) {
+    crc ^= byte;
+    for (let bit=0;bit<8;bit++) crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+  }
+  const checksum = new DataView(bytes.buffer).getUint32(length-4);
+  return {length,valid:((crc^0xffffffff)>>>0)===checksum};
+}
+function showRecipient(shortened) {
+  const record = evidence.receipts[0].record;
+  const original = record.payee.split(':')[1];
+  const address = shortened ? original.slice(0,-3) : original;
+  const {length,valid} = inspectAddress(address,evidence.addressBytes);
+  el('address').textContent = address;
+  el('address-length').textContent = length+' / '+evidence.addressBytes+' bytes';
+  el('address-status').textContent = valid ? 'Valid' : length===evidence.addressBytes ? 'Invalid' : 'Incomplete';
+  el('onboard').classList.toggle('incomplete',!valid);
+  el('address-note').textContent = valid ? 'Length and checksum match.' : 'Stop here. Ask the recipient for the full address.';
+  el('truncate').disabled = shortened;
+  el('restore').disabled = !shortened;
+  el('resource-count').textContent = record.settlementMeta.depositPreview.resourceCount+' mint resources prepared';
+}
+el('truncate').onclick=()=>showRecipient(true);
+el('restore').onclick=()=>showRecipient(false);
+showRecipient(false);
