@@ -1,0 +1,54 @@
+{
+  "utc": "2026-12-27T07:39:36.447Z",
+  "method": "POST",
+  "url": "https://1click.chaindefuser.com/v0/quote",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "request": {
+    "dry": true,
+    "swapType": "EXACT_INPUT",
+    "slippageTolerance": 100,
+    "originAsset": "nep141:bnb-0x55d398326f99059ff775485246999027b3197955.omdep.near",
+    "depositType": "ORIGIN_CHAIN",
+    "destinationAsset": "nep141:eth-0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.omft.near",
+    "amount": "100000000000000000000",
+    "recipientType": "DESTINATION_CHAIN",
+    "refundType": "ORIGIN_CHAIN",
+    "deadline": "2026-12-27T07:49:36.446Z",
+    "recipient": "0x1111111111111111111111111111111111111111",
+    "refundTo": "0x2222222222222222222222222222222222222222"
+  },
+  "status": 201,
+  "elapsedMs": 609,
+  "serverDate": "Sun, 27 Dec 2026 07:39:37 GMT",
+  "responseBytes": 1158,
+  "responseSha256": "72a7c69d8842c8eed79fb6ae4fabb6d3754f747ccefa5e5ac78d263491ff7ede",
+  "depositRoutePresent": false,
+  "response": {
+    "timestamp": "2026-12-27T07:39:36.607Z",
+    "quoteRequest": {
+      "dry": true,
+      "swapType": "EXACT_INPUT",
+      "slippageTolerance": 100,
+      "originAsset": "nep141:bnb-0x55d398326f99059ff775485246999027b3197955.omdep.near",
+      "depositType": "ORIGIN_CHAIN",
+      "destinationAsset": "nep141:eth-0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.omft.near",
+      "amount": "100000000000000000000",
+      "recipientType": "DESTINATION_CHAIN",
+      "refundType": "ORIGIN_CHAIN",
+      "deadline": "2026-12-27T07:49:36.446Z",
+      "recipient": "0x1111111111111111111111111111111111111111",
+      "refundTo": "0x2222222222222222222222222222222222222222"
+    },
+    "quote": {
+      "amountIn": "100000000000000000000",
+      "amountOut": "99609804",
+      "amountInFormatted": "100.0",
+      "amountOutFormatted": "99.609804",
+      "minAmountIn": "100000000000000000000",
+      "minAmountOut": "98613705",
+      "timeEstimate": 42
+    }
+  }
+}
