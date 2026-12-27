@@ -1,0 +1,107 @@
+1
+00:00:00,000 --> 00:00:04,420
+What can you check before paying an invoice?
+
+2
+00:00:04,500 --> 00:00:09,420
+A freelancer sends a client an AnomaPay address
+with an invoice for one USDC.
+
+3
+00:00:09,500 --> 00:00:14,620
+The client needs to know whether the entire
+address survived the copy and paste.
+
+4
+00:00:14,700 --> 00:00:19,920
+Remove the last three characters.
+The decoded address is now two bytes short.
+
+5
+00:00:20,000 --> 00:00:24,920
+The browser flags the incomplete address.
+Ask the freelancer for the original.
+
+6
+00:00:25,000 --> 00:00:31,420
+Restore it. The length and checksum match.
+Confirm the recipient's identity separately.
+
+7
+00:00:31,500 --> 00:00:35,020
+Open the saved results from Anoma SDK 2.0.1.
+
+8
+00:00:35,100 --> 00:00:39,920
+The SDK validated a sample Pay Address
+and recovered an encrypted intent locally.
+
+9
+00:00:40,000 --> 00:00:45,420
+The SDK prepared two mint resources.
+We simulated the shielded pool in memory.
+
+10
+00:00:45,500 --> 00:00:50,720
+No proof job or payment was sent.
+Let's check what the receipt actually proves.
+
+11
+00:00:50,800 --> 00:00:55,920
+The browser hashes the saved clearing record
+and compares it with two receipt fields.
+
+12
+00:00:56,000 --> 00:00:59,020
+What if someone changes the recorded amount?
+
+13
+00:00:59,100 --> 00:01:03,920
+Add one base unit. Only the last digit changes.
+
+14
+00:01:04,000 --> 00:01:09,520
+The new hash differs from the stored one.
+The check fails.
+
+15
+00:01:09,600 --> 00:01:14,820
+Reset the amount. The match returns.
+
+16
+00:01:14,900 --> 00:01:19,920
+This page checks one digest. The local app runs
+25 checks on each sample receipt.
+
+17
+00:01:20,000 --> 00:01:23,920
+Even a perfect match cannot establish settlement.
+
+18
+00:01:24,000 --> 00:01:29,620
+A separate NEAR example shows an expired
+public estimate for a 100 USDT swap.
+
+19
+00:01:29,700 --> 00:01:35,920
+Choose Confidential. The provider required sign-in
+and returned HTTP 401 without a quote.
+
+20
+00:01:36,000 --> 00:01:42,420
+The provider still saw the route, amount
+and sample addresses. We stopped there.
+
+21
+00:01:42,500 --> 00:01:48,320
+Back to the AnomaPay invoice.
+The receipt describes a simulated transfer.
+
+22
+00:01:48,400 --> 00:01:55,320
+The invoice stays on HOLD until there is
+independent evidence of payment.
+
+23
+00:01:55,400 --> 00:01:59,920
+Try the address and receipt checks without a wallet.
