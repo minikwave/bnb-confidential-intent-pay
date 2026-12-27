@@ -1,0 +1,116 @@
+# Confidential Intent Pay · AnomaPay + NEAR
+
+**[Launch interactive demo ↗](https://minikwave.github.io/bnb-confidential-intent-pay/)** · [Source for this demo](replay/)
+
+A freelancer wants to verify an invoice without exposing a wallet or sending funds. This demo turns the invoice into a payment intent, tests two possible routes, and produces a receipt that anyone can check locally. **Both receipts stay on HOLD.** A valid digest confirms that the sample terms and recorded outcome agree. It cannot establish payment.
+
+Compare the recorded NEAR responses, then choose a synthetic receipt and change its amount by one base unit. The browser checks one SHA-256 digest against two stored fields. Both receipts stay on HOLD. Run the local app for all 25 checks per receipt.
+
+[Two-minute demo](DEMO.md) · [Open the recorded comparison](replay/index.html) · [Partner checklist](PARTNER-JWT.md) · [Architecture](docs/ARCHITECTURE.md)
+
+## Run the app
+
+Use Node.js 22.14+ and npm. Run the commands at the project root. No wallet, API credentials or funded account is required. Open [the local app](http://127.0.0.1:5173/) after starting the demo.
+
+```bash
+npm ci --ignore-scripts --no-audit --no-fund
+npm test
+npm run guard
+npm run dry-run
+npm run verify -- out/receipt-anomapay.json
+npm run verify -- out/receipt-near.json
+npm run demo
+```
+
+Choose **AnomaPay**, select **Create intent & pay (dry run)**, then **Verify digests**. Repeat with **NEAR Confidential Intents**. The first flow builds an SDK payload locally and simulates a pool transfer. The second validates a private quote request locally and stops at `auth-required`. The server ignores partner credentials for both demo flows.
+
+For an offline comparison, open the cloned `replay/index.html` directly. Toggle **Standard** and **Confidential**, then open **Inspect recorded request**. This separate lesson uses a second route and archived responses. Run `npm run replay` to rebuild it from reviewed evidence. The original app under `demo/` requires the local server.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  I["Invoice · recipient, asset, amount, expiry"] --> C["Intent hash and commitment"]
+  C --> A["AnomaPay SDK 2.0.1 · local ARM preview"]
+  A --> P["Simulated shield and transfer"]
+  C --> B["1Click dry quote schema · BSC to Arbitrum"]
+  B --> G["Auth required · no confidential quote"]
+  P --> R["Unsigned draft receipt · HOLD"]
+  G --> R
+  R --> V["Verify 25 consistency checks"]
+  L["Read-only probes · synthetic addresses"] --> S["Archived public estimate and authentication responses"]
+  S --> U["Offline replay"]
+```
+
+### Local and simulated work
+
+| Area | What runs | What remains outside this demo |
+|---|---|---|
+| AnomaPay | Real SDK keyrings, Pay Address validation, ARM mint resources and action-tree witness. A fresh unfunded signer creates a local Permit2 typed-data signature | No wallet connection, approval, proof job, deposit or chain transaction |
+| Pool | In-memory `DryRunShieldedPool` with `sim:anomapay:*` identifiers | No live shielded transfer or real balance |
+| NEAR | Offline asset and request validation. The adapter tests use mock transports. Separate public API probes are archived below | No user session, partner-authenticated quote, deposit, settlement or silent public fallback |
+| Receipts | [AnomaPay](evidence/receipt-anomapay.json) and [NEAR](evidence/receipt-near.json) each passed 25 local checks. The verdict is HOLD and each draft is unsigned | No independent attestation, settled funds or on-chain proof |
+| Extra SDK lesson | `npm run local` checks a disposable Pay Address and encrypts and reopens a sample invoice using a saved estimate | The example does not route a Pay Address into a 1Click recipient field |
+
+The original [35 tests](evidence/original.tap) passed before integration. The [combined 45 tests](evidence/tests.tap) cover the original scenarios plus eight verification checks and two integration checks. The refreshed suite uses ephemeral test inputs and expects the reviewed Heliax public reference. Legacy fallback has a separate test. Test-only simulated passkey PRF data and synthetic EVM addresses never represent a customer. Never fund any demo address. The serialized reports omit the raw resource payload, witness signature, seeds and private keys. The sample receipt contains terms and public identifiers in clear text. Only share synthetic examples.
+
+## Read-only API evidence · 27 December 2026 UTC
+
+| Route or check | Recorded result | Interpretation |
+|---|---|---|
+| [MVP route](evidence/live-probes.json) | 235 tokens. Public `dry: true` returned 201 for 1 BSC USDC → 0.994398 Arbitrum USDC. Basic and advanced each returned 401 | All three requests used synthetic addresses and no JWT. No confidential quote was returned |
+| [AnomaPay configuration](evidence/heliax-bsc.json) | Exact original path returned 200. Five enabled production networks, BSC 56 with 35 tokens and no chain 97 | Two token addresses and precisions, both forwarders and the protocol adapter match. The transfer logic reference differs from the legacy constant |
+| [Backend health](evidence/heliax.json) | HTTP 200, backend version 2.8.1. Root returned 404 | Health only |
+| [BSC testnet](evidence/bsc-testnet.json) | Chain 97, [block 150880014](https://testnet.bscscan.com/block/150880014) | Independent RPC reads only |
+| [Secondary standard](evidence/quote-standard.json) and [basic](evidence/quote-basic.json) | 100 BSC USDT → 99.609804 Ethereum USDC in 609 ms. Basic returned 401 in 269 ms | Same request with one added confidentiality field. See the [token snapshot](evidence/tokens.json) |
+| [Offline SDK](evidence/sdk-local.json) | Seven checks passed including WASM initialization and sample invoice round trip | Included in the test suite |
+
+These estimates have expired. The captured 401 requested **user authentication**. A partner JWT identifies the integration. Whether partner authorization alone can unlock this route remains unverified. The [checklist](PARTNER-JWT.md) separates both credentials.
+
+Run `npm run probe:live` for the original route and `npm run config:check` to compare the public BSC configuration against the reviewed reference. Results go to `out/`. Run `npm run live` for the secondary route, health and BSC RPC checks in `runs/<UTC>/`. All three commands omit credentials and leave `evidence/` untouched. Captures store selected fields. Response hashes refer to the received bytes before filtering. Prices, asset lists and block heights vary.
+
+## Rechecking the Heliax block
+
+1. On 26 December the original [probe notes](docs/ANOMAPAY-SDK-VERIFIED.md) reported HTTP 451 and a regional restriction message. The same [configuration path](https://pay.v2.prod.heliax.app/configuration/all) returned **200** here on 27 December. The earlier response is consistent with a location-dependent restriction. We cannot establish the precise jurisdiction or policy from those two observations. The reviewed [BSC snapshot](config/bnb.reference.json) now supplies the published transfer logic reference to the offline SDK. No proving route was called.
+2. The [official v2.0.1 example](https://github.com/anoma/anoma-app-sdk/blob/v2.0.1/examples/balance/src/main.ts) also names `pay.prod.heliax.app` and `galileo.prod.heliax.app`. Using the [published health path](https://github.com/anoma/anoma-app-sdk/blob/v0.18.1/src/api/paths.ts), both returned 404. These are historical references. Neither is a verified replacement for v2.
+3. The [published SDK entry point](https://github.com/anoma/anoma-app-sdk/blob/v2.0.1/src/index.ts) exposes `initSdk()`. The installed package does not export `TransferBackendClient`. On Node 22.14 the ARM loader requests a local `file:` URL. [The Node loader](src/lib/sdk-node.mjs) temporarily serves only that installed WASM file and restores `fetch` afterwards. No SDK files are patched.
+4. For an AnomaPay testnet, [ask Heliax](https://docs.anoma.net/build-simple-app) for supported chain IDs, sandbox backend and indexer URLs, Envio configuration, read permissions and asset metadata. No public AnomaPay endpoint for BSC 97 was verified. Check the approved API version and its read-only health method, independently verify [BSC chain ID 97](https://docs.bnbchain.org/bnb-smart-chain/developers/wallet-configuration/), and compare supported test assets before using any sandbox fixture. Stop on mismatch or missing support. No discovery keys, approvals, proofs, mints, deposits, transfers or withdrawals are sent by this kit.
+
+
+## Privacy and track fit
+
+In a cross-chain swap, the deposit and payout remain public transactions. Similar timestamps and amounts can allow observers to link them. The quote provider sees the assets, amount and synthetic addresses. The offline demo does not submit an invoice to any provider. See the [privacy model](docs/PRIVACY-MODEL.md), [NEAR disclosure](docs/NEAR-CONFIDENTIAL.md) and [official confidential swaps guide](https://docs.near-intents.org/integration/distribution-channels/1click-api/quickstart/confidential-swaps).
+
+The [AnomaPay onboarding track](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) fits a working SDK rehearsal. A NEAR Confidential Intents entry still needs a working confidential user flow. Review the [remaining checks](docs/E2E-CHECKLIST.md) before publication.
+
+## ERC-XXXX linkage (BWL standards work)
+
+The receipt follows BWL's [ERC-XXXX v2 draft summary](docs/PRIOR_WORK.md)
+(Verifiable Abstention and Evidence Binding, 2026-12-25, local draft):
+
+| ERC-XXXX field | Value in this receipt |
+|---|---|
+| `criteriaHash` | `intentHash` = keccak256 of the UTF-8 criteria preimage (the ConfidentialIntent lines) — same rule as the draft's worked example `0x96a042…6ffec` |
+| `deliverableHash` | `clearing_digest` (sha256 over the canonical clearing record) |
+| `evidenceRoot` | keccak256 over the typed settlement references + settlement meta |
+| `requestId` / `attemptId` / `subjectId` | keccak256 of `cip/request/v1|workflow|intentId`, `cip/attempt/v1|clearing_digest`, `cip/subject/v1|intentId` |
+| `verdict` | `HOLD` (6) in dry-run / pending, `PASS` (1) only for a live observed settlement, `FAIL` (2) for a failed one |
+| `reasonCode` | `AWAITING_OBSERVATION` (14) / `OK` (1) / `MISMATCH` (2) |
+| `independence` | `SELF_REPORTED` (1) — the settlement watcher is operator-run; never claimed independent |
+| `typeHash` | `0xb63ce326116ae2433be180da4359ed10402eb1df680d332553f96e63c816ea86` (recomputed and checked in tests) |
+
+The ERC-XXXX object in the receipt is an **unsigned draft** (`signed: false`); EIP-712 signing with
+an evaluator key is a later step.
+
+Settlement handles follow the typed-reference shape discussed on `x402-foundation/x402#4891`
+(`tx_hash | commitment | clearing_digest | psp_reference`): `commitment` carries
+`scheme: "cip/intent-v1"` and a CAIP-2 `network`; `clearing_digest` names `algorithm: "sha256"` and
+the bytes it covers; `tx_hash` is accepted only in lowercase canonical form (no normalisation).
+
+## Prior work and license
+
+See the [prior-work declaration](docs/PRIOR_WORK.md) and [MIT license](LICENSE). The ERC-XXXX reference is a BWL draft.
+
+## Rebuild the hosted demo
+
+From a fresh checkout, run `node scripts/build-pages.mjs` and serve `site/` as static files over HTTPS or localhost. The published `gh-pages` branch contains this output. No API keys, backend or wallet are required.

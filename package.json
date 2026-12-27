@@ -1,0 +1,28 @@
+{
+  "name": "confidential-intent-pay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Confidential Intent Pay — AnomaPay SDK and NEAR quote rehearsal with local HOLD receipts for BNB Chain.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --no-deprecation --test tests/*.test.mjs",
+    "dry-run": "node --no-deprecation src/cli.mjs dry-run",
+    "verify": "node --no-deprecation src/cli.mjs verify",
+    "guard": "node --no-deprecation src/cli.mjs guard",
+    "demo": "node --no-deprecation src/cli.mjs serve",
+    "probe:live": "node --no-deprecation scripts/live-probes.mjs",
+    "local": "node --no-deprecation scripts/local.mjs",
+    "live": "node scripts/live.mjs",
+    "replay": "node replay/build.mjs",
+    "config:check": "node scripts/config-check.mjs"
+  },
+  "dependencies": {
+    "@anomaorg/anoma-app-sdk": "2.0.1",
+    "viem": "^2.53.1",
+    "zod": "^4.1.13"
+  }
+}

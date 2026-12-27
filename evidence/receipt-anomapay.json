@@ -1,0 +1,251 @@
+{
+  "schema": "cip/settlement-receipt/v1",
+  "generatedAt": "2026-12-27T07:56:09.789Z",
+  "mode": "dry-run",
+  "status": "simulated-settled",
+  "simulation": true,
+  "intent": {
+    "version": "cip/1",
+    "intentId": "7b93f03a-ae46-49e4-8633-7409d598d9d9",
+    "createdAt": "2026-12-27T07:56:09.789Z",
+    "expiresAt": "2026-12-27T08:56:09.789Z",
+    "workflow": "anomapay",
+    "payee": {
+      "kind": "anomapay-pay-address",
+      "payAddress": "461xP7zgsNXdb6JD4EFa3q9YC23kuZ5WZJquucqjPjpGkt2qziAYJhrphRSDetXF2yYchfdrv3nz29SccxfgcZuW84wHnDc7axxwfNTq8HYoNj7sMGwg4bXPEWpUwvmUGxidzk1oLxUtmwSBdUaUGXhAPWre9b65aWNh3GXGojYZY5zPYciBTFbF"
+    },
+    "amount": {
+      "quantity": "1000000000000000000",
+      "token": {
+        "symbol": "USDC",
+        "network": "bsc",
+        "contract": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+        "decimals": 18
+      }
+    },
+    "memo": "Acme Studio invoice #42 — design retainer",
+    "criteriaHash": "0x7f92c24a78f31867130ed7a4a5969d5c879b1ac05e7059c6394c7e7cb31619fd",
+    "commitment": "0x33c0127ebc58e16b6c1bf119ed360a6e7cf1607778015b71e2b40f0a7908d8df",
+    "criteriaPreimage": "confidential-intent-pay/criteria/v1\nintentId: 7b93f03a-ae46-49e4-8633-7409d598d9d9\nworkflow: anomapay\npayee: anomapay-pay-address:461xP7zgsNXdb6JD4EFa3q9YC23kuZ5WZJquucqjPjpGkt2qziAYJhrphRSDetXF2yYchfdrv3nz29SccxfgcZuW84wHnDc7axxwfNTq8HYoNj7sMGwg4bXPEWpUwvmUGxidzk1oLxUtmwSBdUaUGXhAPWre9b65aWNh3GXGojYZY5zPYciBTFbF\namount: 1000000000000000000 USDC on bsc (0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d, decimals 18)\nexpiresAt: 2026-12-27T08:56:09.789Z\nroute: anomapay-shielded-pool (bsc)\nmemo: Acme Studio invoice #42 — design retainer"
+  },
+  "settlement": {
+    "workflow": "anomapay",
+    "network": "eip155:56",
+    "settledAt": "2026-12-27T07:56:09.789Z",
+    "references": [
+      {
+        "type": "commitment",
+        "scheme": "cip/intent-v1",
+        "network": "eip155:56",
+        "value": "0x33c0127ebc58e16b6c1bf119ed360a6e7cf1607778015b71e2b40f0a7908d8df"
+      }
+    ],
+    "clearingRecord": {
+      "schema": "cip/clearing-record/v1",
+      "mode": "dry-run",
+      "status": "simulated-settled",
+      "workflow": "anomapay",
+      "network": "eip155:56",
+      "intentId": "7b93f03a-ae46-49e4-8633-7409d598d9d9",
+      "criteriaHash": "0x7f92c24a78f31867130ed7a4a5969d5c879b1ac05e7059c6394c7e7cb31619fd",
+      "commitment": "0x33c0127ebc58e16b6c1bf119ed360a6e7cf1607778015b71e2b40f0a7908d8df",
+      "payee": "anomapay-pay-address:461xP7zgsNXdb6JD4EFa3q9YC23kuZ5WZJquucqjPjpGkt2qziAYJhrphRSDetXF2yYchfdrv3nz29SccxfgcZuW84wHnDc7axxwfNTq8HYoNj7sMGwg4bXPEWpUwvmUGxidzk1oLxUtmwSBdUaUGXhAPWre9b65aWNh3GXGojYZY5zPYciBTFbF",
+      "token": {
+        "symbol": "USDC",
+        "network": "bsc",
+        "contract": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+        "decimals": 18
+      },
+      "quantity": "1000000000000000000",
+      "destination": null,
+      "settledAt": "2026-12-27T07:56:09.789Z",
+      "references": [
+        {
+          "type": "commitment",
+          "scheme": "cip/intent-v1",
+          "network": "eip155:56",
+          "value": "0x33c0127ebc58e16b6c1bf119ed360a6e7cf1607778015b71e2b40f0a7908d8df"
+        }
+      ],
+      "settlementMeta": {
+        "provider": "cip-dryrun-shielded-pool",
+        "simulated": true,
+        "sdk": "@anomaorg/anoma-app-sdk@2.0.1",
+        "verifyingKeySource": "backend network configuration (transferLogicVerifyingKey)",
+        "depositPreview": {
+          "kind": "anoma-mint-parameters (dry-run preview, NOT submitted)",
+          "submitted": false,
+          "actionTreeRoot": "0xec4e1ba7437d85e38e01fe14cbcf3e501f561df47d600c2ef1d593e608a2fa3b",
+          "actionTreeRootHex": "0xec4e1ba7437d85e38e01fe14cbcf3e501f561df47d600c2ef1d593e608a2fa3b",
+          "parameterDigest": "0x8312dd563eccac2a8b315e8dcb4662fbb951c1f700080658ae28ed1a81a70c2f",
+          "resourceCount": 2,
+          "permit2": {
+            "domain": {
+              "name": "Permit2",
+              "chainId": 56,
+              "verifyingContract": "0x000000000022D473030F116dDEE9F6B43aC78BA3"
+            },
+            "primaryType": "PermitWitnessTransferFrom",
+            "message": {
+              "permitted": {
+                "token": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+                "amount": "1000000000000000000"
+              },
+              "spender": "0x4902fDf89CaA9F5957892367FE6ef2fa65Daa607",
+              "nonce": "95687603246092413613628015037720012991098978782124136113320353781575931876714",
+              "deadline": 1798359969,
+              "witness": {
+                "actionTreeRoot": "0xec4e1ba7437d85e38e01fe14cbcf3e501f561df47d600c2ef1d593e608a2fa3b"
+              }
+            },
+            "signer": "0xd048C6f319E60cE0D84dcD08D777B525D10C6120",
+            "signerNote": "fresh throwaway local key, unfunded; never submitted"
+          }
+        },
+        "payeePayAddressKeys": {
+          "authorityPublicKey": "0x031bececf94d4fb99902a6bd80d995b27a7d3d186c2bda0d5fb63855364768a919",
+          "discoveryPublicKey": "0x031c53fb003d9847a1cec7b63fc93c8a246b6f08da676f0158dc5fb545605f8cca",
+          "encryptionPublicKey": "0x039e95965e38812db7651b607f7962a86c235f8cd438faa4a1663f04b9225b169d",
+          "nullifierKeyCommitment": "0x70a11342dd49a2ff7a6ce3f04f4aa9d33ffc3cbbece3f24ac3fad662eaac4aa1"
+        },
+        "steps": [
+          {
+            "step": "shield",
+            "simulated": true,
+            "id": "sim:anomapay:shield:378881a9908b8748",
+            "account": "3atcPkD1zwGfHSnXyMzpBHH2wnk5k6JheNXFUhVJW12LHwEsJhBEVka914y9ocbtTGSHjdYQQnUGMkxp8e2dugzQPUphU4sgvJvAzKTGUUxGfN8y9fwKUFyzBKoS1KuyabwVSH7AUorUrwntdASP4WLaACTMWA4mEx9hzJhyP7sbtkBEsaAU8inz",
+            "token": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+            "quantity": "1000000000000000000",
+            "actionTreeRoot": "0xec4e1ba7437d85e38e01fe14cbcf3e501f561df47d600c2ef1d593e608a2fa3b",
+            "note": "Simulated deposit. A real deposit is a public EVM transaction (Permit2 -> ERC20 forwarder -> Anoma protocol adapter)."
+          },
+          {
+            "step": "private-transfer",
+            "simulated": true,
+            "id": "sim:anomapay:transfer:9999ab44d5b1b3c3",
+            "from": "3atcPkD1zwGfHSnXyMzpBHH2wnk5k6JheNXFUhVJW12LHwEsJhBEVka914y9ocbtTGSHjdYQQnUGMkxp8e2dugzQPUphU4sgvJvAzKTGUUxGfN8y9fwKUFyzBKoS1KuyabwVSH7AUorUrwntdASP4WLaACTMWA4mEx9hzJhyP7sbtkBEsaAU8inz",
+            "toPayAddress": "461xP7zgsNXdb6JD4EFa3q9YC23kuZ5WZJquucqjPjpGkt2qziAYJhrphRSDetXF2yYchfdrv3nz29SccxfgcZuW84wHnDc7axxwfNTq8HYoNj7sMGwg4bXPEWpUwvmUGxidzk1oLxUtmwSBdUaUGXhAPWre9b65aWNh3GXGojYZY5zPYciBTFbF",
+            "token": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+            "quantity": "1000000000000000000",
+            "intentCommitment": "0x33c0127ebc58e16b6c1bf119ed360a6e7cf1607778015b71e2b40f0a7908d8df",
+            "note": "Simulated shielded transfer. In a real transfer the amount and the parties are not visible on-chain; the backend builds the proof."
+          }
+        ],
+        "balancesAfter": {
+          "payer": "0",
+          "payee": "1000000000000000000"
+        }
+      }
+    },
+    "settlementMeta": {
+      "provider": "cip-dryrun-shielded-pool",
+      "simulated": true,
+      "sdk": "@anomaorg/anoma-app-sdk@2.0.1",
+      "verifyingKeySource": "backend network configuration (transferLogicVerifyingKey)",
+      "depositPreview": {
+        "kind": "anoma-mint-parameters (dry-run preview, NOT submitted)",
+        "submitted": false,
+        "actionTreeRoot": "0xec4e1ba7437d85e38e01fe14cbcf3e501f561df47d600c2ef1d593e608a2fa3b",
+        "actionTreeRootHex": "0xec4e1ba7437d85e38e01fe14cbcf3e501f561df47d600c2ef1d593e608a2fa3b",
+        "parameterDigest": "0x8312dd563eccac2a8b315e8dcb4662fbb951c1f700080658ae28ed1a81a70c2f",
+        "resourceCount": 2,
+        "permit2": {
+          "domain": {
+            "name": "Permit2",
+            "chainId": 56,
+            "verifyingContract": "0x000000000022D473030F116dDEE9F6B43aC78BA3"
+          },
+          "primaryType": "PermitWitnessTransferFrom",
+          "message": {
+            "permitted": {
+              "token": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+              "amount": "1000000000000000000"
+            },
+            "spender": "0x4902fDf89CaA9F5957892367FE6ef2fa65Daa607",
+            "nonce": "95687603246092413613628015037720012991098978782124136113320353781575931876714",
+            "deadline": 1798359969,
+            "witness": {
+              "actionTreeRoot": "0xec4e1ba7437d85e38e01fe14cbcf3e501f561df47d600c2ef1d593e608a2fa3b"
+            }
+          },
+          "signer": "0xd048C6f319E60cE0D84dcD08D777B525D10C6120",
+          "signerNote": "fresh throwaway local key, unfunded; never submitted"
+        }
+      },
+      "payeePayAddressKeys": {
+        "authorityPublicKey": "0x031bececf94d4fb99902a6bd80d995b27a7d3d186c2bda0d5fb63855364768a919",
+        "discoveryPublicKey": "0x031c53fb003d9847a1cec7b63fc93c8a246b6f08da676f0158dc5fb545605f8cca",
+        "encryptionPublicKey": "0x039e95965e38812db7651b607f7962a86c235f8cd438faa4a1663f04b9225b169d",
+        "nullifierKeyCommitment": "0x70a11342dd49a2ff7a6ce3f04f4aa9d33ffc3cbbece3f24ac3fad662eaac4aa1"
+      },
+      "steps": [
+        {
+          "step": "shield",
+          "simulated": true,
+          "id": "sim:anomapay:shield:378881a9908b8748",
+          "account": "3atcPkD1zwGfHSnXyMzpBHH2wnk5k6JheNXFUhVJW12LHwEsJhBEVka914y9ocbtTGSHjdYQQnUGMkxp8e2dugzQPUphU4sgvJvAzKTGUUxGfN8y9fwKUFyzBKoS1KuyabwVSH7AUorUrwntdASP4WLaACTMWA4mEx9hzJhyP7sbtkBEsaAU8inz",
+          "token": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+          "quantity": "1000000000000000000",
+          "actionTreeRoot": "0xec4e1ba7437d85e38e01fe14cbcf3e501f561df47d600c2ef1d593e608a2fa3b",
+          "note": "Simulated deposit. A real deposit is a public EVM transaction (Permit2 -> ERC20 forwarder -> Anoma protocol adapter)."
+        },
+        {
+          "step": "private-transfer",
+          "simulated": true,
+          "id": "sim:anomapay:transfer:9999ab44d5b1b3c3",
+          "from": "3atcPkD1zwGfHSnXyMzpBHH2wnk5k6JheNXFUhVJW12LHwEsJhBEVka914y9ocbtTGSHjdYQQnUGMkxp8e2dugzQPUphU4sgvJvAzKTGUUxGfN8y9fwKUFyzBKoS1KuyabwVSH7AUorUrwntdASP4WLaACTMWA4mEx9hzJhyP7sbtkBEsaAU8inz",
+          "toPayAddress": "461xP7zgsNXdb6JD4EFa3q9YC23kuZ5WZJquucqjPjpGkt2qziAYJhrphRSDetXF2yYchfdrv3nz29SccxfgcZuW84wHnDc7axxwfNTq8HYoNj7sMGwg4bXPEWpUwvmUGxidzk1oLxUtmwSBdUaUGXhAPWre9b65aWNh3GXGojYZY5zPYciBTFbF",
+          "token": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+          "quantity": "1000000000000000000",
+          "intentCommitment": "0x33c0127ebc58e16b6c1bf119ed360a6e7cf1607778015b71e2b40f0a7908d8df",
+          "note": "Simulated shielded transfer. In a real transfer the amount and the parties are not visible on-chain; the backend builds the proof."
+        }
+      ],
+      "balancesAfter": {
+        "payer": "0",
+        "payee": "1000000000000000000"
+      }
+    }
+  },
+  "commitment": "0x33c0127ebc58e16b6c1bf119ed360a6e7cf1607778015b71e2b40f0a7908d8df",
+  "clearingDigest": {
+    "algorithm": "sha256",
+    "covers": "cip/clearing-record/v1 canonical JSON (UTF-8)",
+    "value": "0xe01942a4b9709ba3fb7fc0fff8b29c25be88525e1cdbec04d4e15a0df7a3e173"
+  },
+  "disclosures": [
+    "Shield (deposit) and withdraw (burn) are public EVM transactions on BNB Smart Chain: the wallet address, token, amount and timestamp are visible on-chain.",
+    "The total balance of the AnomaPay shielded pool is public; which tokens a given Pay Address owns is not.",
+    "A transfer inside the shielded pool does not reveal the amount or the parties on-chain; the recipient is named by their Pay Address (four public keys).",
+    "The proving backend receives the transfer payload in order to build the proof and submit the transaction. It is operator-run infrastructure.",
+    "Deposits and withdrawals can sometimes be correlated by timing and amount from outside the pool.",
+    "DRY RUN — nothing here is a chain transaction: no funds move, no proof is submitted, and every settlement identifier is a local simulator label."
+  ],
+  "ercXXXX": {
+    "schema": "erc-xxxx-v2-draft",
+    "standardReference": "deliverables/2026-12-25-ERC-XXXX-v2-게시준비 (BWL, 2026-12-25, local v2 draft)",
+    "signed": false,
+    "typeString": "VerdictReceipt(bytes32 requestId,bytes32 attemptId,address targetContract,bytes32 subjectId,bytes32 deliverableHash,bytes32 criteriaHash,uint8 verdict,uint8 independence,uint8 reasonCode,uint64 observedAt,uint64 validUntil,address evaluator,address client,address provider,bytes32 evidenceRoot,string escalationURI,uint64 reviewDeadline)",
+    "typeHash": "0xb63ce326116ae2433be180da4359ed10402eb1df680d332553f96e63c816ea86",
+    "receipt": {
+      "requestId": "0x290c2cf7d8185c13eb2ffecdcd631b73551c1fe88390ed2935db7d4fe53abaf2",
+      "attemptId": "0x441e78b0cabe8c6cb9e1293c84283eb965906c208f7c2237fe052f4e44bf5165",
+      "targetContract": "0x96F77C57a9fD3C3bD9fa249dEd3D81335BFD053b",
+      "subjectId": "0x4f1f2d189689f4bb505a4972e1bdfd26e3d2c43356130760733d6c5458b67c5b",
+      "deliverableHash": "0xe01942a4b9709ba3fb7fc0fff8b29c25be88525e1cdbec04d4e15a0df7a3e173",
+      "criteriaHash": "0x7f92c24a78f31867130ed7a4a5969d5c879b1ac05e7059c6394c7e7cb31619fd",
+      "verdict": 6,
+      "independence": 1,
+      "reasonCode": 14,
+      "observedAt": 1798358169,
+      "validUntil": 0,
+      "evaluator": "0x0000000000000000000000000000000000000000",
+      "client": "0x0000000000000000000000000000000000000000",
+      "provider": "0x0000000000000000000000000000000000000000",
+      "evidenceRoot": "0xf5e06fa628eb0d44d8a6dbd00b6b2c98e737999c0338d5bafc7b7e0269c2f5b5",
+      "escalationURI": "",
+      "reviewDeadline": 0
+    },
+    "note": "Unsigned draft with a non-action verdict (HOLD). No PASS is emitted without an observed on-chain settlement."
+  }
+}

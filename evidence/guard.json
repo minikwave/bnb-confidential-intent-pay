@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "filesScanned": 61,
+  "claimsCheckedChars": 325825,
+  "forbiddenTermCount": 9,
+  "violations": [],
+  "requiredChecks": [
+    {
+      "name": "disclosure module carries the NEAR §7.1 sentence",
+      "ok": true
+    },
+    {
+      "name": "README carries the NEAR deposit/payout disclosure",
+      "ok": true
+    },
+    {
+      "name": "NEAR doc carries the disclosure",
+      "ok": true
+    },
+    {
+      "name": "demo page carries the dry-run label and the NEAR disclosure",
+      "ok": true
+    },
+    {
+      "name": "no .env file is committed",
+      "ok": true
+    }
+  ]
+}

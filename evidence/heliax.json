@@ -1,0 +1,59 @@
+[
+  {
+    "utc": "2026-12-27T07:39:34.546Z",
+    "method": "GET",
+    "url": "https://pay.v2.prod.heliax.app/",
+    "headers": {},
+    "status": 404,
+    "elapsedMs": 800,
+    "serverDate": "Sun, 27 Dec 2026 07:39:35 GMT",
+    "responseBytes": 38,
+    "responseSha256": "dfce03165a5f1d2676618f80f32c11f542b27c236a495f2619a824d253d2cdfc",
+    "response": {
+      "message": "error processing request"
+    }
+  },
+  {
+    "utc": "2026-12-27T07:39:34.718Z",
+    "method": "GET",
+    "url": "https://pay.v2.prod.heliax.app/health",
+    "headers": {},
+    "status": 200,
+    "elapsedMs": 600,
+    "serverDate": "Sun, 27 Dec 2026 07:39:35 GMT",
+    "responseBytes": 119,
+    "responseSha256": "0ac1b943e0c80cac6ab97706c6d0ac45d7670568d0a76390bf15cc6cf176596e",
+    "response": {
+      "status": "ok",
+      "version": "2.8.1",
+      "commit": "8024fae",
+      "service": "backend",
+      "api_version": "v2",
+      "transactions_enabled": true
+    }
+  },
+  {
+    "utc": "2026-12-27T07:39:34.720Z",
+    "method": "GET",
+    "url": "https://pay.prod.heliax.app/health",
+    "headers": {},
+    "status": 404,
+    "elapsedMs": 629,
+    "serverDate": "Sun, 27 Dec 2026 07:39:35 GMT",
+    "responseBytes": 0,
+    "responseSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "response": {}
+  },
+  {
+    "utc": "2026-12-27T07:39:34.723Z",
+    "method": "GET",
+    "url": "https://galileo.prod.heliax.app/health",
+    "headers": {},
+    "status": 404,
+    "elapsedMs": 657,
+    "serverDate": "Sun, 27 Dec 2026 07:39:35 GMT",
+    "responseBytes": 0,
+    "responseSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "response": {}
+  }
+]

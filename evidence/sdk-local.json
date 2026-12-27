@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-27T07:40:38.215Z",
+  "runtime": "v22.14.0",
+  "sdk": "2.0.1",
+  "armBindings": "2.0.0",
+  "wasmSha256": "277f561fe2674b82ee69254e62dad043d8cab6363ccec2e31acfcd6f84215631",
+  "payAddressBytes": 135,
+  "source": "evidence/quote-standard.json (historical)",
+  "estimate": {
+    "input": "100000000000000000000",
+    "output": "99609804",
+    "status": "estimate-only"
+  },
+  "checks": {
+    "wasmInitialized": true,
+    "payAddressValid": true,
+    "publicFieldsMatch": true,
+    "payAddressRoundTrip": true,
+    "truncatedAddressRejected": true,
+    "intentRoundTrip": true,
+    "replayOnly": true
+  },
+  "transferBackendClientExported": false,
+  "externalRequests": 0,
+  "fundsMoved": false
+}

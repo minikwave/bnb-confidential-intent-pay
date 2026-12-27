@@ -1,0 +1,202 @@
+{
+  "schema": "cip/settlement-receipt/v1",
+  "generatedAt": "2026-12-27T07:56:09.789Z",
+  "mode": "dry-run",
+  "status": "auth-required",
+  "simulation": true,
+  "intent": {
+    "version": "cip/1",
+    "intentId": "e5a57c82-83d0-471d-8823-05488e2934f1",
+    "createdAt": "2026-12-27T07:56:09.789Z",
+    "expiresAt": "2026-12-27T08:56:09.789Z",
+    "workflow": "near-confidential",
+    "payee": {
+      "kind": "evm",
+      "address": "0x2b1006efa6adffcc2d5c0ef63518a6054997b408"
+    },
+    "amount": {
+      "quantity": "1000000000000000000",
+      "token": {
+        "symbol": "USDC",
+        "network": "bsc",
+        "contract": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+        "decimals": 18
+      }
+    },
+    "near": {
+      "confidentiality": "basic",
+      "destination": {
+        "network": "arb",
+        "symbol": "USDC",
+        "contract": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+        "decimals": 6
+      }
+    },
+    "memo": "Cross-chain contractor payout — USDC BSC -> USDC Arbitrum",
+    "criteriaHash": "0xc460d1e9f1896992a4ea140fbd44011840e7dcb7878431844556cb57910b8d34",
+    "commitment": "0x46737994b9a9e6525edaa9c510d9240bfa29a92d68690ef40ad0596810a69ec1",
+    "criteriaPreimage": "confidential-intent-pay/criteria/v1\nintentId: e5a57c82-83d0-471d-8823-05488e2934f1\nworkflow: near-confidential\npayee: evm:0x2b1006efa6adffcc2d5c0ef63518a6054997b408\namount: 1000000000000000000 USDC on bsc (0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d, decimals 18)\nexpiresAt: 2026-12-27T08:56:09.789Z\nroute: confidentiality=basic; destination=arb:USDC:0xaf88d065e77c8cc2239327c5edb3a432268e5831:6\nmemo: Cross-chain contractor payout — USDC BSC -> USDC Arbitrum"
+  },
+  "settlement": {
+    "workflow": "near-confidential",
+    "network": "eip155:56",
+    "settledAt": null,
+    "references": [
+      {
+        "type": "commitment",
+        "scheme": "cip/intent-v1",
+        "network": "eip155:56",
+        "value": "0x46737994b9a9e6525edaa9c510d9240bfa29a92d68690ef40ad0596810a69ec1"
+      }
+    ],
+    "clearingRecord": {
+      "schema": "cip/clearing-record/v1",
+      "mode": "dry-run",
+      "status": "auth-required",
+      "workflow": "near-confidential",
+      "network": "eip155:56",
+      "intentId": "e5a57c82-83d0-471d-8823-05488e2934f1",
+      "criteriaHash": "0xc460d1e9f1896992a4ea140fbd44011840e7dcb7878431844556cb57910b8d34",
+      "commitment": "0x46737994b9a9e6525edaa9c510d9240bfa29a92d68690ef40ad0596810a69ec1",
+      "payee": "evm:0x2b1006efa6adffcc2d5c0ef63518a6054997b408",
+      "token": {
+        "symbol": "USDC",
+        "network": "bsc",
+        "contract": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+        "decimals": 18
+      },
+      "quantity": "1000000000000000000",
+      "destination": {
+        "network": "arb",
+        "symbol": "USDC",
+        "contract": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+        "decimals": 6,
+        "confidentiality": "basic"
+      },
+      "settledAt": null,
+      "references": [
+        {
+          "type": "commitment",
+          "scheme": "cip/intent-v1",
+          "network": "eip155:56",
+          "value": "0x46737994b9a9e6525edaa9c510d9240bfa29a92d68690ef40ad0596810a69ec1"
+        }
+      ],
+      "settlementMeta": {
+        "provider": "near-intents-1click",
+        "simulated": true,
+        "endpoint": "https://1click.chaindefuser.com/v0/quote",
+        "quoteRequest": {
+          "dry": true,
+          "swapType": "EXACT_INPUT",
+          "slippageTolerance": 100,
+          "originAsset": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+          "depositType": "ORIGIN_CHAIN",
+          "destinationAsset": "nep141:arb-0xaf88d065e77c8cc2239327c5edb3a432268e5831.omft.near",
+          "amount": "1000000000000000000",
+          "recipient": "0x2b1006efa6adffcc2d5c0ef63518a6054997b408",
+          "recipientType": "DESTINATION_CHAIN",
+          "refundTo": "0x829d6580349ac63cf6728e96f40b972c6b48cf6f",
+          "refundType": "ORIGIN_CHAIN",
+          "deadline": "2026-12-27T08:01:09.789Z",
+          "confidentiality": "basic"
+        },
+        "quote": null,
+        "auth": {
+          "present": false,
+          "header": "X-API-Key",
+          "envVar": "NEAR_INTENTS_JWT",
+          "requiredFor": [
+            "adapter partner authentication"
+          ],
+          "partnerDashboard": "https://partners.near-intents.org",
+          "note": "Observed HTTP 401 without credentials. A Partner JWT identifies the app. User authentication must be checked separately."
+        },
+        "disclosure": "Confidential swap: the swap settles on the NEAR private shard, while the deposit on the origin chain and the payout on the destination chain remain public transactions. They usually happen close in time and carry similar value, so an observer can often pair them and follow the swap end to end.",
+        "confidentialityMeaning": "Confidential swap (basic): the swap settles on the NEAR private shard. The deposit on the origin chain and the payout on the destination chain remain public transactions; an observer can often pair them by timing and value.",
+        "error": {
+          "code": "AUTH_REQUIRED",
+          "attempted": false,
+          "httpStatus": null,
+          "message": "1Click API requires authentication for confidential quotes (observed HTTP 401: \"User authentication is required for confidential intent quotes\"). A Partner JWT identifies the integration. Confirm user-session requirements separately."
+        }
+      }
+    },
+    "settlementMeta": {
+      "provider": "near-intents-1click",
+      "simulated": true,
+      "endpoint": "https://1click.chaindefuser.com/v0/quote",
+      "quoteRequest": {
+        "dry": true,
+        "swapType": "EXACT_INPUT",
+        "slippageTolerance": 100,
+        "originAsset": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+        "depositType": "ORIGIN_CHAIN",
+        "destinationAsset": "nep141:arb-0xaf88d065e77c8cc2239327c5edb3a432268e5831.omft.near",
+        "amount": "1000000000000000000",
+        "recipient": "0x2b1006efa6adffcc2d5c0ef63518a6054997b408",
+        "recipientType": "DESTINATION_CHAIN",
+        "refundTo": "0x829d6580349ac63cf6728e96f40b972c6b48cf6f",
+        "refundType": "ORIGIN_CHAIN",
+        "deadline": "2026-12-27T08:01:09.789Z",
+        "confidentiality": "basic"
+      },
+      "quote": null,
+      "auth": {
+        "present": false,
+        "header": "X-API-Key",
+        "envVar": "NEAR_INTENTS_JWT",
+        "requiredFor": [
+          "adapter partner authentication"
+        ],
+        "partnerDashboard": "https://partners.near-intents.org",
+        "note": "Observed HTTP 401 without credentials. A Partner JWT identifies the app. User authentication must be checked separately."
+      },
+      "disclosure": "Confidential swap: the swap settles on the NEAR private shard, while the deposit on the origin chain and the payout on the destination chain remain public transactions. They usually happen close in time and carry similar value, so an observer can often pair them and follow the swap end to end.",
+      "confidentialityMeaning": "Confidential swap (basic): the swap settles on the NEAR private shard. The deposit on the origin chain and the payout on the destination chain remain public transactions; an observer can often pair them by timing and value.",
+      "error": {
+        "code": "AUTH_REQUIRED",
+        "attempted": false,
+        "httpStatus": null,
+        "message": "1Click API requires authentication for confidential quotes (observed HTTP 401: \"User authentication is required for confidential intent quotes\"). A Partner JWT identifies the integration. Confirm user-session requirements separately."
+      }
+    }
+  },
+  "commitment": "0x46737994b9a9e6525edaa9c510d9240bfa29a92d68690ef40ad0596810a69ec1",
+  "clearingDigest": {
+    "algorithm": "sha256",
+    "covers": "cip/clearing-record/v1 canonical JSON (UTF-8)",
+    "value": "0x33e940333768fafac607f9e187335b4534c7772a8160688676c3f2f06363a933"
+  },
+  "disclosures": [
+    "Confidential swap: the swap settles on the NEAR private shard, while the deposit on the origin chain and the payout on the destination chain remain public transactions. They usually happen close in time and carry similar value, so an observer can often pair them and follow the swap end to end.",
+    "DRY RUN — nothing here is a chain transaction: no funds move, no proof is submitted, and every settlement identifier is a local simulator label."
+  ],
+  "ercXXXX": {
+    "schema": "erc-xxxx-v2-draft",
+    "standardReference": "deliverables/2026-12-25-ERC-XXXX-v2-게시준비 (BWL, 2026-12-25, local v2 draft)",
+    "signed": false,
+    "typeString": "VerdictReceipt(bytes32 requestId,bytes32 attemptId,address targetContract,bytes32 subjectId,bytes32 deliverableHash,bytes32 criteriaHash,uint8 verdict,uint8 independence,uint8 reasonCode,uint64 observedAt,uint64 validUntil,address evaluator,address client,address provider,bytes32 evidenceRoot,string escalationURI,uint64 reviewDeadline)",
+    "typeHash": "0xb63ce326116ae2433be180da4359ed10402eb1df680d332553f96e63c816ea86",
+    "receipt": {
+      "requestId": "0xe48e832c98ee208546e9a8cc85524c7e31c455a171c3927ab4e16e3a7581b70b",
+      "attemptId": "0x7496bc9d0d6051a0d2413434c17834b56f0949ba17a0626a5edbc180d0e9d032",
+      "targetContract": "0x0000000000000000000000000000000000000000",
+      "subjectId": "0x418e338556a6ad8e3b11bcf6449f961c8c57344526ecda9fe7bde3a9a65b4be4",
+      "deliverableHash": "0x33e940333768fafac607f9e187335b4534c7772a8160688676c3f2f06363a933",
+      "criteriaHash": "0xc460d1e9f1896992a4ea140fbd44011840e7dcb7878431844556cb57910b8d34",
+      "verdict": 6,
+      "independence": 1,
+      "reasonCode": 14,
+      "observedAt": 1798358169,
+      "validUntil": 0,
+      "evaluator": "0x0000000000000000000000000000000000000000",
+      "client": "0x0000000000000000000000000000000000000000",
+      "provider": "0x0000000000000000000000000000000000000000",
+      "evidenceRoot": "0xac33996e934dca4e407f4841152a1f595a15dd5d72095e2f963c8d5871be9267",
+      "escalationURI": "",
+      "reviewDeadline": 0
+    },
+    "note": "Unsigned draft with a non-action verdict (HOLD). No PASS is emitted without an observed on-chain settlement."
+  }
+}

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Confidential Intent Pay — DRY RUN demo</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0d1017;
+        --card: #151a24;
+        --line: #273043;
+        --text: #e7ecf5;
+        --muted: #93a0b8;
+        --accent: #f0b90b;
+        --ok: #3fb950;
+        --warn: #d29922;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      main { max-width: 980px; margin: 0 auto; padding: 28px 18px 64px; }
+      h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
+      h2 { font-size: 17px; margin: 0 0 12px; }
+      p { margin: 6px 0; }
+      .muted { color: var(--muted); }
+      .badge { display: inline-block; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; letter-spacing: .04em; vertical-align: middle; margin-left: 8px; }
+      .banner { margin: 16px 0 22px; border: 1px solid var(--accent); background: rgba(240,185,11,.08); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+      .banner strong { color: var(--accent); }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 0 0 16px; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+      @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+      label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+      select, input { width: 100%; background: #0f141d; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; font-size: 14px; }
+      button { background: var(--accent); color: #161616; border: 0; border-radius: 9px; padding: 11px 16px; font-weight: 700; font-size: 14px; cursor: pointer; }
+      button.secondary { background: transparent; color: var(--text); border: 1px solid var(--line); }
+      button:disabled { opacity: .5; cursor: not-allowed; }
+      .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+      code, .mono { font-family: var(--mono); font-size: 12.5px; word-break: break-all; }
+      .kv { display: grid; grid-template-columns: 190px 1fr; gap: 6px 12px; font-size: 13.5px; }
+      .kv dt { color: var(--muted); }
+      .kv dd { margin: 0; font-family: var(--mono); font-size: 12.5px; word-break: break-all; }
+      pre { background: #0f141d; border: 1px solid var(--line); border-radius: 9px; padding: 12px; overflow: auto; font-family: var(--mono); font-size: 12px; max-height: 320px; }
+      .pill { display: inline-block; border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 700; border: 1px solid var(--line); }
+      .pill.hold { color: var(--warn); border-color: var(--warn); }
+      .pill.ok { color: var(--ok); border-color: var(--ok); }
+      .steps { list-style: none; padding: 0; margin: 8px 0 0; }
+      .steps li { border-left: 2px solid var(--line); padding: 4px 0 4px 12px; margin: 0 0 6px; font-size: 13px; }
+      .steps li.done { border-left-color: var(--ok); }
+      .steps li.sim { border-left-color: var(--warn); }
+      details { margin-top: 10px; }
+      summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+      .disclosure { border-left: 3px solid var(--warn); padding: 8px 12px; background: rgba(210,153,34,.08); border-radius: 0 8px 8px 0; font-size: 13px; margin-top: 10px; }
+      a { color: #8ab4ff; }
+      .hidden { display: none; }
+      footer { margin-top: 28px; font-size: 12.5px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Confidential Intent Pay <span class="badge">DRY RUN</span></h1>
+      <p class="muted">
+        A private payment intent on BNB Smart Chain (AnomaPay shielded pool) or across chains (NEAR Confidential Intents via the 1Click API),
+        with a settlement receipt bound to BWL's ERC-XXXX <code>criteriaHash</code>.
+      </p>
+
+      <div class="banner">
+        <strong>DRY RUN — no funds move.</strong> No chain transaction is sent, no proof is submitted, and every settlement identifier on this page
+        is a local simulator label. The AnomaPay Pay Addresses and deposit payload are produced by the real
+        <code>@anomaorg/anoma-app-sdk</code>; the NEAR quote request is validated against the real 1Click schema.
+      </div>
+
+      <section class="card">
+        <h2>1 · Confidential Intent</h2>
+        <div class="grid">
+          <div>
+            <label for="workflow">Settlement workflow</label>
+            <select id="workflow">
+              <option value="anomapay">AnomaPay · BNB Smart Chain shielded pool</option>
+              <option value="near">NEAR Confidential Intents · BSC USDC → Arbitrum USDC</option>
+            </select>
+          </div>
+          <div>
+            <label for="memo">Memo</label>
+            <input id="memo" maxlength="140" value="Acme Studio invoice #42 — design retainer" />
+          </div>
+        </div>
+        <div class="row">
+          <button id="run">Create intent &amp; pay (dry run)</button>
+          <span class="muted" id="run-note"></span>
+        </div>
+      </section>
+
+      <section class="card hidden" id="intent-card">
+        <h2>2 · Intent</h2>
+        <dl class="kv" id="intent-kv"></dl>
+        <details>
+          <summary>Criteria preimage (UTF-8 bytes hashed into criteriaHash === intentHash)</summary>
+          <pre id="criteria-preimage"></pre>
+        </details>
+      </section>
+
+      <section class="card hidden" id="pay-card">
+        <h2>3 · Payment (dry run)</h2>
+        <div id="pay-body"></div>
+      </section>
+
+      <section class="card hidden" id="receipt-card">
+        <h2>4 · Settlement receipt</h2>
+        <div id="receipt-body"></div>
+        <div class="row">
+          <button class="secondary" id="verify">Verify digests</button>
+          <span id="verify-result" class="muted"></span>
+        </div>
+        <div id="disclosures"></div>
+        <details>
+          <summary>Receipt JSON</summary>
+          <pre id="receipt-json"></pre>
+        </details>
+      </section>
+
+      <section class="card hidden" id="near-disclosure-card">
+        <h2>NEAR disclosure (Terms of Service §7.1)</h2>
+        <div class="disclosure">
+          Confidential swap: the swap settles on the NEAR private shard, while the deposit on the origin chain and the payout on the destination chain remain public transactions. They usually happen close in time and carry similar value, so an observer can often pair them and follow the swap end to end.
+        </div>
+      </section>
+
+      <footer>
+        Docs in this repository: <code>docs/ARCHITECTURE.md</code> · <code>docs/INTENT.md</code> · <code>docs/PRIVACY-MODEL.md</code> ·
+        <a href="/replay/index.html" target="_blank" rel="noopener" style="color:inherit">Compare recorded dry quotes ↗</a> · <a href="/evidence/live-probes.json" target="_blank" rel="noopener" style="color:inherit">MVP probe JSON ↗</a><br>
+        <code>docs/NEAR-CONFIDENTIAL.md</code> · <code>docs/ANOMAPAY-SDK-VERIFIED.md</code> · <code>docs/E2E-CHECKLIST.md</code>
+      </footer>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

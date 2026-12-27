@@ -1,0 +1,23 @@
+# NEAR 1Click 파트너 JWT 발급·연동 체크리스트
+
+[한 페이지 PDF](PARTNER-JWT.pdf) · [원본 경로 실측](evidence/live-probes.json)에서 일반 201, 기밀 basic과 advanced 모두 401을 확인했다.
+
+**현재 상태**  2026-12-27 기준 일반 견적은 무인증 [201](evidence/quote-standard.json), `confidentiality: "basic"`을 추가한 견적은 [401](evidence/quote-basic.json)이었다. 두 요청 모두 `dry: true`였다. 응답은 사용자 인증을 요구했다. 파트너 JWT만으로 해결되는지는 확인되지 않았다.
+
+## 1. 발급과 보관
+
+- [ ] 권한이 있는 팀 담당자가 [Partner Dashboard](https://partners.near-intents.org/)에서 조직과 프로젝트를 확인하고 1Click Swap API용 JWT를 발급한다. 권한이 없으면 담당자에게 1Click 및 confidential quote 접근 범위를 확인한다.
+- [ ] 서버 비밀 저장소에 환경별로 분리한다. 예시 이름은 `NEAR_INTENTS_JWT`다. 담당자, 발급일, 만료일과 교체일만 관리대장에 남긴다.
+- [ ] 프런트엔드, 공개 환경변수, 저장소, 명령 인수, 원문 HTTP 로그, 오류 추적, 영상에 키와 세션을 남기지 않는다. 노출 시 폐기하고 교체한다.
+
+## 2. 서버에서만 연결
+
+- [ ] 이 패키지의 무인증 수집기는 원본 대조용으로 유지한다. 별도 서버에서 호스트를 `1click.chaindefuser.com`으로 고정하고 `POST /v0/quote`, `dry: true`만 허용한다. 리디렉션과 서명, 입금, 실행을 차단한다.
+- [ ] [공식 인증 문서](https://docs.near-intents.org/integration/distribution-channels/1click-api/authentication)에 따라 파트너 JWT는 `X-API-Key`로 전달한다. 파트너 단독 호출에는 Bearer도 지원한다. 사용자 세션이 필요한 경우 `Authorization: Bearer`에는 사용자 토큰을 구분해 사용한다.
+- [ ] 사용자 세션은 별도 권한이다. [공식 절차](https://docs.near-intents.org/integration/distribution-channels/1click-api/authentication)에 따라 소유자가 서명하는 인증 흐름과 만료·갱신 정책을 확인한다. 이번 검증에서는 로그인, 서명, 세션 발급을 수행하지 않았다.
+
+## 3. 승인 기준
+
+- [ ] 새 만료시각과 합성 주소로 [일반 견적](https://docs.near-intents.org/integration/distribution-channels/1click-api/quickstart/making-a-request)을 재검증한다. 서버에서 파트너 인증을 확인하고 201과 `dry` 응답, 예상 자산·수량, 입금 주소 부재를 확인한다. 일반 201만으로 인증 성공을 판단할 수 없다.
+- [ ] [기밀 견적](https://docs.near-intents.org/integration/distribution-channels/1click-api/quickstart/confidential-swaps)은 동일한 입력에 `confidentiality: "basic"`만 추가한다. 401 또는 403이면 즉시 중단하고 인증 범위와 사용자 세션 필요 여부를 운영사에 확인한다. 공개 견적으로 자동 대체하지 않는다.
+- [ ] 결과에는 UTC, 인증 유형, 상태 코드, 비식별 견적 요약만 남긴다. 201이어도 견적 단계로 표시한다. 실자금·입금·정산은 계속 비활성화한다.

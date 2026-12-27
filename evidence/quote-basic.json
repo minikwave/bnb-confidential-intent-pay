@@ -1,0 +1,36 @@
+{
+  "utc": "2026-12-27T07:39:37.059Z",
+  "method": "POST",
+  "url": "https://1click.chaindefuser.com/v0/quote",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "request": {
+    "dry": true,
+    "swapType": "EXACT_INPUT",
+    "slippageTolerance": 100,
+    "originAsset": "nep141:bnb-0x55d398326f99059ff775485246999027b3197955.omdep.near",
+    "depositType": "ORIGIN_CHAIN",
+    "destinationAsset": "nep141:eth-0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.omft.near",
+    "amount": "100000000000000000000",
+    "recipientType": "DESTINATION_CHAIN",
+    "refundType": "ORIGIN_CHAIN",
+    "deadline": "2026-12-27T07:49:36.446Z",
+    "recipient": "0x1111111111111111111111111111111111111111",
+    "refundTo": "0x2222222222222222222222222222222222222222",
+    "confidentiality": "basic"
+  },
+  "status": 401,
+  "elapsedMs": 269,
+  "serverDate": "Sun, 27 Dec 2026 07:39:37 GMT",
+  "responseBytes": 174,
+  "responseSha256": "af4c5e01d82d99085d63f8c501ea1e46e380af499143025c433c642943ecb822",
+  "depositRoutePresent": false,
+  "response": {
+    "timestamp": "2026-12-27T07:39:37.211Z",
+    "statusCode": 401,
+    "message": "User authentication is required for confidential intent quotes",
+    "error": "Unauthorized",
+    "path": "/v0/quote"
+  }
+}

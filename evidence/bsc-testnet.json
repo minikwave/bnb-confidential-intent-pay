@@ -1,0 +1,50 @@
+[
+  {
+    "utc": "2026-12-27T07:39:35.384Z",
+    "method": "POST",
+    "url": "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "eth_chainId",
+      "params": []
+    },
+    "status": 200,
+    "elapsedMs": 214,
+    "serverDate": "Sun, 27 Dec 2026 07:39:35 GMT",
+    "responseBytes": 40,
+    "responseSha256": "7c1afcc642b9aa2b8f5165f3a77d1926591f9cf85d2b2a8be3a6a6e2aa83d85a",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": "0x61"
+    }
+  },
+  {
+    "utc": "2026-12-27T07:39:35.598Z",
+    "method": "POST",
+    "url": "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "eth_blockNumber",
+      "params": []
+    },
+    "status": 200,
+    "elapsedMs": 53,
+    "serverDate": "Sun, 27 Dec 2026 07:39:35 GMT",
+    "responseBytes": 45,
+    "responseSha256": "6745b9a6a9a076e2f90a253470c0a1f1c180bf8d53a812c937a263d7648c09a0",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": "0x8fe3f0e"
+    }
+  }
+]

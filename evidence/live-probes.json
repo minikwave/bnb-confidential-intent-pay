@@ -1,0 +1,198 @@
+{
+  "schema": "cip/live-probes/v1",
+  "generatedAt": "2026-12-27T07:52:09.929Z",
+  "fundsMoved": 0,
+  "deposits": 0,
+  "oneClickTokens": {
+    "httpStatus": 200,
+    "count": 235,
+    "snapshotAssetsStillPresent": [
+      {
+        "assetId": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+        "present": true
+      },
+      {
+        "assetId": "nep141:bnb-0x55d398326f99059ff775485246999027b3197955.omdep.near",
+        "present": true
+      },
+      {
+        "assetId": "nep141:arb-0xaf88d065e77c8cc2239327c5edb3a432268e5831.omft.near",
+        "present": true
+      },
+      {
+        "assetId": "nep141:base-0x833589fcd6edb6e08f4c7c32d4f71b54bda02913.omft.near",
+        "present": true
+      }
+    ]
+  },
+  "oneClickQuotes": [
+    {
+      "label": "public · dry · no auth",
+      "confidentiality": "public",
+      "authSent": false,
+      "request": {
+        "dry": true,
+        "swapType": "EXACT_INPUT",
+        "slippageTolerance": 100,
+        "originAsset": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+        "depositType": "ORIGIN_CHAIN",
+        "destinationAsset": "nep141:arb-0xaf88d065e77c8cc2239327c5edb3a432268e5831.omft.near",
+        "amount": "1000000000000000000",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "recipientType": "DESTINATION_CHAIN",
+        "refundTo": "0x1111111111111111111111111111111111111111",
+        "refundType": "ORIGIN_CHAIN",
+        "confidentiality": "public",
+        "deadline": "2026-12-27T07:57:11.101Z"
+      },
+      "responseSha256": "f6583324782bae8405e60892fa3ac751a470fa78e3bbf1bf75fded6d82ed3d89",
+      "responseDry": true,
+      "httpStatus": 201,
+      "ms": 618,
+      "ok": true,
+      "message": null,
+      "quote": {
+        "amountIn": "1000000000000000000",
+        "amountInFormatted": "1.0",
+        "amountOut": "994398",
+        "amountOutFormatted": "0.994398",
+        "minAmountOut": "984454",
+        "timeEstimate": 36,
+        "echoedConfidentiality": "public"
+      },
+      "depositAddressPresent": false
+    },
+    {
+      "label": "confidentiality=basic · dry · NO auth",
+      "confidentiality": "basic",
+      "authSent": false,
+      "request": {
+        "dry": true,
+        "swapType": "EXACT_INPUT",
+        "slippageTolerance": 100,
+        "originAsset": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+        "depositType": "ORIGIN_CHAIN",
+        "destinationAsset": "nep141:arb-0xaf88d065e77c8cc2239327c5edb3a432268e5831.omft.near",
+        "amount": "1000000000000000000",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "recipientType": "DESTINATION_CHAIN",
+        "refundTo": "0x1111111111111111111111111111111111111111",
+        "refundType": "ORIGIN_CHAIN",
+        "confidentiality": "basic",
+        "deadline": "2026-12-27T07:57:11.722Z"
+      },
+      "responseSha256": "1ac6900483bf54b5d494cdc2d0f8dd520f65b273245146c06942dcbf770875ef",
+      "responseDry": null,
+      "httpStatus": 401,
+      "ms": 299,
+      "ok": false,
+      "message": "User authentication is required for confidential intent quotes",
+      "quote": null,
+      "depositAddressPresent": false
+    },
+    {
+      "label": "confidentiality=advanced · dry · NO auth",
+      "confidentiality": "advanced",
+      "authSent": false,
+      "request": {
+        "dry": true,
+        "swapType": "EXACT_INPUT",
+        "slippageTolerance": 100,
+        "originAsset": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+        "depositType": "ORIGIN_CHAIN",
+        "destinationAsset": "nep141:arb-0xaf88d065e77c8cc2239327c5edb3a432268e5831.omft.near",
+        "amount": "1000000000000000000",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "recipientType": "DESTINATION_CHAIN",
+        "refundTo": "0x1111111111111111111111111111111111111111",
+        "refundType": "ORIGIN_CHAIN",
+        "confidentiality": "advanced",
+        "deadline": "2026-12-27T07:57:12.023Z"
+      },
+      "responseSha256": "d72ba70a3ea76a998e63ff8403e0681ff834a10cf442b885ee2e2e1bd4a167af",
+      "responseDry": null,
+      "httpStatus": 401,
+      "ms": 278,
+      "ok": false,
+      "message": "User authentication is required for confidential intent quotes",
+      "quote": null,
+      "depositAddressPresent": false
+    }
+  ],
+  "anomaBackend": {
+    "url": "https://pay.v2.prod.heliax.app/configuration/all",
+    "httpStatus": 200,
+    "message": null,
+    "responseSha256": "c58eb7b71b44621ef02559287e47fc7c33129ced9c114eb3f62b47f19f7a94ba",
+    "networks": [
+      {
+        "chain": "ethereum",
+        "chainId": 1,
+        "testnet": false,
+        "enabled": true,
+        "tokenCount": 20,
+        "includesUSDC": true,
+        "transferLogicAdvertised": true
+      },
+      {
+        "chain": "base",
+        "chainId": 8453,
+        "testnet": false,
+        "enabled": true,
+        "tokenCount": 20,
+        "includesUSDC": true,
+        "transferLogicAdvertised": true
+      },
+      {
+        "chain": "arbitrum",
+        "chainId": 42161,
+        "testnet": false,
+        "enabled": true,
+        "tokenCount": 4,
+        "includesUSDC": true,
+        "transferLogicAdvertised": true
+      },
+      {
+        "chain": "bsc",
+        "chainId": 56,
+        "testnet": false,
+        "enabled": true,
+        "tokenCount": 35,
+        "includesUSDC": true,
+        "transferLogicAdvertised": true
+      },
+      {
+        "chain": "monad",
+        "chainId": 143,
+        "testnet": false,
+        "enabled": true,
+        "tokenCount": 4,
+        "includesUSDC": true,
+        "transferLogicAdvertised": true
+      }
+    ],
+    "note": "GET configuration only. This script cannot submit transactions."
+  },
+  "expectations": [
+    {
+      "name": "1Click /v0/tokens is public",
+      "ok": true
+    },
+    {
+      "name": "public dry quote returns 201 (no auth)",
+      "ok": true
+    },
+    {
+      "name": "confidentiality=basic without auth returns 401",
+      "ok": true
+    },
+    {
+      "name": "confidentiality=advanced without auth returns 401",
+      "ok": true
+    },
+    {
+      "name": "Anoma backend returned BSC metadata",
+      "ok": true
+    }
+  ]
+}

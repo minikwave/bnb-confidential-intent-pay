@@ -1,0 +1,235 @@
+TAP version 13
+# Subtest: real SDK: keyring -> Pay Address (Base58 of 135 bytes), decode, encode round-trip
+ok 1 - real SDK: keyring -> Pay Address (Base58 of 135 bytes), decode, encode round-trip
+  ---
+  duration_ms: 398.298
+  ...
+# Subtest: Pay Address validation rejects a mutated address (CRC32 check by the SDK)
+ok 2 - Pay Address validation rejects a mutated address (CRC32 check by the SDK)
+  ---
+  duration_ms: 7.4862
+  ...
+# Subtest: passkey PRF derivation is deterministic and requires the PRF extension
+ok 3 - passkey PRF derivation is deterministic and requires the PRF extension
+  ---
+  duration_ms: 14.5667
+  ...
+# Subtest: keyring JSON round-trip preserves the Pay Address
+ok 4 - keyring JSON round-trip preserves the Pay Address
+  ---
+  duration_ms: 8.557
+  ...
+# Subtest: demo accounts are deterministic and distinct per role
+ok 5 - demo accounts are deterministic and distinct per role
+  ---
+  duration_ms: 13.6761
+  ...
+# Subtest: Scenario A dry-run: real SDK deposit payload + simulated pool -> verified HOLD receipt
+ok 6 - Scenario A dry-run: real SDK deposit payload + simulated pool -> verified HOLD receipt
+  ---
+  duration_ms: 194.436
+  ...
+# Subtest: live AnomaPay payment is refused with an explicit prerequisite list
+ok 7 - live AnomaPay payment is refused with an explicit prerequisite list
+  ---
+  duration_ms: 1.737
+  ...
+# Subtest: forbidden claim detector catches the banned terms built from parts
+ok 8 - forbidden claim detector catches the banned terms built from parts
+  ---
+  duration_ms: 3.9289
+  ...
+# Subtest: disclosures: NEAR §7.1 sentence is required for the NEAR workflow and present in dry-run
+ok 9 - disclosures: NEAR §7.1 sentence is required for the NEAR workflow and present in dry-run
+  ---
+  duration_ms: 0.6989
+  ...
+# Subtest: repository guard: no forbidden claims, no secrets, required disclosures present
+ok 10 - repository guard: no forbidden claims, no secrets, required disclosures present
+  ---
+  duration_ms: 67.4542
+  ...
+# Subtest: repository guard flags a forbidden claim in a text file
+ok 11 - repository guard flags a forbidden claim in a text file
+  ---
+  duration_ms: 20.5089
+  ...
+# Subtest: repository guard flags a secret-looking literal
+ok 12 - repository guard flags a secret-looking literal
+  ---
+  duration_ms: 12.3344
+  ...
+# Subtest: Offline SDK uses the reviewed public transfer logic reference and retains explicit legacy fallback
+ok 13 - Offline SDK uses the reviewed public transfer logic reference and retains explicit legacy fallback
+  ---
+  duration_ms: 261.5088
+  ...
+# Subtest: Original route logs only dry probes, no credentials, no deposit and no manufactured confidential quote
+ok 14 - Original route logs only dry probes, no credentials, no deposit and no manufactured confidential quote
+  ---
+  duration_ms: 19.9562
+  ...
+# Subtest: criteriaHash is keccak256 over the exact UTF-8 criteria preimage
+ok 15 - criteriaHash is keccak256 over the exact UTF-8 criteria preimage
+  ---
+  duration_ms: 34.6483
+  ...
+# Subtest: criteriaHash follows the BWL ERC-XXXX v2 rule (worked example from the draft)
+ok 16 - criteriaHash follows the BWL ERC-XXXX v2 rule (worked example from the draft)
+  ---
+  duration_ms: 1.3224
+  ...
+# Subtest: ERC-XXXX v2 VerdictReceipt type hash matches the v2 draft constant
+ok 17 - ERC-XXXX v2 VerdictReceipt type hash matches the v2 draft constant
+  ---
+  duration_ms: 1.6992
+  ...
+# Subtest: commitment is deterministic and bound to the memo
+ok 18 - commitment is deterministic and bound to the memo
+  ---
+  duration_ms: 11.6311
+  ...
+# Subtest: workflow/payee combinations are validated
+ok 19 - workflow/payee combinations are validated
+  ---
+  duration_ms: 4.4765
+  ...
+# Subtest: expired intents are rejected
+ok 20 - expired intents are rejected
+  ---
+  duration_ms: 2.0724
+  ...
+# Subtest: summary carries both digests
+ok 21 - summary carries both digests
+  ---
+  duration_ms: 2.2413
+  ...
+# Subtest: quote request carries confidentiality and real 1Click asset ids from the snapshot
+ok 22 - quote request carries confidentiality and real 1Click asset ids from the snapshot
+  ---
+  duration_ms: 24.8614
+  ...
+# Subtest: the embedded-account CONFIDENTIAL_INTENTS path is rejected by the schema
+ok 23 - the embedded-account CONFIDENTIAL_INTENTS path is rejected by the schema
+  ---
+  duration_ms: 6.9103
+  ...
+# Subtest: advanced confidentiality is carried through
+ok 24 - advanced confidentiality is carried through
+  ---
+  duration_ms: 1.94
+  ...
+# Subtest: an intent whose token contract disagrees with the 1Click asset is refused
+ok 25 - an intent whose token contract disagrees with the 1Click asset is refused
+  ---
+  duration_ms: 2.9681
+  ...
+# Subtest: without a Partner JWT the adapter stops at auth-required and never invents a quote
+ok 26 - without a Partner JWT the adapter stops at auth-required and never invents a quote
+  ---
+  duration_ms: 36.1198
+  ...
+# Subtest: requestQuote without a JWT returns AUTH_REQUIRED without sending a request
+ok 27 - requestQuote without a JWT returns AUTH_REQUIRED without sending a request
+  ---
+  duration_ms: 4.7799
+  ...
+# Subtest: with a JWT from the environment the token goes only into the X-API-Key header
+ok 28 - with a JWT from the environment the token goes only into the X-API-Key header
+  ---
+  duration_ms: 52.5452
+  ...
+# Subtest: a 401 from the API maps to AUTH_REQUIRED
+ok 29 - a 401 from the API maps to AUTH_REQUIRED
+  ---
+  duration_ms: 2.5823
+  ...
+# Subtest: requestLive:false never hits the network even with a JWT; requestLive:true quotes
+ok 30 - requestLive:false never hits the network even with a JWT; requestLive:true quotes
+  ---
+  duration_ms: 25.1103
+  ...
+# Subtest: Scenario B dry-run flow (offline adapter) is verifiable and discloses ToS §7.1
+ok 31 - Scenario B dry-run flow (offline adapter) is verifiable and discloses ToS §7.1
+  ---
+  duration_ms: 8.3382
+  ...
+# Subtest: dry-run receipt verifies and is honest: HOLD / AWAITING_OBSERVATION, never PASS
+ok 32 - dry-run receipt verifies and is honest: HOLD / AWAITING_OBSERVATION, never PASS
+  ---
+  duration_ms: 44.0827
+  ...
+# Subtest: clearing_digest is sha256 over the canonical clearing record
+ok 33 - clearing_digest is sha256 over the canonical clearing record
+  ---
+  duration_ms: 11.4462
+  ...
+# Subtest: tampering with the clearing record or criteriaHash breaks verification
+ok 34 - tampering with the clearing record or criteriaHash breaks verification
+  ---
+  duration_ms: 16.3408
+  ...
+# Subtest: a dry-run receipt cannot claim PASS
+ok 35 - a dry-run receipt cannot claim PASS
+  ---
+  duration_ms: 3.8995
+  ...
+# Subtest: a live settled receipt yields PASS with a freshness window
+ok 36 - a live settled receipt yields PASS with a freshness window
+  ---
+  duration_ms: 5.0771
+  ...
+# Subtest: typed settlement references follow the x402 canonical rules
+ok 37 - typed settlement references follow the x402 canonical rules
+  ---
+  duration_ms: 5.8814
+  ...
+# Subtest: Snapshot has 235 tokens and dry requests differ only by confidentiality
+ok 38 - Snapshot has 235 tokens and dry requests differ only by confidentiality
+  ---
+  duration_ms: 6.9277
+  ...
+# Subtest: SDK v2.0.1 runs offline, serializes checks without a keyring
+ok 39 - SDK v2.0.1 runs offline, serializes checks without a keyring
+  ---
+  duration_ms: 238.2149
+  ...
+# Subtest: Rejects missing or ambiguous token metadata and wrong precision
+ok 40 - Rejects missing or ambiguous token metadata and wrong precision
+  ---
+  duration_ms: 2.5647
+  ...
+# Subtest: 201 is a historical estimate only
+ok 41 - 201 is a historical estimate only
+  ---
+  duration_ms: 0.3058
+  ...
+# Subtest: 401 is an authentication boundary and cannot fall back to a public estimate
+ok 42 - 401 is an authentication boundary and cannot fall back to a public estimate
+  ---
+  duration_ms: 0.3985
+  ...
+# Subtest: Rejects a non-dry flag on either side, deposit instructions, or quote mismatch
+ok 43 - Rejects a non-dry flag on either side, deposit instructions, or quote mismatch
+  ---
+  duration_ms: 2.6053
+  ...
+# Subtest: Testnet guard rejects mainnet and RPC errors
+ok 44 - Testnet guard rejects mainnet and RPC errors
+  ---
+  duration_ms: 8.0939
+  ...
+# Subtest: Health check distinguishes the backend from its root and old host
+ok 45 - Health check distinguishes the backend from its root and old host
+  ---
+  duration_ms: 2.4193
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4540.5374

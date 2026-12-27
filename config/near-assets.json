@@ -1,0 +1,91 @@
+{
+  "_schema": "cip/near-assets-snapshot/v1",
+  "capturedAt": "2026-12-26T07:39:01Z",
+  "source": "GET https://1click.chaindefuser.com/v0/tokens (public, unauthenticated, 235 tokens)",
+  "note": "Snapshot of real asset identifiers returned by the 1Click API. No asset id here is invented; refresh with scripts/live-probes.mjs before a live run.",
+  "totalTokensInResponse": 235,
+  "assets": [
+    {
+      "blockchain": "bsc",
+      "symbol": "USDC",
+      "assetId": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+      "contractAddress": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+      "decimals": 18,
+      "priceUsdAtCapture": 0.99972,
+      "priceUpdatedAt": "2026-12-26T07:39:01.046Z"
+    },
+    {
+      "blockchain": "bsc",
+      "symbol": "USDT",
+      "assetId": "nep141:bnb-0x55d398326f99059ff775485246999027b3197955.omdep.near",
+      "contractAddress": "0x55d398326f99059ff775485246999027b3197955",
+      "decimals": 18,
+      "priceUsdAtCapture": 0.999343,
+      "priceUpdatedAt": "2026-12-26T07:39:01.046Z"
+    },
+    {
+      "blockchain": "arb",
+      "symbol": "USDC",
+      "assetId": "nep141:arb-0xaf88d065e77c8cc2239327c5edb3a432268e5831.omft.near",
+      "contractAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+      "decimals": 6,
+      "priceUsdAtCapture": 0.99972,
+      "priceUpdatedAt": "2026-12-26T07:39:01.046Z"
+    },
+    {
+      "blockchain": "base",
+      "symbol": "USDC",
+      "assetId": "nep141:base-0x833589fcd6edb6e08f4c7c32d4f71b54bda02913.omft.near",
+      "contractAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "decimals": 6,
+      "priceUsdAtCapture": 0.99972,
+      "priceUpdatedAt": "2026-12-26T07:39:01.046Z"
+    },
+    {
+      "blockchain": "eth",
+      "symbol": "USDC",
+      "assetId": "nep141:eth-0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.omft.near",
+      "contractAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "decimals": 6,
+      "priceUsdAtCapture": 0.99972,
+      "priceUpdatedAt": "2026-12-26T07:39:01.046Z"
+    },
+    {
+      "blockchain": "eth",
+      "symbol": "USDT",
+      "assetId": "nep141:eth-0xdac17f958d2ee523a2206206994597c13d831ec7.omft.near",
+      "contractAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "decimals": 6,
+      "priceUsdAtCapture": 0.999343,
+      "priceUpdatedAt": "2026-12-26T07:39:01.046Z"
+    },
+    {
+      "blockchain": "sol",
+      "symbol": "USDC",
+      "assetId": "nep141:sol-5ce3bf3a31af18be40ba30f721101b4341690186.omft.near",
+      "contractAddress": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "decimals": 6,
+      "priceUsdAtCapture": 0.99972,
+      "priceUpdatedAt": "2026-12-26T07:39:01.046Z"
+    },
+    {
+      "blockchain": "sol",
+      "symbol": "USDT",
+      "assetId": "nep141:sol-c800a4bd850783ccb82c2b2c7e84175443606352.omft.near",
+      "contractAddress": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "decimals": 6,
+      "priceUsdAtCapture": 0.999343,
+      "priceUpdatedAt": "2026-12-26T07:39:01.046Z"
+    }
+  ],
+  "oneClickApi": {
+    "baseUrl": "https://1click.chaindefuser.com",
+    "tokensPath": "/v0/tokens",
+    "quotePath": "/v0/quote",
+    "statusPath": "/v0/status",
+    "depositSubmitPath": "/v0/deposit/submit",
+    "authHeader": "X-API-Key",
+    "authHeaderNote": "Partner JWT from https://partners.near-intents.org (Authorization: Bearer <jwt> is also accepted). Never hard-code it: set env NEAR_INTENTS_JWT.",
+    "docs": "https://docs.near-intents.org/integration/distribution-channels/1click-api/quickstart/confidential-swaps"
+  }
+}

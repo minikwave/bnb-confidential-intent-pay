@@ -1,0 +1,185 @@
+TAP version 13
+# Subtest: real SDK: keyring -> Pay Address (Base58 of 135 bytes), decode, encode round-trip
+ok 1 - real SDK: keyring -> Pay Address (Base58 of 135 bytes), decode, encode round-trip
+  ---
+  duration_ms: 873.348
+  ...
+# Subtest: Pay Address validation rejects a mutated address (CRC32 check by the SDK)
+ok 2 - Pay Address validation rejects a mutated address (CRC32 check by the SDK)
+  ---
+  duration_ms: 7.7607
+  ...
+# Subtest: passkey PRF derivation is deterministic and requires the PRF extension
+ok 3 - passkey PRF derivation is deterministic and requires the PRF extension
+  ---
+  duration_ms: 14.6744
+  ...
+# Subtest: keyring JSON round-trip preserves the Pay Address
+ok 4 - keyring JSON round-trip preserves the Pay Address
+  ---
+  duration_ms: 8.2995
+  ...
+# Subtest: demo accounts are deterministic and distinct per role
+ok 5 - demo accounts are deterministic and distinct per role
+  ---
+  duration_ms: 15.6069
+  ...
+# Subtest: Scenario A dry-run: real SDK deposit payload + simulated pool -> verified HOLD receipt
+ok 6 - Scenario A dry-run: real SDK deposit payload + simulated pool -> verified HOLD receipt
+  ---
+  duration_ms: 198.3804
+  ...
+# Subtest: live AnomaPay payment is refused with an explicit prerequisite list
+ok 7 - live AnomaPay payment is refused with an explicit prerequisite list
+  ---
+  duration_ms: 2.1483
+  ...
+# Subtest: forbidden claim detector catches the banned terms built from parts
+ok 8 - forbidden claim detector catches the banned terms built from parts
+  ---
+  duration_ms: 4.297
+  ...
+# Subtest: disclosures: NEAR §7.1 sentence is required for the NEAR workflow and present in dry-run
+ok 9 - disclosures: NEAR §7.1 sentence is required for the NEAR workflow and present in dry-run
+  ---
+  duration_ms: 0.5415
+  ...
+# Subtest: repository guard: no forbidden claims, no secrets, required disclosures present
+ok 10 - repository guard: no forbidden claims, no secrets, required disclosures present
+  ---
+  duration_ms: 298.6513
+  ...
+# Subtest: repository guard flags a forbidden claim in a text file
+ok 11 - repository guard flags a forbidden claim in a text file
+  ---
+  duration_ms: 24.7195
+  ...
+# Subtest: repository guard flags a secret-looking literal
+ok 12 - repository guard flags a secret-looking literal
+  ---
+  duration_ms: 26.7506
+  ...
+# Subtest: criteriaHash is keccak256 over the exact UTF-8 criteria preimage
+ok 13 - criteriaHash is keccak256 over the exact UTF-8 criteria preimage
+  ---
+  duration_ms: 25.5485
+  ...
+# Subtest: criteriaHash follows the BWL ERC-XXXX v2 rule (worked example from the draft)
+ok 14 - criteriaHash follows the BWL ERC-XXXX v2 rule (worked example from the draft)
+  ---
+  duration_ms: 0.9017
+  ...
+# Subtest: ERC-XXXX v2 VerdictReceipt type hash matches the v2 draft constant
+ok 15 - ERC-XXXX v2 VerdictReceipt type hash matches the v2 draft constant
+  ---
+  duration_ms: 1.8419
+  ...
+# Subtest: commitment is deterministic and bound to the memo
+ok 16 - commitment is deterministic and bound to the memo
+  ---
+  duration_ms: 8.1333
+  ...
+# Subtest: workflow/payee combinations are validated
+ok 17 - workflow/payee combinations are validated
+  ---
+  duration_ms: 14.9905
+  ...
+# Subtest: expired intents are rejected
+ok 18 - expired intents are rejected
+  ---
+  duration_ms: 3.046
+  ...
+# Subtest: summary carries both digests
+ok 19 - summary carries both digests
+  ---
+  duration_ms: 3.0089
+  ...
+# Subtest: quote request carries confidentiality and real 1Click asset ids from the snapshot
+ok 20 - quote request carries confidentiality and real 1Click asset ids from the snapshot
+  ---
+  duration_ms: 38.487
+  ...
+# Subtest: the embedded-account CONFIDENTIAL_INTENTS path is rejected by the schema
+ok 21 - the embedded-account CONFIDENTIAL_INTENTS path is rejected by the schema
+  ---
+  duration_ms: 7.0982
+  ...
+# Subtest: advanced confidentiality is carried through
+ok 22 - advanced confidentiality is carried through
+  ---
+  duration_ms: 3.1281
+  ...
+# Subtest: an intent whose token contract disagrees with the 1Click asset is refused
+ok 23 - an intent whose token contract disagrees with the 1Click asset is refused
+  ---
+  duration_ms: 1.1748
+  ...
+# Subtest: without a Partner JWT the adapter stops at auth-required and never invents a quote
+ok 24 - without a Partner JWT the adapter stops at auth-required and never invents a quote
+  ---
+  duration_ms: 24.7565
+  ...
+# Subtest: requestQuote without a JWT returns AUTH_REQUIRED without sending a request
+ok 25 - requestQuote without a JWT returns AUTH_REQUIRED without sending a request
+  ---
+  duration_ms: 3.8235
+  ...
+# Subtest: with a JWT from the environment the token goes only into the X-API-Key header
+ok 26 - with a JWT from the environment the token goes only into the X-API-Key header
+  ---
+  duration_ms: 83.4416
+  ...
+# Subtest: a 401 from the API maps to AUTH_REQUIRED
+ok 27 - a 401 from the API maps to AUTH_REQUIRED
+  ---
+  duration_ms: 2.5075
+  ...
+# Subtest: requestLive:false never hits the network even with a JWT; requestLive:true quotes
+ok 28 - requestLive:false never hits the network even with a JWT; requestLive:true quotes
+  ---
+  duration_ms: 31.4241
+  ...
+# Subtest: Scenario B dry-run flow (offline adapter) is verifiable and discloses ToS §7.1
+ok 29 - Scenario B dry-run flow (offline adapter) is verifiable and discloses ToS §7.1
+  ---
+  duration_ms: 14.755
+  ...
+# Subtest: dry-run receipt verifies and is honest: HOLD / AWAITING_OBSERVATION, never PASS
+ok 30 - dry-run receipt verifies and is honest: HOLD / AWAITING_OBSERVATION, never PASS
+  ---
+  duration_ms: 44.9089
+  ...
+# Subtest: clearing_digest is sha256 over the canonical clearing record
+ok 31 - clearing_digest is sha256 over the canonical clearing record
+  ---
+  duration_ms: 14.5215
+  ...
+# Subtest: tampering with the clearing record or criteriaHash breaks verification
+ok 32 - tampering with the clearing record or criteriaHash breaks verification
+  ---
+  duration_ms: 32.2758
+  ...
+# Subtest: a dry-run receipt cannot claim PASS
+ok 33 - a dry-run receipt cannot claim PASS
+  ---
+  duration_ms: 4.3474
+  ...
+# Subtest: a live settled receipt yields PASS with a freshness window
+ok 34 - a live settled receipt yields PASS with a freshness window
+  ---
+  duration_ms: 6.1128
+  ...
+# Subtest: typed settlement references follow the x402 canonical rules
+ok 35 - typed settlement references follow the x402 canonical rules
+  ---
+  duration_ms: 7.6012
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6765.7238

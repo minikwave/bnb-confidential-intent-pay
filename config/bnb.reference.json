@@ -1,0 +1,45 @@
+{
+  "_schema": "cip/chain-reference/v1",
+  "capturedAt": "2026-12-26T16:45:00Z",
+  "network": "bsc",
+  "name": "BNB Smart Chain",
+  "chainId": 56,
+  "caip2": "eip155:56",
+  "note": "Addresses are public deployment references for the AnomaPay v2 contracts on BSC. Before any live run, reconcile every field against the Anoma backend's own network configuration (GET {backend.url}/configuration/all -> configurations[chain=bsc]) and use that response, not this file, as the source of truth.",
+  "protocolAdapter": "0x96F77C57a9fD3C3bD9fa249dEd3D81335BFD053b",
+  "erc20Forwarder": "0x4902fDf89CaA9F5957892367FE6ef2fa65Daa607",
+  "genericCallForwarder": "0xd6809e7FEE86A353986ddDa268D081559B722Bcc",
+  "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+  "transferLogicVerifyingKey": "bcab4a348e091a47923a602d09d79077ff8a31f227355c9acdf628b6900db9f3",
+  "transferLogicVerifyingKeyNote": "Public transfer logic reference reviewed against GET /configuration/all on 2026-12-27. See evidence/heliax-bsc.json. For offline payload previews only.",
+  "localPreviewTransferLogicRef": "0xbc12323668c37c3d381ca798f11116f35fb1639d12239b29da7810df3985e7ad",
+  "tokens": [
+    {
+      "symbol": "USDC",
+      "contract": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+      "decimals": 18,
+      "source": "1Click /v0/tokens snapshot 2026-12-26T07:39:01Z (blockchain=bsc, symbol=USDC)"
+    },
+    {
+      "symbol": "USDT",
+      "contract": "0x55d398326f99059ff775485246999027b3197955",
+      "decimals": 18,
+      "source": "1Click /v0/tokens snapshot 2026-12-26T07:39:01Z (blockchain=bsc, symbol=USDT)"
+    }
+  ],
+  "backend": {
+    "url": "https://pay.v2.prod.heliax.app",
+    "configurationPath": "/configuration/all",
+    "source": "VITE_APP_BACKEND_BASE_URL read from the live anomapay.app JS bundle (assets/index-CfFzbsl0.js) on 2026-12-26",
+    "probe": "HTTP 451 in the prior environment on 2026-12-26. HTTP 200 at the same path on 2026-12-27 in Codex. No BSC testnet listed."
+  },
+  "indexer": {
+    "url": "https://galileo.v2.prod.heliax.app",
+    "source": "VITE_APP_INDEXER_BASE_URL read from the live anomapay.app JS bundle on 2026-12-26"
+  },
+  "explorer": {
+    "contracts": "https://explorer.anoma.net/contracts",
+    "source": "Anoma Explorer contracts catalogue (erc20_forwarder v2, generic_call_forwarder v2, protocol_adapter v2 - production), read 2026-12-26"
+  },
+  "reviewedAt": "2026-12-27"
+}
