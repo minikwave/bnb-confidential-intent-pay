@@ -191,6 +191,7 @@ const evidence = {
       ]
     }
   ],
+  "addressBytes": 135,
   "at": "2026-12-27T07:39:36.447Z",
   "assets": 235,
   "block": 150880014,

@@ -4,6 +4,10 @@ Sources: AnomaPay docs (`docs.anoma.net/anoma-pay-introduction`, `sdk-overview`,
 NEAR Intents docs (`Confidential Swaps`, `Confidential Intents`, Terms of Service §7.1).
 This page states limits as plainly as the benefits; the demo and receipts carry the same wording.
 
+## What the public lesson reveals
+
+The demo ships synthetic addresses, invoice terms and sample hashes to every visitor. No real recipient should use those addresses. The format checker and receipt comparisons operate in the browser. Anyone can inspect or reproduce the examples. The SDK encryption exercise took place locally, separately from these public records. The pool transfer is simulated and the invoice stays on HOLD.
+
 ## Workflow A — AnomaPay on BNB Smart Chain
 
 AnomaPay V1 keeps value in an Anoma shielded pool on BSC. "Shielded (private)" means ownership

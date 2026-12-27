@@ -21,3 +21,11 @@ for (const name of ['sdk-local', 'quote-standard', 'quote-basic']) {
   JSON.parse(json);
   emit(path, json);
 }
+
+/* The reviewed film and chapter data travel with the source. */
+if (existsSync('video/demo.mp4')) {
+  for (const name of ['index.html', 'player.js', 'style.css', 'poster.png', 'demo.mp4', 'captions.en.srt']) {
+    const path = 'video/' + name;
+    emit(path, readFileSync(path));
+  }
+}

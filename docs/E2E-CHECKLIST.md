@@ -1,5 +1,6 @@
 # End-to-end checklist · zero-fund release
 
+- [x] Shorten and restore the sample Pay Address, inspect seven saved SDK checks, then edit the amount by one base unit. Confirm both receipt states retain HOLD. See [48 tests](../evidence/onboarding.tap).
 - [x] Re-run the unchanged baseline suite. See [35 original tests](../evidence/original.tap).
 - [x] Match public AnomaPay BSC contract and token metadata. Review the refreshed public transfer logic reference.
 - [x] Build the SDK payload locally with a disposable signer. Keep the in-memory pool labelled as simulated.

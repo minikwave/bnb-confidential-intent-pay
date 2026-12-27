@@ -14,6 +14,7 @@
 
 ## What is new (built for this hackathon, 2026-12-26)
 
+- `replay/` — browser exercise for sample Pay Address format, recorded SDK checks, receipt edits and the separate NEAR comparison. `tests/onboarding.test.mjs` compares browser outcomes with the installed SDK.
 - `src/domain/intent.mjs` — the `ConfidentialIntent (cip/1)` schema, canonical criteria preimage, `criteriaHash === intentHash`, commitment.
 - `src/domain/receipt.mjs` — typed settlement references, clearing record / `clearing_digest`, ERC-XXXX v2 draft receipt builder, 25-check verifier.
 - `src/domain/disclosure.mjs` — ToS §7.1 / AnomaPay disclosure strings and the forbidden-claim list.

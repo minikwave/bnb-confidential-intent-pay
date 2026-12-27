@@ -83,6 +83,10 @@ export function scanTree(rootDir) {
         read('demo/index.html').includes('remain public transactions'),
     },
     {
+      name: 'hosted AnomaPay lesson labels the simulation, HOLD and public NEAR deposit and payout',
+      ok: ['DRY RUN', 'HOLD', NEAR_DISCLOSURE].every(value => read('replay/index.html').includes(value)),
+    },
+    {
       name: 'no .env file is committed',
       ok: !read('.env') && !read('config/.env'),
     },

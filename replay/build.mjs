@@ -36,7 +36,12 @@ const receipts=['anomapay','near'].map((name,index)=>{
   return {record,expected:r.clearingDigest.value,deliverable:r.ercXXXX.receipt.deliverableHash,
     disclosures:r.disclosures};
 });
-const snapshot={receipts,at:standard.utc,assets:assets.tokenCount,block:Number(chain[1].response.result),
+assert.equal(sdk.payAddressBytes,135);
+const preview=receipts[0].record.settlementMeta.depositPreview;
+assert.equal(preview.submitted,false);
+assert.equal(preview.resourceCount,2);
+assert(receipts[0].record.payee.startsWith('anomapay-pay-address:'));
+const snapshot={receipts,addressBytes:sdk.payAddressBytes,at:standard.utc,assets:assets.tokenCount,block:Number(chain[1].response.result),
   sdk:sdk.sdk,checks:sdk.checks,health:api[1].response.version,quote:standard.response.quote,
   runs:[standard,basic].map(r=>({status:r.status,ms:r.elapsedMs,mode:r.request.confidentiality||'standard',
     dry:r.request.dry,depositRoute:r.depositRoutePresent,message:r.response.message,sha:r.responseSha256}))};

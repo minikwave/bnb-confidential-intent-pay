@@ -1,12 +1,21 @@
-# Confidential Intent Pay · AnomaPay + NEAR
+# Confidential Intent Pay · AnomaPay onboarding
 
-**[Launch interactive demo ↗](https://minikwave.github.io/bnb-confidential-intent-pay/)** · [Source for this demo](replay/)
+**[Try the invoice demo](https://minikwave.github.io/bnb-confidential-intent-pay/) · [Watch the two-minute video](https://minikwave.github.io/bnb-confidential-intent-pay/video/) · [Inspect the AnomaPay receipt](evidence/receipt-anomapay.json)**
 
-A freelancer wants to verify an invoice without exposing a wallet or sending funds. This demo turns the invoice into a payment intent, tests two possible routes, and produces a receipt that anyone can check locally. **Both receipts stay on HOLD.** A valid digest confirms that the sample terms and recorded outcome agree. It cannot establish payment.
+A freelancer sends a payment request for **1 USDC on BNB Smart Chain**. The client sees a long Pay Address and a receipt. Was the address copied correctly? Has the amount changed? Can either check tell the freelancer that payment arrived?
 
-Compare the recorded NEAR responses, then choose a synthetic receipt and change its amount by one base unit. The browser checks one SHA-256 digest against two stored fields. Both receipts stay on HOLD. Run the local app for all 25 checks per receipt.
+### Try it without a wallet
 
-[Two-minute demo](DEMO.md) · [Open the recorded comparison](replay/index.html) · [Partner checklist](PARTNER-JWT.md) · [Architecture](docs/ARCHITECTURE.md)
+| Action | What to look for | What that tells you |
+|---|---|---|
+| **Remove 3 characters** from the sample AnomaPay Pay Address, then restore it | 135 bytes → 133 bytes → 135 bytes | The browser detects the incomplete address. Even a correct checksum cannot identify the recipient. |
+| Expand **SDK 2.0.1** | Seven checks from the [local SDK run](evidence/sdk-local.json) | Node validated a disposable address and recovered an encrypted intent. The published example uses synthetic data. |
+| **Add 1 base unit** to the original invoice record, then **Reset amount** | Match → Mismatch → Match | The browser computes SHA-256 and compares it with two saved fields. The original unsigned receipt stays on **HOLD**. |
+| In the separate NEAR example, switch from **Standard** to **Confidential** | An expired estimate becomes an authentication prompt | A public quote cannot stand in for a confidential quote. |
+
+**The payment decision** · Keep the invoice open. The demo prepared two mint resources with the Anoma SDK, simulated a pool transfer in memory and never submitted a proof or transaction. Payment needs independent settlement evidence.
+
+[Architecture](docs/ARCHITECTURE.md) · [Privacy model](docs/PRIVACY-MODEL.md) · [Onboarding source](replay/) · [Recording script](DEMO.md) · [NEAR partner checklist](PARTNER-JWT.md)
 
 ## Run the app
 
@@ -16,6 +25,7 @@ Use Node.js 22.14+ and npm. Run the commands at the project root. No wallet, API
 npm ci --ignore-scripts --no-audit --no-fund
 npm test
 npm run guard
+npm run local
 npm run dry-run
 npm run verify -- out/receipt-anomapay.json
 npm run verify -- out/receipt-near.json
@@ -24,7 +34,7 @@ npm run demo
 
 Choose **AnomaPay**, select **Create intent & pay (dry run)**, then **Verify digests**. Repeat with **NEAR Confidential Intents**. The first flow builds an SDK payload locally and simulates a pool transfer. The second validates a private quote request locally and stops at `auth-required`. The server ignores partner credentials for both demo flows.
 
-For an offline comparison, open the cloned `replay/index.html` directly. Toggle **Standard** and **Confidential**, then open **Inspect recorded request**. This separate lesson uses a second route and archived responses. Run `npm run replay` to rebuild it from reviewed evidence. The original app under `demo/` requires the local server.
+For the offline lesson, open `replay/index.html` in a browser with Web Crypto support. Run `npm run replay` to rebuild the example from reviewed evidence. The separate app in `demo/` requires the local server. The full verifier runs all 25 consistency checks on each receipt.
 
 ## Architecture
 
@@ -39,7 +49,10 @@ flowchart LR
   G --> R
   R --> V["Verify 25 consistency checks"]
   L["Read-only probes · synthetic addresses"] --> S["Archived public estimate and authentication responses"]
-  S --> U["Offline replay"]
+  S --> U["Separate NEAR comparison · recorded responses"]
+  R --> D["Public AnomaPay sample · original receipt"]
+  D --> T["Browser checks · address format and SHA-256"]
+  T --> H["Invoice remains on HOLD"]
 ```
 
 ### Local and simulated work
@@ -50,9 +63,9 @@ flowchart LR
 | Pool | In-memory `DryRunShieldedPool` with `sim:anomapay:*` identifiers | No live shielded transfer or real balance |
 | NEAR | Offline asset and request validation. The adapter tests use mock transports. Separate public API probes are archived below | No user session, partner-authenticated quote, deposit, settlement or silent public fallback |
 | Receipts | [AnomaPay](evidence/receipt-anomapay.json) and [NEAR](evidence/receipt-near.json) each passed 25 local checks. The verdict is HOLD and each draft is unsigned | No independent attestation, settled funds or on-chain proof |
-| Extra SDK lesson | `npm run local` checks a disposable Pay Address and encrypts and reopens a sample invoice using a saved estimate | The example does not route a Pay Address into a 1Click recipient field |
+| AnomaPay address lesson | `npm run local` checks a disposable Pay Address and encrypts and reopens a sample invoice using a saved estimate | The example does not route a Pay Address into a 1Click recipient field |
 
-The original [35 tests](evidence/original.tap) passed before integration. The [combined 45 tests](evidence/tests.tap) cover the original scenarios plus eight verification checks and two integration checks. The refreshed suite uses ephemeral test inputs and expects the reviewed Heliax public reference. Legacy fallback has a separate test. Test-only simulated passkey PRF data and synthetic EVM addresses never represent a customer. Never fund any demo address. The serialized reports omit the raw resource payload, witness signature, seeds and private keys. The sample receipt contains terms and public identifiers in clear text. Only share synthetic examples.
+The original [35 tests](evidence/original.tap) passed before integration. The [combined 45 tests](evidence/tests.tap) cover the original scenarios plus eight verification checks and two integration checks. The [48-test onboarding suite](evidence/onboarding.tap) adds three [regression tests](tests/onboarding.test.mjs) for Pay Address compatibility with the SDK, receipt changes and the NEAR authentication boundary. The refreshed suite uses ephemeral test inputs and expects the reviewed Heliax public reference. Legacy fallback has a separate test. Test-only simulated passkey PRF data and synthetic EVM addresses never represent a customer. Never fund any demo address. The serialized reports omit the raw resource payload, witness signature, seeds and private keys. The sample receipt contains terms and public identifiers in clear text. Only share synthetic examples.
 
 ## Read-only API evidence · 27 December 2026 UTC
 

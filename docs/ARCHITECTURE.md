@@ -1,5 +1,15 @@
 # Architecture
 
+## AnomaPay onboarding in the browser
+
+The [hosted demo](https://minikwave.github.io/bnb-confidential-intent-pay/) teaches three checks with different trust boundaries. Users never enter private information. The page makes no API calls.
+
+1. **Address format.** The synthetic recipient comes from the [AnomaPay receipt](../evidence/receipt-anomapay.json). The browser decodes the Base58 sample and compares its byte count and CRC-32 checksum with the SDK format. Shortening the displayed address does not alter the invoice. A valid format cannot establish ownership.
+2. **Receipt consistency.** An independent copy of the clearing record changes by one base unit. Web Crypto computes SHA-256 over the sorted JSON and compares it with the recorded clearing digest and deliverable hash. Both outcomes leave the unsigned verdict on HOLD. The local verifier checks 25 conditions.
+3. **Quote visibility.** An independent 100 USDT route shows two archived NEAR responses. The 1 USDC AnomaPay receipt never enters this comparison. A separate NEAR draft illustrates the authentication gate.
+
+The [build script](../replay/build.mjs) validates the reviewed samples before writing the static bundle. The seven SDK checks are saved evidence from [a local Node process](../scripts/sdk.mjs) with a disposable keyring. Neither keys nor a proof service are needed in the browser.
+
 ## Modules
 
 ```
