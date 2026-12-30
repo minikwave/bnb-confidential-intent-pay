@@ -17,6 +17,21 @@ A freelancer sends a payment request for **1 USDC on BNB Smart Chain**. The clie
 
 [Architecture](docs/ARCHITECTURE.md) · [Privacy model](docs/PRIVACY-MODEL.md) · [Onboarding source](replay/) · [Recording script](DEMO.md) · [NEAR partner checklist](PARTNER-JWT.md)
 
+## Integration checks · 30 December 2026 UTC
+
+[Local test run · 59/59 passed](evidence/integration-tests.txt) with Node.js 24.22.3.
+
+AnomaPay is the main invoice flow. NEAR is a separate **BSC → Arbitrum** quote experiment. The app never forwards the AnomaPay Pay Address to a quote service. Every receipt stays on **HOLD**.
+
+| Evidence | Observed result | Boundary |
+|---|---|---|
+| [AnomaPay SDK 2.0.1](docs/ANOMAPAY-TRANSFER.md) · [local output](evidence/anomapay-transfer.json) | The SDK built private transfer parameters for 1 USDC and a split of 0.75 to the payee plus 0.25 back to the sender. It rejected an overspend, zero amount and a token mismatch. | Synthetic input resource and ephemeral keys. No prover, payment or broadcast. |
+| [Heliax BSC configuration](evidence/anomapay-bsc-recheck.json) | HTTP 200. The BSC references matched our fixture. | Public configuration only. No BSC testnet in this response. |
+| [NEAR 1Click comparison](docs/NEAR-EVIDENCE.md) · [capture](evidence/near-dry.json) | 235 assets. The public dry request returned **201** with an estimated 0.994398 USDC for 1 USDC. Basic and advanced each returned **401**. | Expired estimate. No authenticated confidential quote or deposit. The adapter stops without falling back to public routing. |
+| [Privacy Pools v2 asset check](docs/PRIVACY-POOLS.md) | The BSC USDC contract used by this invoice was absent from the relayer's chain 56 catalog. | Separate compatibility check. No asset substitution, SDK deposit or private transfer. |
+
+After installation, run `node --no-deprecation scripts/anomapay-transfer.mjs` locally. Run `node scripts/near-evidence.mjs` separately for public dry quotes. The [HackQuest NEAR brief](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) calls for a confidential intent in a core flow. The 201 response demonstrates only the public comparison. The [authentication guide](https://docs.near-intents.org/integration/distribution-channels/1click-api/authentication) distinguishes integration credentials from end-user authorization.
+
 ## Run the app
 
 Use Node.js 22.14+ and npm. Run the commands at the project root. No wallet, API credentials or funded account is required. Open [the local app](http://127.0.0.1:5173/) after starting the demo.
