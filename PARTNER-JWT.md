@@ -1,5 +1,7 @@
 # NEAR 1Click 파트너 JWT 발급·연동 체크리스트
 
+[추가 실측](docs/NEAR-SESSION.md)에서 임시 계정의 사용자 인증은 두 번 모두 201이었고 기본 기밀 견적은 두 번 모두 401이었습니다. 기존 파트너 키는 로컬 터미널에서 `npm run near:partner`를 실행한 뒤 숨김 입력란에만 입력하세요. 사용자 세션과 함께 보낸 결과는 아직 미확인입니다. 아래 PDF와 기존 기록은 최초 무인증 대조 시점 자료입니다.
+
 [한 페이지 PDF](PARTNER-JWT.pdf) · [원본 경로 실측](evidence/live-probes.json)에서 일반 201, 기밀 basic과 advanced 모두 401을 확인했다.
 
 **현재 상태**  2026-12-27 기준 일반 견적은 무인증 [201](evidence/quote-standard.json), `confidentiality: "basic"`을 추가한 견적은 [401](evidence/quote-basic.json)이었다. 두 요청 모두 `dry: true`였다. 응답은 사용자 인증을 요구했다. 파트너 JWT만으로 해결되는지는 확인되지 않았다.

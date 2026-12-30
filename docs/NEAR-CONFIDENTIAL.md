@@ -1,5 +1,7 @@
 # NEAR Confidential Intents — what the 1Click API accepts, verified 2026-12-26
 
+For later user authentication results and the opt-in command see [session checks](NEAR-SESSION.md).
+
 Sources: `docs.near-intents.org` — Confidential Swaps, Confidential Intents, Making a Request,
 API Keys (Authentication). Live probes were run read-only on 2026-12-26 (`npm run probe:live`,
 raw output in `out/live-probes.json`). **No deposit, no swap, no JWT was used or invented.**

@@ -1,5 +1,7 @@
 # Privacy Pools v2 on BNB Chain
 
+The [new SDK check](../examples/privacy-pools/README.md) now reads direct-deposit eligibility and unit limits on BSC separately from this initial catalog comparison.
+
 **Public catalog result for this demo — HOLD_ASSET_NOT_LISTED**
 
 The [demo receipt](../evidence/receipt-anomapay.json) requests one BSC USDC. An [independent read-only check](../evidence/privacy-pools.json) on 2026-12-30 UTC found BNB, USDT, FDUSD, U and ppUSDT in the [production relayer catalog](https://relayer-v2-prod-149184580131.us-east1.run.app/v1/details) for chain 56. It did not list the requested USDC contract. The standalone checker holds this route. It never substitutes another asset or chain. The main app's payment flow is unchanged.

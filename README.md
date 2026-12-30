@@ -17,6 +17,15 @@ A freelancer sends a payment request for **1 USDC on BNB Smart Chain**. The clie
 
 [Architecture](docs/ARCHITECTURE.md) · [Privacy model](docs/PRIVACY-MODEL.md) · [Onboarding source](replay/) · [Recording script](DEMO.md) · [NEAR partner checklist](PARTNER-JWT.md)
 
+## Live preflight · an open invoice after two independent checks
+
+| Question | Evidence | Decision |
+|---|---|---|
+| Can the contractor get a confidential NEAR estimate using a fresh user session? | [Two empty ownership proofs](docs/NEAR-SESSION.md) returned **201**. The corresponding user-only basic dry quotes returned **401**. The second reported `Invalid token`. [Recorded responses](evidence/near-session.json) | **HOLD**. No authenticated confidential quote. No advanced request after a rejected basic request. The opt-in `npm run near:partner` command can check both credentials without storing them. |
+| Can the invoice's BSC USDC go directly into Privacy Pools v2? | The [official SDK example](examples/privacy-pools/README.md) reads the vault, asset configuration, units and a share preview. [Thirteen returned values](evidence/privacy-pools-bsc.json) at [block 142400218](https://bscscan.com/block/142400218) show that direct USDC and USDT deposits were disabled. | **HOLD**. The 1 USDC invoice stays unchanged. The separate share preview returned about 9.934 ppUSDT for ten underlying units, below the minimum of ten shares. |
+
+The [offline test results](evidence/session-tests.txt) include both suites. See the separate installation step for the [optional SDK](examples/privacy-pools/README.md). No live deposit, token substitution, proof submission or settlement was attempted.
+
 ## Integration checks · 30 December 2026 UTC
 
 [Local test run · 59/59 passed](evidence/integration-tests.txt) with Node.js 24.22.3.
@@ -76,7 +85,7 @@ flowchart LR
 |---|---|---|
 | AnomaPay | Real SDK keyrings, Pay Address validation, ARM mint resources and action-tree witness. A fresh unfunded signer creates a local Permit2 typed-data signature | No wallet connection, approval, proof job, deposit or chain transaction |
 | Pool | In-memory `DryRunShieldedPool` with `sim:anomapay:*` identifiers | No live shielded transfer or real balance |
-| NEAR | Offline asset and request validation. The adapter tests use mock transports. Separate public API probes are archived below | No user session, partner-authenticated quote, deposit, settlement or silent public fallback |
+| NEAR | Offline asset and request validation. The adapter tests use mock transports. Separate public API probes are archived below | The hosted lesson has no user session. See the separate CLI session check above. No successful private quote, deposit, settlement or silent public fallback |
 | Receipts | [AnomaPay](evidence/receipt-anomapay.json) and [NEAR](evidence/receipt-near.json) each passed 25 local checks. The verdict is HOLD and each draft is unsigned | No independent attestation, settled funds or on-chain proof |
 | AnomaPay address lesson | `npm run local` checks a disposable Pay Address and encrypts and reopens a sample invoice using a saved estimate | The example does not route a Pay Address into a 1Click recipient field |
 

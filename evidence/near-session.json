@@ -1,0 +1,88 @@
+{
+  "schema": "cip/near-session-audit/v1",
+  "runs": [
+    {
+      "schema": "cip/near-session/v1",
+      "identity": {
+        "status": 201,
+        "saltBlock": 231387649,
+        "utc": "2026-12-30T16:28:44.786Z",
+        "proof": "erc191",
+        "intents": 0,
+        "identity": "ephemeral",
+        "partnerKeyUsed": false
+      },
+      "endpoint": "https://1click.chaindefuser.com/v0/quote",
+      "capturedUTC": "2026-12-30T16:28:45.591Z",
+      "observations": [
+        {
+          "level": "basic",
+          "request": {
+            "dry": true,
+            "swapType": "EXACT_INPUT",
+            "slippageTolerance": 100,
+            "originAsset": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+            "depositType": "ORIGIN_CHAIN",
+            "destinationAsset": "nep141:arb-0xaf88d065e77c8cc2239327c5edb3a432268e5831.omft.near",
+            "amount": "1000000000000000000",
+            "recipient": "0x1111111111111111111111111111111111111111",
+            "recipientType": "DESTINATION_CHAIN",
+            "refundTo": "0x2222222222222222222222222222222222222222",
+            "refundType": "ORIGIN_CHAIN",
+            "deadline": "2026-12-30T16:33:45.249Z",
+            "confidentiality": "basic"
+          },
+          "http": 401,
+          "code": "AUTH_REQUIRED",
+          "status": "auth-required",
+          "elapsedMs": 332,
+          "verifiedChecks": 25,
+          "verdict": "HOLD"
+        }
+      ],
+      "executionAttempted": false
+    },
+    {
+      "schema": "cip/near-session/v1",
+      "identity": {
+        "status": 201,
+        "saltBlock": 231387769,
+        "utc": "2026-12-30T16:29:52.911Z",
+        "proof": "erc191",
+        "intents": 0,
+        "identity": "ephemeral",
+        "partnerKeyUsed": false
+      },
+      "endpoint": "https://1click.chaindefuser.com/v0/quote",
+      "capturedUTC": "2026-12-30T16:29:53.648Z",
+      "observations": [
+        {
+          "level": "basic",
+          "request": {
+            "dry": true,
+            "swapType": "EXACT_INPUT",
+            "slippageTolerance": 100,
+            "originAsset": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+            "depositType": "ORIGIN_CHAIN",
+            "destinationAsset": "nep141:arb-0xaf88d065e77c8cc2239327c5edb3a432268e5831.omft.near",
+            "amount": "1000000000000000000",
+            "recipient": "0x1111111111111111111111111111111111111111",
+            "recipientType": "DESTINATION_CHAIN",
+            "refundTo": "0x2222222222222222222222222222222222222222",
+            "refundType": "ORIGIN_CHAIN",
+            "deadline": "2026-12-30T16:34:53.322Z",
+            "confidentiality": "basic"
+          },
+          "http": 401,
+          "code": "AUTH_REQUIRED",
+          "status": "auth-required",
+          "elapsedMs": 319,
+          "verifiedChecks": 25,
+          "verdict": "HOLD",
+          "diagnostic": "Invalid token"
+        }
+      ],
+      "executionAttempted": false
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 // Workflow B — NEAR Confidential Intents via the 1Click API (dry-run adapter).
 //
 // The adapter turns a `near-confidential` ConfidentialIntent into a schema-validated 1Click
-// quote request. The adapter gates explicit API calls on partner configuration.
-// A user session may also be required. Partner-only access remains unverified.
+// quote request. The optional demo session is restricted to authenticated dry quotes.
+// The existing partner-only path remains separate and has no live success claim.
 // It never fabricates a quote: in dry-run `quote` stays null and the receipt verdict is HOLD /
-// AWAITING_OBSERVATION. A real quote is requested only when requestLive:true and a JWT exists.
+// AWAITING_OBSERVATION. A real quote is requested only when requestLive:true and credentials exist.
 
 import { EVM_ADDRESS_RE, ISO_RE } from '../../lib/canonical.mjs';
 import {
@@ -23,15 +23,18 @@ export const QUOTE_PATH = '/v0/quote';
 export const TOKENS_PATH = '/v0/tokens';
 
 export class NearIntentsAdapter {
-  constructor({ fetchImpl = globalThis.fetch, snapshot = loadAssetSnapshot(), env = process.env, baseUrl } = {}) {
+  #session;
+  constructor({ fetchImpl = globalThis.fetch, snapshot = loadAssetSnapshot(), env = process.env, baseUrl, session } = {}) {
     this.fetchImpl = fetchImpl;
     this.snapshot = snapshot;
     this.env = env;
     this.baseUrl = baseUrl ?? snapshot.oneClickApi?.baseUrl ?? ONE_CLICK_BASE_URL;
-    this.jwt = readJwtFromEnv(env);
+    this.#session = session;
+    this.jwt = session ? null : readJwtFromEnv(env);
   }
 
   get auth() {
+    if (this.#session) return {present: true, header: 'Authorization', source: 'ephemeral-demo'};
     return describeAuth(this.jwt, this.env);
   }
 
@@ -96,7 +99,7 @@ export class NearIntentsAdapter {
   }
 
   /**
-   * POST /v0/quote. Without a JWT a confidential request is not even attempted (the live API
+   * POST /v0/quote. Without credentials a confidential request is not even attempted (the live API
    * answers 401 for it); `public` quotes are unauthenticated (verified 201).
    */
   async requestQuote(request) {
@@ -104,7 +107,8 @@ export class NearIntentsAdapter {
     if (parsed.dry !== true) throw new Error('Only dry quotes are supported');
     if (this.baseUrl !== ONE_CLICK_BASE_URL) throw new Error('Unexpected 1Click host');
     const needsAuth = parsed.confidentiality !== 'public';
-    if (needsAuth && !this.jwt) {
+    if (this.#session) return this.#session.quote(parsed);
+    if (needsAuth && !this.jwt && !this.#session) {
       return {
         ok: false,
         code: 'AUTH_REQUIRED',
@@ -168,7 +172,7 @@ export class NearIntentsAdapter {
 
   /**
    * Dry-run for a near-confidential intent: validates the quote request, records the auth
-   * state, and (only with requestLive:true and a JWT) asks the real API for a dry quote.
+   * state, and (only with requestLive:true and explicit credentials) asks the real API for a dry quote.
    */
   async dryRunPay({ intent: intentInput, refundTo, now = new Date(), requestLive = false }) {
     const intent = parseConfidentialIntent(intentInput);
@@ -179,7 +183,7 @@ export class NearIntentsAdapter {
     const needsAuth = request.confidentiality !== 'public';
     let result = { request, auth, quote: null, status: 'quote-ready', error: null };
 
-    if (needsAuth && !this.jwt) {
+    if (needsAuth && !this.jwt && !this.#session) {
       result = {
         request,
         auth,

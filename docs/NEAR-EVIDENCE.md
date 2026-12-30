@@ -1,5 +1,7 @@
 # NEAR Intents · 1Click verification
 
+The [authenticated control](NEAR-SESSION.md) records two later logins and the quote results separately.
+
 NEAR is the separate cross-chain quote example in Confidential Intent Pay. The AnomaPay flow never sends a Pay Address to 1Click. This check measures the public API and the app's response to missing authentication. A confidential quote and settlement remain unverified.
 
 ## Recorded run · 30 Dec 2026, 15:47 UTC
