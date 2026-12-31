@@ -101,3 +101,6 @@ h1{font-size:clamp(32px,3.6vw,45px);margin:3px 0}
   .address-box{padding:12px}
   .layout{display:block}
 }
+.intro .near-link{font-size:15px;font-weight:600;text-underline-offset:3px;color:var(--teal)}
+header .audit-link{white-space:nowrap;color:var(--accent,var(--teal));font-weight:600;text-underline-offset:4px;text-decoration:underline}
+@media(max-width:600px){header .audit-link{font-size:12px}header .brand{max-width:51%}}

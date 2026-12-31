@@ -1,0 +1,209 @@
+{
+  "utc": "2026-12-31T03:09:58.425Z",
+  "rpc": "https://bsc-dataseed.binance.org/",
+  "chainId": 56,
+  "blockNumber": "142485166",
+  "blockHash": "0x90def75c9b19875abc7d1422eb6409709c0eed2d1140170e5a134ad66156cdfd",
+  "result": {
+    "sdk": "@0xbow/privacy-pools-v2-sdk@1.1.0",
+    "entrypoint": "0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3",
+    "poolVault": "0x0eb42804bf897662af851370eaeadcdbec1b97ed",
+    "catalogUtc": "2026-12-30T15:49:56.882Z",
+    "configs": {
+      "USDC": {
+        "address": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+        "enabled": false,
+        "minimumAtomic": "0",
+        "vettingFeeBps": "0",
+        "maximumRelayFeeAtomic": "0",
+        "inRecordedRelayerList": false
+      },
+      "BNB": {
+        "address": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "enabled": true,
+        "minimumAtomic": "20000000000000000",
+        "vettingFeeBps": "0",
+        "maximumRelayFeeAtomic": "2000000000000000000",
+        "inRecordedRelayerList": true
+      },
+      "ppUSDT": {
+        "address": "0x6c17be9c864254ca4b2d36223f31ade94b4d64c2",
+        "enabled": true,
+        "minimumAtomic": "10000000000000000000",
+        "vettingFeeBps": "0",
+        "maximumRelayFeeAtomic": "1200000000000000000000",
+        "inRecordedRelayerList": true
+      },
+      "USDT": {
+        "address": "0x55d398326f99059ff775485246999027b3197955",
+        "enabled": false,
+        "minimumAtomic": "10000000000000000000",
+        "vettingFeeBps": "0",
+        "maximumRelayFeeAtomic": "1200000000000000000000",
+        "inRecordedRelayerList": true
+      },
+      "FDUSD": {
+        "address": "0xc5f0f7b66764f6ec8c8dff7ba683102295e16409",
+        "enabled": true,
+        "minimumAtomic": "10000000000000000000",
+        "vettingFeeBps": "0",
+        "maximumRelayFeeAtomic": "1200000000000000000000",
+        "inRecordedRelayerList": true
+      },
+      "U": {
+        "address": "0xce24439f2d9c6a2289f741120fe202248b666666",
+        "enabled": true,
+        "minimumAtomic": "10000000000000000000",
+        "vettingFeeBps": "0",
+        "maximumRelayFeeAtomic": "1200000000000000000000",
+        "inRecordedRelayerList": true
+      }
+    },
+    "original": {
+      "symbol": "USDC",
+      "amountAtomic": "1000000000000000000",
+      "result": "HOLD_DISABLED",
+      "assetSubstituted": false
+    },
+    "examples": [
+      {
+        "symbol": "BNB",
+        "decimals": 18,
+        "minimumUnits": "0.02",
+        "oneAtomicBelow": "HOLD_BELOW_MINIMUM",
+        "atMinimum": "MEETS_ASSET_MINIMUM_ONLY"
+      },
+      {
+        "symbol": "ppUSDT",
+        "decimals": 18,
+        "minimumUnits": "10",
+        "oneAtomicBelow": "HOLD_BELOW_MINIMUM",
+        "atMinimum": "MEETS_ASSET_MINIMUM_ONLY"
+      }
+    ],
+    "proofGenerated": false,
+    "signed": false,
+    "submitted": false,
+    "fundsMoved": false
+  },
+  "reads": [
+    {
+      "data": "0x4b47002c",
+      "value": "0x0000000000000000000000000eb42804bf897662af851370eaeadcdbec1b97ed"
+    },
+    {
+      "data": "0xf11b81880000000000000000000000008ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "data": "0xf11b8188000000000000000000000000eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "value": "0x000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000470de4df82000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001bc16d674ec80000"
+    },
+    {
+      "data": "0xf11b81880000000000000000000000006c17be9c864254ca4b2d36223f31ade94b4d64c2",
+      "value": "0x00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000008ac7230489e8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000410d586a20a4c00000"
+    },
+    {
+      "data": "0xf11b818800000000000000000000000055d398326f99059ff775485246999027b3197955",
+      "value": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008ac7230489e8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000410d586a20a4c00000"
+    },
+    {
+      "data": "0xf11b8188000000000000000000000000c5f0f7b66764f6ec8c8dff7ba683102295e16409",
+      "value": "0x00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000008ac7230489e8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000410d586a20a4c00000"
+    },
+    {
+      "data": "0xf11b8188000000000000000000000000ce24439f2d9c6a2289f741120fe202248b666666",
+      "value": "0x00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000008ac7230489e8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000410d586a20a4c00000"
+    }
+  ],
+  "units": {
+    "decimals": {
+      "BNB": 18,
+      "USDC": 18,
+      "USDT": 18,
+      "ppUSDT": 18,
+      "FDUSD": 18,
+      "U": 18
+    },
+    "boundaries": {
+      "BNB": {
+        "below": {
+          "amount": "0.019999999999999999",
+          "result": "HOLD_BELOW_MINIMUM"
+        },
+        "exact": {
+          "amount": "0.02",
+          "result": "MEETS_ASSET_MINIMUM_ONLY"
+        }
+      },
+      "ppUSDT": {
+        "below": {
+          "amount": "9.999999999999999999",
+          "result": "HOLD_BELOW_MINIMUM"
+        },
+        "exact": {
+          "amount": "10",
+          "result": "MEETS_ASSET_MINIMUM_ONLY"
+        }
+      },
+      "FDUSD": {
+        "below": {
+          "amount": "9.999999999999999999",
+          "result": "HOLD_BELOW_MINIMUM"
+        },
+        "exact": {
+          "amount": "10",
+          "result": "MEETS_ASSET_MINIMUM_ONLY"
+        }
+      },
+      "U": {
+        "below": {
+          "amount": "9.999999999999999999",
+          "result": "HOLD_BELOW_MINIMUM"
+        },
+        "exact": {
+          "amount": "10",
+          "result": "MEETS_ASSET_MINIMUM_ONLY"
+        }
+      }
+    },
+    "preview": {
+      "underlyingAtomic": "10000000000000000000",
+      "shareAtomic": "9933896417134230421",
+      "shareUnits": "9.933896417134230421",
+      "amountCheck": "HOLD_BELOW_MINIMUM"
+    }
+  },
+  "unitReads": [
+    {
+      "to": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+      "data": "0x313ce567",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000012"
+    },
+    {
+      "to": "0x55d398326f99059ff775485246999027b3197955",
+      "data": "0x313ce567",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000012"
+    },
+    {
+      "to": "0x6c17be9c864254ca4b2d36223f31ade94b4d64c2",
+      "data": "0x313ce567",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000012"
+    },
+    {
+      "to": "0xc5f0f7b66764f6ec8c8dff7ba683102295e16409",
+      "data": "0x313ce567",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000012"
+    },
+    {
+      "to": "0xce24439f2d9c6a2289f741120fe202248b666666",
+      "data": "0x313ce567",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000012"
+    },
+    {
+      "to": "0x6c17be9c864254ca4b2d36223f31ade94b4d64c2",
+      "data": "0xef8b30f70000000000000000000000000000000000000000000000008ac7230489e80000",
+      "value": "0x00000000000000000000000000000000000000000000000089dc4a28cacfbb95"
+    }
+  ]
+}

@@ -10,12 +10,12 @@
 <script defer src="demo.js"></script>
 </head>
 <body>
-<header><div class="brand"><i></i>Confidential Intent Pay</div><div class="row"><a href="https://minikwave.github.io/bnb-confidential-intent-pay/video/">Watch 2 min ↗</a><span class="tag">DRY RUN</span></div></header>
+<header><div class="brand"><i></i>Confidential Intent Pay</div><div class="row"><a class="audit-link" href="./review/index.html">Review evidence</a><a href="https://minikwave.github.io/bnb-confidential-intent-pay/video/">Watch 2 min ↗</a><span class="tag">DRY RUN</span></div></header>
 <main>
 <div class="intro">
 <div class="eyebrow">ANOMAPAY &nbsp; / &nbsp; SAMPLE INVOICE</div>
 <h1>Can I trust this payment request?</h1>
-<p>Check a sample recipient and a 1 USDC receipt on BNB Smart Chain. No wallet or funds needed.</p>
+<p>Check a 1 USDC invoice on BNB Smart Chain. No wallet required.<br><a class="near-link" href="./review/index.html#near">NEAR 1Click · Replay both HTTP 201 quotes ↗</a></p>
 </div>
 <div id="onboard">
 <article class="paper">
@@ -42,7 +42,7 @@
 <p class="receipt-intro">This 1 USDC sample uses the original Pay Address. Change one base unit to test the receipt.</p>
 <div class="receipt-grid">
 <div>
-<div class="tabs" role="group" aria-label="Sample receipt"><button id="receipt-anoma" aria-pressed="true">AnomaPay</button><button id="receipt-near" aria-pressed="false">NEAR</button></div>
+<div class="tabs" role="group" aria-label="Sample receipt"><button id="receipt-anoma" aria-pressed="true">AnomaPay</button><button id="receipt-near" aria-pressed="false">NEAR · No key</button></div>
 <p id="receipt-state"></p>
 <div class="label">USDC amount in base units</div>
 <div id="receipt-amount"></div>
@@ -62,7 +62,7 @@
 </section>
 <div class="layout">
 <section class="paper">
-<div class="row"><h2><span class="step">03</span> Compare quotes</h2><span class="small">NEAR 1Click</span></div>
+<div class="row"><h2><span class="step">03</span> Compare earlier quotes</h2><span class="small">NEAR 1Click</span></div>
 <div class="tabs" role="group" aria-label="Recorded quote mode"><button id="standard" aria-pressed="true">Standard</button><button id="basic" aria-pressed="false">Confidential</button></div>
 <div aria-live="polite">
 <div class="label">You specify <span>BNB Smart Chain</span></div>
@@ -75,7 +75,7 @@
 <details><summary>Inspect recorded request</summary><pre id="record"></pre><a id="raw">Open JSON ↗</a></details>
 </section>
 <aside><h2>What changes with a quote?</h2>
-<div class="story"><span>1</span><div><h3>A separate NEAR example</h3><p>Compare two saved requests for 100 USDT. Only the confidentiality field changes.</p></div></div>
+<div class="story"><span>1</span><div><h3>Which route used a partner key?</h3><p>The 100 USDT example used no key. For 1 USDC from BSC to Arbitrum, <a href="./review/index.html#near">Basic and Advanced both returned HTTP 201 ↗</a>. Each estimated 0.994398 USDC. No funds moved.</p></div></div>
 <div class="story"><span>2</span><div><h3>Quote provider</h3><p id="risk"></p></div></div>
 <div class="story"><span>3</span><div><h3>Public chain</h3><p>No transaction was signed. No funds moved. The BSC testnet check was a separate block read.</p></div></div>
 </aside>

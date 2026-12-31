@@ -8,7 +8,7 @@ function select(index) {
   el('result').classList.toggle('gate',gated);
   el('status').textContent = 'HTTP '+r.status+'  ·  '+r.ms+' ms  ·  '+(gated?'Sign-in required':'Estimate only');
   el('meaning').textContent = gated ? r.message+'. No quote was returned.' : 'This historical estimate has expired. It supplied no deposit instructions.';
-  el('risk').textContent = gated ? 'The provider received the sample request and required user authentication. A partner JWT serves a different purpose.' : 'The provider saw the route, amount and synthetic addresses. Local encryption did not make this a confidential quote.';
+  el('risk').textContent = gated ? 'This older request had no partner key. Its failure does not describe the separate 1 USDC partner quotes.' : 'The provider saw the route, amount and synthetic addresses. Local encryption did not make this a confidential quote.';
   el('record').textContent = JSON.stringify({dry:r.dry,confidentiality:gated?'basic':undefined,authorizationSent:false,depositRoute:r.depositRoute,responseSha256:r.sha},null,2);
   el('raw').href = './evidence/quote-'+(gated?'basic':'standard')+'.json';
 }
