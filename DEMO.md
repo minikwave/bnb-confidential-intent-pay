@@ -1,66 +1,48 @@
-# Confidential Intent Pay · AnomaPay · two-minute walkthrough
+# Confidential Intent Pay · AnomaPay
 
-[Watch the recording](https://minikwave.github.io/bnb-confidential-intent-pay/video/) · [Open the demo](https://minikwave.github.io/bnb-confidential-intent-pay/) · [English subtitles](video/captions.en.srt)
+[Watch the two-minute recording](https://minikwave.github.io/bnb-confidential-intent-pay/video/) · [Try the invoice](https://minikwave.github.io/bnb-confidential-intent-pay/) · [Replay the NEAR checks](https://minikwave.github.io/bnb-confidential-intent-pay/review/#near) · [English subtitles](video/captions.en.srt)
 
-A freelancer sends a sample Pay Address and a one-USDC invoice. The browser checks address format and one receipt digest. The SDK results and NEAR responses were saved earlier. All deposits and payouts on public chains remain public transactions.
+A freelancer needs to decide when to release a file. The browser checks an AnomaPay sample address and recalculates a receipt digest. The SDK and NEAR results come from saved evidence. This silent recording shows the local static demo with English captions and highlights. It never sends a live request.
 
-## Recording plan
+## Follow along
 
-| Start | Chapter | On screen |
+| Start | Chapter | Action |
 | --- | --- | --- |
-| 00:00 | AnomaPay | Start at the sample invoice. Keep the 135-byte count visible. |
-| 00:15 | Address checks | Remove three characters. Show 133 bytes, then restore the address and check the checksum. |
-| 00:32 | Local SDK | Expand the seven saved SDK checks. Close the panel to show the two prepared resources. |
-| 00:48 | Receipt integrity | Show the matching digest. Add a base unit, compare both digests, then reset. Keep HOLD visible. |
-| 01:24 | NEAR comparison | Compare the expired standard estimate and the confidential request that returned HTTP 401. |
-| 01:44 | Payment evidence | Return to the AnomaPay receipt. Point to the missing settlement evidence. |
+| 00:00 | Sample invoice | Open the sample invoice for 1 USDC on BNB Smart Chain. |
+| 00:07 | Pay Address | Remove three characters. Restore the address and check the checksum. |
+| 00:27 | Local SDK | Expand the Anoma SDK 2.0.1 results and inspect the local mint preparation. |
+| 00:44 | Receipt integrity | Add one base unit, inspect the digest mismatch and reset the amount. |
+| 01:08 | NEAR 1Click | Open NEAR quotes in the evidence review. Compare User only, Basic and Advanced. |
+| 01:45 | Release decision | Check HOLD and go back to AnomaPay. The synthetic transfer prepared 1 USDC and sent zero. |
+
+## What the quote test establishes
+
+The [user-only sessions](evidence/near-session.json) logged in but received HTTP 401 on the Basic quote. In a separate [partner-only run](evidence/near-partner-only.json), NEAR 1Click returned HTTP 201 for both confidential dry quotes from BSC to Arbitrum. Basic took 816 ms and Advanced took 640 ms. Both estimated 0.994398 USDC for 1 USDC, with a minimum of 0.984454 USDC. These were individual observations, and the estimates are historical.
+
+Each receipt passed 25 local checks. The dry requests returned no deposit address. No swap, payout or settlement occurred. The provider saw the request, and any real deposit or payout would be public on its chain. The recording and static demo need no credentials.
 
 ## English transcript
 
-The captions are embedded in the video. Each timestamp below marks the start of a caption, rounded down to the nearest second.
+**00:00 · Sample invoice**
 
-**00:00** What can you check before paying an invoice?
+A client sends a receipt for 1 USDC. Can a freelancer safely hand over the work?
 
-**00:04** A freelancer sends a client an AnomaPay address with an invoice for one USDC.
+**00:07 · Pay Address**
 
-**00:09** The client needs to know whether the entire address survived the copy and paste.
+First, check the AnomaPay address. The sample contains all 135 bytes. Remove three characters. Only 133 bytes remain. Stop here and ask for the full address. Restore the sample. The checksum passes. Confirm the recipient separately.
 
-**00:14** Remove the last three characters. The decoded address is now two bytes short.
+**00:27 · Local SDK**
 
-**00:20** The browser flags the incomplete address. Ask the freelancer for the original.
+Open the saved SDK checks. Anoma SDK 2.0.1 created a disposable address and recovered an encrypted sample intent locally. The SDK prepared two mint resources in memory. No proof or transfer was sent.
 
-**00:25** Restore it. The length and checksum match. Confirm the recipient's identity separately.
+**00:44 · Receipt integrity**
 
-**00:31** Open the saved results from Anoma SDK 2.0.1.
+Now compare the original unsigned receipt with the invoice amount on BNB Smart Chain. The browser computes the same SHA-256 digest as the one in the saved receipt. Add one base unit. That tiny edit changes the digest. The receipt fails the check. Reset the amount. The digests match again. Payment is still unconfirmed.
 
-**00:35** The SDK validated a sample Pay Address and recovered an encrypted intent locally.
+**01:08 · NEAR 1Click**
 
-**00:40** The SDK prepared two mint resources. We simulated the shielded pool in memory.
+Now replay two live NEAR 1Click quote tests. Start with user login alone. Both logins succeeded. Both Basic quote requests returned HTTP 401. Use the partner key alone. Basic returned HTTP 201 in 816 ms for a dry quote of 1 USDC from BSC to Arbitrum. The estimate was 0.994398 USDC. The minimum was 0.984454 USDC. Switch to Advanced. Advanced returned HTTP 201 in 640 ms with the same estimate and minimum. Both quotes passed 25 local checks each. Neither yielded a deposit address.
 
-**00:45** No proof job or payment was sent. Let's check what the receipt actually proves.
+**01:45 · Release decision**
 
-**00:50** The browser hashes the saved clearing record and compares it with two receipt fields.
-
-**00:56** What if someone changes the recorded amount?
-
-**00:59** Add one base unit. Only the last digit changes.
-
-**01:04** The new hash differs from the stored one. The check fails.
-
-**01:09** Reset the amount. The match returns.
-
-**01:14** This page checks one digest. The local app runs 25 checks on each sample receipt.
-
-**01:20** Even a perfect match cannot establish settlement.
-
-**01:24** A separate NEAR example shows an expired public estimate for a 100 USDT swap.
-
-**01:29** Choose Confidential. The provider required sign-in and returned HTTP 401 without a quote.
-
-**01:36** The provider still saw the route, amount and sample addresses. We stopped there.
-
-**01:42** Back to the AnomaPay invoice. The receipt describes a simulated transfer.
-
-**01:48** The invoice stays on HOLD until there is independent evidence of payment.
-
-**01:55** Try the address and receipt checks without a wallet.
+The invoice stays on HOLD. No swap ran. Deposits and payouts would be public. Return to AnomaPay. The SDK prepared 1 USDC and sent zero. Wait for settlement before releasing the work.

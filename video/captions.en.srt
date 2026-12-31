@@ -1,107 +1,122 @@
 1
-00:00:00,000 --> 00:00:04,420
-What can you check before paying an invoice?
+00:00:00,000 --> 00:00:06,920
+A client sends a receipt for 1 USDC.
+Can a freelancer safely hand over the work?
 
 2
-00:00:04,500 --> 00:00:09,420
-A freelancer sends a client an AnomaPay address
-with an invoice for one USDC.
+00:00:07,000 --> 00:00:11,920
+First, check the AnomaPay address.
+The sample contains all 135 bytes.
 
 3
-00:00:09,500 --> 00:00:14,620
-The client needs to know whether the entire
-address survived the copy and paste.
+00:00:12,000 --> 00:00:13,920
+Remove three characters.
 
 4
-00:00:14,700 --> 00:00:19,920
-Remove the last three characters.
-The decoded address is now two bytes short.
+00:00:14,000 --> 00:00:19,920
+Only 133 bytes remain. Stop here
+and ask for the full address.
 
 5
-00:00:20,000 --> 00:00:24,920
-The browser flags the incomplete address.
-Ask the freelancer for the original.
+00:00:20,000 --> 00:00:21,920
+Restore the sample.
 
 6
-00:00:25,000 --> 00:00:31,420
-Restore it. The length and checksum match.
-Confirm the recipient's identity separately.
+00:00:22,000 --> 00:00:26,920
+The checksum passes. Confirm the recipient separately.
 
 7
-00:00:31,500 --> 00:00:35,020
-Open the saved results from Anoma SDK 2.0.1.
+00:00:27,000 --> 00:00:30,920
+Open the saved SDK checks.
 
 8
-00:00:35,100 --> 00:00:39,920
-The SDK validated a sample Pay Address
-and recovered an encrypted intent locally.
+00:00:31,000 --> 00:00:37,920
+Anoma SDK 2.0.1 created a disposable address
+and recovered an encrypted sample intent locally.
 
 9
-00:00:40,000 --> 00:00:45,420
-The SDK prepared two mint resources.
-We simulated the shielded pool in memory.
+00:00:38,000 --> 00:00:43,920
+The SDK prepared two mint resources in memory.
+No proof or transfer was sent.
 
 10
-00:00:45,500 --> 00:00:50,720
-No proof job or payment was sent.
-Let's check what the receipt actually proves.
+00:00:44,000 --> 00:00:48,920
+Now compare the original unsigned receipt
+with the invoice amount on BNB Smart Chain.
 
 11
-00:00:50,800 --> 00:00:55,920
-The browser hashes the saved clearing record
-and compares it with two receipt fields.
+00:00:49,000 --> 00:00:53,920
+The browser computes the same SHA-256 digest
+as the one in the saved receipt.
 
 12
-00:00:56,000 --> 00:00:59,020
-What if someone changes the recorded amount?
+00:00:54,000 --> 00:00:55,920
+Add one base unit.
 
 13
-00:00:59,100 --> 00:01:03,920
-Add one base unit. Only the last digit changes.
+00:00:56,000 --> 00:01:00,920
+That tiny edit changes the digest.
+The receipt fails the check.
 
 14
-00:01:04,000 --> 00:01:09,520
-The new hash differs from the stored one.
-The check fails.
+00:01:01,000 --> 00:01:02,920
+Reset the amount.
 
 15
-00:01:09,600 --> 00:01:14,820
-Reset the amount. The match returns.
+00:01:03,000 --> 00:01:07,920
+The digests match again. Payment is still unconfirmed.
 
 16
-00:01:14,900 --> 00:01:19,920
-This page checks one digest. The local app runs
-25 checks on each sample receipt.
+00:01:08,000 --> 00:01:11,920
+Now replay two live NEAR 1Click quote tests.
 
 17
-00:01:20,000 --> 00:01:23,920
-Even a perfect match cannot establish settlement.
+00:01:12,000 --> 00:01:13,920
+Start with user login alone.
 
 18
-00:01:24,000 --> 00:01:29,620
-A separate NEAR example shows an expired
-public estimate for a 100 USDT swap.
+00:01:14,000 --> 00:01:18,920
+Both logins succeeded. Both Basic quote requests
+returned HTTP 401.
 
 19
-00:01:29,700 --> 00:01:35,920
-Choose Confidential. The provider required sign-in
-and returned HTTP 401 without a quote.
+00:01:19,000 --> 00:01:20,920
+Use the partner key alone.
 
 20
-00:01:36,000 --> 00:01:42,420
-The provider still saw the route, amount
-and sample addresses. We stopped there.
+00:01:21,000 --> 00:01:26,920
+Basic returned HTTP 201 in 816 ms for a dry quote
+of 1 USDC from BSC to Arbitrum.
 
 21
-00:01:42,500 --> 00:01:48,320
-Back to the AnomaPay invoice.
-The receipt describes a simulated transfer.
+00:01:27,000 --> 00:01:31,920
+The estimate was 0.994398 USDC.
+The minimum was 0.984454 USDC.
 
 22
-00:01:48,400 --> 00:01:55,320
-The invoice stays on HOLD until there is
-independent evidence of payment.
+00:01:32,000 --> 00:01:33,920
+Switch to Advanced.
 
 23
-00:01:55,400 --> 00:01:59,920
-Try the address and receipt checks without a wallet.
+00:01:34,000 --> 00:01:39,920
+Advanced returned HTTP 201 in 640 ms
+with the same estimate and minimum.
+
+24
+00:01:40,000 --> 00:01:44,920
+Both quotes passed 25 local checks each.
+Neither yielded a deposit address.
+
+25
+00:01:45,000 --> 00:01:50,920
+The invoice stays on HOLD. No swap ran.
+Deposits and payouts would be public.
+
+26
+00:01:51,000 --> 00:01:52,920
+Return to AnomaPay.
+
+27
+00:01:53,000 --> 00:01:59,920
+The SDK prepared 1 USDC and sent zero.
+Wait for settlement before releasing the work.

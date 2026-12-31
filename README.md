@@ -10,7 +10,7 @@ Open [review/index.html](review/index.html) from a local checkout, or select **R
 
 At [BSC block 142473814](https://bscscan.com/block/142473814), a [route check](docs/ANOMAPAY-ROUTE.md) compared Heliax configuration with code at five addresses and 17 public reads. Both forwarders referenced the same active adapter. We checked the sample Pay Address against the stored receipt. The SDK exercise uses a separate synthetic payee. Neither check proves settlement. The invoice stays on **HOLD**.
 
-[Captured response](evidence/anomapay-route.json) · [Local tests · 82 passed](evidence/review-tests.txt). To regenerate the review, run `node scripts/build-review.mjs`. The separate [Privacy Pools SDK suite](evidence/privacy-pools-review.txt) passed eight tests. The existing hosted lesson and recording predate this review.
+[Captured response](evidence/anomapay-route.json) · [Local tests · 82 passed](evidence/review-tests.txt). To regenerate the review, run `node scripts/build-review.mjs`. The separate [Privacy Pools SDK suite](evidence/privacy-pools-review.txt) passed eight tests. The [hosted review](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#near) replays the same evidence. Select **01:08** in the [two-minute recording](https://minikwave.github.io/bnb-confidential-intent-pay/video/) to compare the authentication methods.
 
 ### Why the pool check stays on hold
 
@@ -110,7 +110,7 @@ flowchart LR
 |---|---|---|
 | AnomaPay | Real SDK keyrings, Pay Address validation, ARM mint resources and action-tree witness. A fresh unfunded signer creates a local Permit2 typed-data signature | No wallet connection, approval, proof job, deposit or chain transaction |
 | Pool | In-memory `DryRunShieldedPool` with `sim:anomapay:*` identifiers | No live shielded transfer or real balance |
-| NEAR | Local request validation and fixture tests. Real partner-only dry estimates for basic and advanced are archived above | The original hosted lesson shows the earlier unauthenticated route. No deposit, settlement or automatic fallback |
+| NEAR | Local request validation and fixture tests. Real partner-only dry estimates for basic and advanced are archived above | The 100 USDT example shows the earlier unauthenticated route. The 1 USDC review uses saved partner quotes. No deposit, settlement or automatic fallback |
 | Receipts | [AnomaPay](evidence/receipt-anomapay.json) and [NEAR](evidence/receipt-near.json) each passed 25 local checks. The verdict is HOLD and each draft is unsigned | No independent attestation, settled funds or on-chain proof |
 | AnomaPay address lesson | `npm run local` checks a disposable Pay Address and encrypts and reopens a sample invoice using a saved estimate | The example does not route a Pay Address into a 1Click recipient field |
 

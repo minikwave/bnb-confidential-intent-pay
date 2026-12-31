@@ -27,7 +27,10 @@ for (const name of ['sdk-local', 'quote-standard', 'quote-basic']) {
 if (existsSync('video/demo.mp4')) {
   for (const name of ['index.html', 'player.js', 'style.css', 'poster.png', 'demo.mp4', 'captions.en.srt']) {
     const path = 'video/' + name;
-    emit(path, readFileSync(path));
+    const data = name === 'index.html'
+      ? read(path).replaceAll('../replay/index.html', '../index.html')
+      : readFileSync(path);
+    emit(path, data);
   }
 }
 
