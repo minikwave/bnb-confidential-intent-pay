@@ -10,11 +10,15 @@ Open [review/index.html](review/index.html) from a local checkout, or select **R
 
 At [BSC block 142473814](https://bscscan.com/block/142473814), a [route check](docs/ANOMAPAY-ROUTE.md) compared Heliax configuration with code at five addresses and 17 public reads. Both forwarders referenced the same active adapter. We checked the sample Pay Address against the stored receipt. The SDK exercise uses a separate synthetic payee. Neither check proves settlement. The invoice stays on **HOLD**.
 
-[Captured response](evidence/anomapay-route.json) · [Local tests · 82 passed](evidence/review-tests.txt). To regenerate the review, run `node scripts/build-review.mjs`. The separate [Privacy Pools SDK suite](evidence/privacy-pools-review.txt) passed eight tests. The [hosted review](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#near) replays the same evidence. Select **01:08** in the [two-minute recording](https://minikwave.github.io/bnb-confidential-intent-pay/video/) to compare the authentication methods.
+[Captured response](evidence/anomapay-route.json) · [Original review · 82 passed](evidence/review-tests.txt) · [Current branch · 87 passed](evidence/pool-boundary-tests.txt). To regenerate the review, run `node scripts/build-review.mjs`. The separate [Privacy Pools SDK suite](evidence/privacy-pools-review.txt) passed eight tests. The [hosted review](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#near) replays the NEAR evidence. Select **01:08** in the [two-minute recording](https://minikwave.github.io/bnb-confidential-intent-pay/video/) to compare the authentication methods.
 
 ### Why the pool check stays on hold
 
 The [second read](evidence/privacy-pools-recheck.json) at [BSC block 142485166](https://bscscan.com/block/142485166) still showed direct USDC deposits disabled. A separate preview with the same raw input produced **9.933896417134230421** ppUSDT shares, below the ten-share minimum. The [vault asset read](evidence/privacy-pools-asset.json) at [block 142485449](https://bscscan.com/block/142485449) returned a different address from the configured USDT contract. No direct USDT deposit or router conversion has been demonstrated. [Reproduce the checks](examples/privacy-pools/README.md).
+
+At [block 142535842](https://bscscan.com/block/142535842), the [same-block comparison](evidence/pool-boundary.json) traced the ppUSDT backing to the Aave aToken and then to the configured USDT reserve. The two addresses refer to distinct assets. Both USDC and USDT were disabled for direct deposits. The separate share preview reached 10 shares with 10.066633963881061396 aTokens. One atomic unit less returned 9.999999999999999999 shares. The original 1 USDC invoice remains on **HOLD**. These are historical contract previews. No transaction ran.
+
+Run `node scripts/pool-boundary.mjs` offline. The new pool comparison is available in this draft's [local review](review/index.html#pool). The public demo retains the earlier pool checks.
 
 ### Try it without a wallet
 

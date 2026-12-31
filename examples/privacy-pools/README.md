@@ -40,3 +40,21 @@ An earlier optional `aspRegistry()` call returned RPC error code 3. ASP configur
 The [second capture](../../evidence/privacy-pools-recheck.json) repeats the thirteen reads at block 142485166. The share amount changed to 9.933896417134230421. Both previews remain below the ten-share threshold. The invoice asset remains disabled.
 
 The independent [asset() return value](../../evidence/privacy-pools-asset.json) at block 142485449 decodes to `0xa9251ca9de909cb71783723713b21e4233fbf1b1`. This is different from the USDT contract used by the sample. The block hash was checked during that read but was not retained. No underlying token symbol or decimal scale was inferred from the name ppUSDT. New live runs read the address alongside the preview at the same pinned block. An address match alone grants no deposit permission.
+
+## Follow the backing asset at one finalized block
+
+The [PPYieldToken documentation](https://docs.privacypools.com/protocol/contracts/pp-yield-token) explains why a share contract can report an Aave aToken as its asset. The [BNB address book](https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3BNB.sol) lists the reserve and aToken separately. At [block 142535842](https://bscscan.com/block/142535842) we checked both links using the contract getters.
+
+| Read | Observation |
+| --- | --- |
+| ppUSDT `asset()` | `0xa9251ca9de909cb71783723713b21e4233fbf1b1` (Aave aToken) |
+| aToken `UNDERLYING_ASSET_ADDRESS()` | `0x55d398326f99059ff775485246999027b3197955` (USDT reserve) |
+| Entrypoint | USDC and USDT disabled. ppUSDT enabled with a minimum of ten shares |
+| `previewDeposit` for ten aTokens | 9.933807105612319764 shares |
+| `previewMint` for ten shares | 10.066633963881061396 aTokens |
+| `previewDeposit` for that input less one atomic unit | 9.999999999999999999 shares |
+| `previewDeposit` for the quoted input | 10.000000000000000000 shares |
+
+All three decimal getters returned 18. Both boundary reads use the same block as the configuration and asset identity. The [13 recorded results](../../evidence/pool-boundary.json) include the request data and the block hashes read before and after. The offline verifier checks their internal consistency. The [ERC-4626 preview methods](https://eips.ethereum.org/EIPS/eip-4626) do not establish account limits, asset ownership or execution. The original invoice is 1 BSC USDC. It was never converted or deposited.
+
+From the project root, run `node scripts/pool-boundary.mjs` and `node --test tests/pool-boundary.test.mjs`. This standalone check uses Node built-ins. It complements the earlier SDK example. The optional `--live` flag reads the fixed contracts at a new finalized block, prints a separate observation and stops if the expected asset links or deposit settings have changed. The original snapshot stays intact.

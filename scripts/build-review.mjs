@@ -1,3 +1,4 @@
+import {inspectBoundary} from './pool-boundary.mjs';
 import assert from 'node:assert/strict';
 import {reviewPartner} from './check-near-partner.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -78,6 +79,11 @@ export function buildCases(load = read) {
   assert.equal(identity.data,'0x38d52e0f');
   assert.match(identity.value,/^0x0{24}[0-9a-f]{40}$/);
   assert.notEqual('0x' + identity.value.slice(-40),again.result.configs.USDT.address.toLowerCase());
+  const edge = inspectBoundary(load('pool-boundary'));
+  assert.equal(edge.atInputShares, '10.000000000000000000');
+  assert.equal(edge.asset, '0x'+identity.value.slice(-40));
+  assert.equal(edge.reserve, again.result.configs.USDT.address.toLowerCase());
+  assert.ok(BigInt(edge.block)>BigInt(identity.blockNumber));
   assert.equal(pool.result.configs.USDC.enabled, false);
   assert.equal(pool.result.configs.USDC.address.toLowerCase(), token.address.toLowerCase());
   assert.equal(pool.units.preview.amountCheck,'HOLD_BELOW_MINIMUM');
@@ -108,18 +114,18 @@ export function buildCases(load = read) {
         ['Keep the comparison separate','The estimate expired. It cannot replace a private quote or confirm a payment.']
       ],'Estimate only','The public request did not produce a deposit address or trigger a swap.','0.994398 USDC · expired')]},
     {id:'pool',label:'Privacy Pools',question:'Can this invoice enter the pool?',
-      files:[['Pool reads','privacy-pools-bsc'],['Recheck','privacy-pools-recheck'],['Vault asset','privacy-pools-asset'],['Token catalog','privacy-pools']],
-      boundary:'A separate read-only SDK experiment. No asset is swapped or deposited.',
+      files:[['Pool reads','privacy-pools-bsc'],['Recheck','privacy-pools-recheck'],['Share boundary','pool-boundary'],['Vault asset','privacy-pools-asset'],['Token catalog','privacy-pools']],
+      boundary:'Saved SDK checks and public contract reads. No asset is swapped or deposited.',
       cases:[scenario('Original USDC',[
         ['Keep the invoice asset','The invoice requests BSC USDC. Its exact contract address determines eligibility.'],
-        ['Check the entrypoint','Direct deposits were disabled at blocks ' + pool.blockNumber + ' and ' + again.blockNumber + '.'],
+        ['Check the entrypoint','Direct deposits were disabled at blocks ' + pool.blockNumber + ', ' + again.blockNumber + ' and ' + edge.block + '.'],
         ['Preserve the request','The app keeps the original asset and amount.']
       ],'Deposit blocked','The direct route was unavailable at the recorded block. A different asset needs a new payment decision.','USDC · disabled'),
       scenario('Share preview',[
-        ['Use a separate example','Preview 10 × 10¹⁸ raw units. The vault asset address differs from the USDT contract we checked.'],
-        ['Convert to shares','The two blocks returned ' + pool.units.preview.shareUnits + ' and ' + again.units.preview.shareUnits + ' ppUSDT shares.'],
-        ['Check the minimum','The pool requires ten shares. The preview is below that threshold.']
-      ],'Below minimum','Both previews fall below ten shares. Neither demonstrates a direct USDT deposit.','2 of 2 below minimum')]}
+        ['Identify the asset','At block ' + edge.block + ', ppUSDT wrapped the Aave aToken backed by USDT. The 1 USDC invoice stays separate.'],
+        ['Preview ten shares','Ten aTokens returned ' + edge.tenInputShares + ' shares. The vault quoted ' + edge.previewMintInput + ' aTokens for ten shares.'],
+        ['Check one unit below','One atomic unit less returned ' + edge.oneAtomicBelowShares + ' shares. The quoted input returned exactly ten.']
+      ],'Preview only','The share minimum is met only in the second boundary check. No deposit or swap ran.','Original invoice · HOLD')]}
   ];
 }
 

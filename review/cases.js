@@ -194,6 +194,10 @@ const reviewCases = [
         "privacy-pools-recheck"
       ],
       [
+        "Share boundary",
+        "pool-boundary"
+      ],
+      [
         "Vault asset",
         "privacy-pools-asset"
       ],
@@ -202,7 +206,7 @@ const reviewCases = [
         "privacy-pools"
       ]
     ],
-    "boundary": "A separate read-only SDK experiment. No asset is swapped or deposited.",
+    "boundary": "Saved SDK checks and public contract reads. No asset is swapped or deposited.",
     "cases": [
       {
         "label": "Original USDC",
@@ -213,7 +217,7 @@ const reviewCases = [
           ],
           [
             "Check the entrypoint",
-            "Direct deposits were disabled at blocks 142400218 and 142485166."
+            "Direct deposits were disabled at blocks 142400218, 142485166 and 142535842."
           ],
           [
             "Preserve the request",
@@ -228,21 +232,21 @@ const reviewCases = [
         "label": "Share preview",
         "steps": [
           [
-            "Use a separate example",
-            "Preview 10 × 10¹⁸ raw units. The vault asset address differs from the USDT contract we checked."
+            "Identify the asset",
+            "At block 142535842, ppUSDT wrapped the Aave aToken backed by USDT. The 1 USDC invoice stays separate."
           ],
           [
-            "Convert to shares",
-            "The two blocks returned 9.934045684178308331 and 9.933896417134230421 ppUSDT shares."
+            "Preview ten shares",
+            "Ten aTokens returned 9.933807105612319764 shares. The vault quoted 10.066633963881061396 aTokens for ten shares."
           ],
           [
-            "Check the minimum",
-            "The pool requires ten shares. The preview is below that threshold."
+            "Check one unit below",
+            "One atomic unit less returned 9.999999999999999999 shares. The quoted input returned exactly ten."
           ]
         ],
-        "verdict": "Below minimum",
-        "why": "Both previews fall below ten shares. Neither demonstrates a direct USDT deposit.",
-        "measure": "2 of 2 below minimum"
+        "verdict": "Preview only",
+        "why": "The share minimum is met only in the second boundary check. No deposit or swap ran.",
+        "measure": "Original invoice · HOLD"
       }
     ]
   }
