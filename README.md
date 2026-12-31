@@ -10,7 +10,11 @@ Open [review/index.html](review/index.html) from a local checkout, or select **R
 
 At [BSC block 142473814](https://bscscan.com/block/142473814), a [route check](docs/ANOMAPAY-ROUTE.md) compared Heliax configuration with code at five addresses and 17 public reads. Both forwarders referenced the same active adapter. We checked the sample Pay Address against the stored receipt. The SDK exercise uses a separate synthetic payee. Neither check proves settlement. The invoice stays on **HOLD**.
 
-[Captured response](evidence/anomapay-route.json) · [Local tests · 74 passed](evidence/review-tests.txt). To regenerate the review, run `node scripts/build-review.mjs`. The optional Privacy Pools SDK has its own test command. The existing hosted lesson and recording predate this review.
+[Captured response](evidence/anomapay-route.json) · [Local tests · 74 passed](evidence/review-tests.txt). To regenerate the review, run `node scripts/build-review.mjs`. The separate [Privacy Pools SDK suite](evidence/privacy-pools-review.txt) passed eight tests. The existing hosted lesson and recording predate this review.
+
+### Why the pool check stays on hold
+
+The [second read](evidence/privacy-pools-recheck.json) at [BSC block 142485166](https://bscscan.com/block/142485166) still showed direct USDC deposits disabled. A separate preview with the same raw input produced **9.933896417134230421** ppUSDT shares, below the ten-share minimum. The [vault asset read](evidence/privacy-pools-asset.json) at [block 142485449](https://bscscan.com/block/142485449) returned a different address from the configured USDT contract. No direct USDT deposit or router conversion has been demonstrated. [Reproduce the checks](examples/privacy-pools/README.md).
 
 ### Try it without a wallet
 

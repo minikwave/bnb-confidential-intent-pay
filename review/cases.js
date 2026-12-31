@@ -146,6 +146,14 @@ const reviewCases = [
         "privacy-pools-bsc"
       ],
       [
+        "Recheck",
+        "privacy-pools-recheck"
+      ],
+      [
+        "Vault asset",
+        "privacy-pools-asset"
+      ],
+      [
         "Token catalog",
         "privacy-pools"
       ]
@@ -161,7 +169,7 @@ const reviewCases = [
           ],
           [
             "Check the entrypoint",
-            "At BSC block 142400218, direct deposits of that token were disabled."
+            "Direct deposits were disabled at blocks 142400218 and 142485166."
           ],
           [
             "Preserve the request",
@@ -177,11 +185,11 @@ const reviewCases = [
         "steps": [
           [
             "Use a separate example",
-            "Preview a deposit of ten underlying units without changing the invoice."
+            "Preview 10 × 10¹⁸ raw units. The vault asset address differs from the USDT contract we checked."
           ],
           [
             "Convert to shares",
-            "The vault returned 9.934045684178308331 ppUSDT shares."
+            "The two blocks returned 9.934045684178308331 and 9.933896417134230421 ppUSDT shares."
           ],
           [
             "Check the minimum",
@@ -189,8 +197,8 @@ const reviewCases = [
           ]
         ],
         "verdict": "Below minimum",
-        "why": "Ten units of the underlying asset produce fewer than ten shares in this snapshot.",
-        "measure": "9.9340 of 10 shares"
+        "why": "Both previews fall below ten shares. Neither demonstrates a direct USDT deposit.",
+        "measure": "2 of 2 below minimum"
       }
     ]
   }

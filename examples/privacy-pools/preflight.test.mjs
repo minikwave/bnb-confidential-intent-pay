@@ -97,3 +97,55 @@ test('USD tokens, chain IDs and unit precision cannot be interchanged', async ()
   assert.equal(checkUnits({ chainId: 56, token: assets.USDC, decimals: 18, amount: '1' },
     { ...payload.configs.USDC, decimals: snapshot.units.decimals.USDC }), 'HOLD_DISABLED');
 });
+
+test('A second block changes the share preview, while both asset checks stay on hold', async () => {
+  const { inspectUnits } = await import('./units.mjs');
+  const later = JSON.parse(await readFile(new URL('../../evidence/privacy-pools-recheck.json', import.meta.url)));
+  assert.equal(later.chainId, 56);
+  assert.equal(later.rpc, rpc);
+  assert.ok(BigInt(later.blockNumber) > BigInt(snapshot.blockNumber));
+  assert.match(later.blockHash, /^0x[0-9a-f]{64}$/);
+  assert.notEqual(later.blockHash, snapshot.blockHash);
+  const values = new Map(later.reads.map(row => [row.data, row.value]));
+  assert.equal(values.size, 7);
+  const result = await inspect(data => {
+    const value = values.get(data);
+    assert.ok(values.delete(data));
+    return value;
+  });
+  assert.equal(values.size, 0);
+  assert.deepEqual(result, later.result);
+  assert.equal(result.original.result, 'HOLD_DISABLED');
+  assert.equal(result.original.assetSubstituted, false);
+  const reads = [...later.unitReads];
+  assert.equal(reads.length, 6);
+  const units = await inspectUnits((to, data) => {
+    const row = reads.shift();
+    assert.equal(row.to, to);
+    assert.equal(row.data, data);
+    return row.value;
+  }, result.configs, assets);
+  assert.equal(reads.length, 0);
+  assert.deepEqual(units, later.units);
+  assert.equal(units.preview.underlyingAtomic, snapshot.units.preview.underlyingAtomic);
+  assert.notEqual(units.preview.shareAtomic, snapshot.units.preview.shareAtomic);
+  assert.equal(units.preview.amountCheck, 'HOLD_BELOW_MINIMUM');
+  assert.ok(BigInt(units.preview.shareAtomic) < BigInt(result.configs.ppUSDT.minimumAtomic));
+});
+
+test('The ppUSDT vault reports a different underlying address from the configured USDT', async () => {
+  const { checkUnderlying } = await import('./preflight.mjs');
+  const capture = JSON.parse(await readFile(new URL('../../evidence/privacy-pools-asset.json', import.meta.url)));
+  assert.equal(capture.chainId, 56);
+  const out = await checkUnderlying((to, data) => {
+    assert.equal(to.toLowerCase(), capture.to.toLowerCase());
+    assert.equal(data, capture.data);
+    return capture.value;
+  });
+  assert.notEqual(out.underlying, assets.USDT.toLowerCase());
+  assert.equal(out.check, 'HOLD_WRONG_ASSET');
+  const match = await checkUnderlying(() => '0x' + assets.USDT.slice(2).padStart(64, '0'));
+  assert.equal(match.check, 'ADDRESS_MATCH_ONLY');
+  for (const bad of ['0x', '0x' + '0'.repeat(64), '0x' + 'f'.repeat(64)])
+    await assert.rejects(() => checkUnderlying(() => bad), assert.AssertionError);
+});

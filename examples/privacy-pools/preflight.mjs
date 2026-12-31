@@ -88,6 +88,17 @@ export async function inspect(readView) {
     signed: false, submitted: false, fundsMoved: false };
 }
 
+// The quote token name is not evidence that it is the vault's ERC-4626 asset.
+export async function checkUnderlying(read) {
+  const data = encodeFunctionData({ abi: parseAbi(['function asset() view returns (address)']), functionName: 'asset' });
+  const value = await read(assets.ppUSDT, data);
+  assert.match(value, /^0x0{24}[0-9a-fA-F]{40}$/);
+  const underlying = '0x' + value.slice(-40).toLowerCase();
+  assert.notEqual(underlying, '0x' + '0'.repeat(40));
+  return { to: assets.ppUSDT, data, value, underlying,
+    check: underlying === assets.USDT.toLowerCase() ? 'ADDRESS_MATCH_ONLY' : 'HOLD_WRONG_ASSET' };
+}
+
 async function live() {
   let id = 0;
   async function query(method, params) {
@@ -125,9 +136,10 @@ async function live() {
     unitReads.push({ to, data, value });
     return value;
   }, result.configs, assets);
+  const identity = await checkUnderlying((to, data) => query('eth_call', [{ to, data }, blockTag]));
   assert.equal(await blockHash(), hash, 'Pinned block changed during the run');
   return { utc: new Date().toISOString(), rpc, chainId: 56, blockNumber: String(height),
-    blockHash: hash, result, reads, units, unitReads };
+    blockHash: hash, result, reads, units, unitReads, identity };
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {

@@ -50,6 +50,19 @@ export function buildCases(load = read) {
   assert.equal(publicQuote.status,201);
   assert.equal(publicQuote.quote.amountOut,'994398');
   const pool = load('privacy-pools-bsc');
+  const again = load('privacy-pools-recheck'), identity = load('privacy-pools-asset');
+  assert.equal(again.chainId,56);
+  assert.ok(BigInt(again.blockNumber) > BigInt(pool.blockNumber));
+  assert.equal(again.result.configs.USDC.address.toLowerCase(), token.address.toLowerCase());
+  assert.equal(again.result.configs.USDC.enabled,false);
+  assert.equal(again.units.preview.amountCheck,'HOLD_BELOW_MINIMUM');
+  assert.equal(again.units.preview.underlyingAtomic, '10000000000000000000');
+  assert.equal(pool.units.preview.underlyingAtomic, again.units.preview.underlyingAtomic);
+  assert.equal(identity.chainId,56);
+  assert.equal(identity.to.toLowerCase(),again.result.configs.ppUSDT.address.toLowerCase());
+  assert.equal(identity.data,'0x38d52e0f');
+  assert.match(identity.value,/^0x0{24}[0-9a-f]{40}$/);
+  assert.notEqual('0x' + identity.value.slice(-40),again.result.configs.USDT.address.toLowerCase());
   assert.equal(pool.result.configs.USDC.enabled, false);
   assert.equal(pool.result.configs.USDC.address.toLowerCase(), token.address.toLowerCase());
   assert.equal(pool.units.preview.amountCheck,'HOLD_BELOW_MINIMUM');
@@ -79,18 +92,18 @@ export function buildCases(load = read) {
         ['Keep the comparison separate','The estimate expired. It cannot replace a private quote or confirm a payment.']
       ],'Estimate only','The public request did not produce a deposit address or trigger a swap.','0.994398 USDC · expired')]},
     {id:'pool',label:'Privacy Pools',question:'Can this invoice enter the pool?',
-      files:[['Pool reads','privacy-pools-bsc'],['Token catalog','privacy-pools']],
+      files:[['Pool reads','privacy-pools-bsc'],['Recheck','privacy-pools-recheck'],['Vault asset','privacy-pools-asset'],['Token catalog','privacy-pools']],
       boundary:'A separate read-only SDK experiment. No asset is swapped or deposited.',
       cases:[scenario('Original USDC',[
         ['Keep the invoice asset','The invoice requests BSC USDC. Its exact contract address determines eligibility.'],
-        ['Check the entrypoint','At BSC block ' + pool.blockNumber + ', direct deposits of that token were disabled.'],
+        ['Check the entrypoint','Direct deposits were disabled at blocks ' + pool.blockNumber + ' and ' + again.blockNumber + '.'],
         ['Preserve the request','The app keeps the original asset and amount.']
       ],'Deposit blocked','The direct route was unavailable at the recorded block. A different asset needs a new payment decision.','USDC · disabled'),
       scenario('Share preview',[
-        ['Use a separate example','Preview a deposit of ten underlying units without changing the invoice.'],
-        ['Convert to shares','The vault returned ' + pool.units.preview.shareUnits + ' ppUSDT shares.'],
+        ['Use a separate example','Preview 10 × 10¹⁸ raw units. The vault asset address differs from the USDT contract we checked.'],
+        ['Convert to shares','The two blocks returned ' + pool.units.preview.shareUnits + ' and ' + again.units.preview.shareUnits + ' ppUSDT shares.'],
         ['Check the minimum','The pool requires ten shares. The preview is below that threshold.']
-      ],'Below minimum','Ten units of the underlying asset produce fewer than ten shares in this snapshot.','9.9340 of 10 shares')]}
+      ],'Below minimum','Both previews fall below ten shares. Neither demonstrates a direct USDT deposit.','2 of 2 below minimum')]}
   ];
 }
 

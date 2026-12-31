@@ -12,7 +12,7 @@ npm --prefix examples/privacy-pools test
 node examples/privacy-pools/preflight.mjs
 ```
 
-After installation the tests run offline. They replay thirteen public return values through the SDK and compare the decoded output to the [recorded result](../../evidence/privacy-pools-bsc.json). The final command instead reads a recent BSC block and prints fresh JSON. The public RPC may rate-limit queries. A failed read stops the run.
+After installation the tests run offline. They replay thirteen public return values through the SDK and compare the decoded output to the [recorded result](../../evidence/privacy-pools-bsc.json). The final command reads a recent BSC block, checks the vault’s asset address and prints fresh JSON. The public RPC may rate-limit queries. A failed read stops the run.
 
 ## What was checked
 
@@ -31,6 +31,12 @@ The relayer snapshot and on-chain read occurred at different times. USDT can app
 
 ## How the share check changes a decision
 
-The [ppUSDT share contract](https://bscscan.com/address/0x6C17bE9c864254CA4b2d36223f31AdE94B4d64c2#readContract) returned **9.934045684178308331 shares** for a read-only `previewDeposit(10 × 10¹⁸)` at this block. The input is in the vault's underlying units. The ppUSDT minimum is 10 shares, so the example returns `HOLD_BELOW_MINIMUM`. Multiplying ten by the decimal scale alone would miss the [share conversion](https://docs.privacypools.com/protocol/contracts/pp-yield-token). This is an ERC-4626 preview only. A router quote, fees and deposit eligibility beyond these checks remain unverified.
+The [ppUSDT share contract](https://bscscan.com/address/0x6C17bE9c864254CA4b2d36223f31AdE94B4d64c2#readContract) returned **9.934045684178308331 shares** for a read-only `previewDeposit(10 × 10¹⁸)` at this block. The input is expressed in raw vault asset units. The ppUSDT minimum is 10 shares, so the example returns `HOLD_BELOW_MINIMUM`. Multiplying ten by the decimal scale alone would miss the [share conversion](https://docs.privacypools.com/protocol/contracts/pp-yield-token). This is an ERC-4626 preview only. A router quote, fees and deposit eligibility beyond these checks remain unverified.
 
 An earlier optional `aspRegistry()` call returned RPC error code 3. ASP configuration and attestations remain unverified and are outside the thirteen captured reads. No account, proof, signature, transfer, deposit, withdrawal, transaction broadcast or settlement was involved.
+
+## Later checks on 31 December UTC
+
+The [second capture](../../evidence/privacy-pools-recheck.json) repeats the thirteen reads at block 142485166. The share amount changed to 9.933896417134230421. Both previews remain below the ten-share threshold. The invoice asset remains disabled.
+
+The independent [asset() return value](../../evidence/privacy-pools-asset.json) at block 142485449 decodes to `0xa9251ca9de909cb71783723713b21e4233fbf1b1`. This is different from the USDT contract used by the sample. The block hash was checked during that read but was not retained. No underlying token symbol or decimal scale was inferred from the name ppUSDT. New live runs read the address alongside the preview at the same pinned block. An address match alone grants no deposit permission.
