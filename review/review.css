@@ -43,6 +43,15 @@ h2{letter-spacing:-.025em;font-size:24px;line-height:1.2}
 .sources{justify-content:flex-start;gap:6px 18px;padding:10px 0 18px;font-size:14px}
 footer{border-top:1px solid var(--line);padding:16px 0 26px;font-size:13px;align-items:flex-start}
 footer p{max-width:68ch}
+#comparison{background:var(--wash);border-radius:10px;padding:16px;margin:-6px 0 20px;color:var(--accent)}
+.pool-meta,.pool-value{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;flex-wrap:wrap}
+.pool-meta{font-size:14px;border-bottom:1px solid #bcdad1;padding-bottom:10px;margin-bottom:10px}
+#comparison .toolbar{margin:0 0 12px}
+#comparison button:not([aria-pressed=true]){background:#fff;color:var(--accent);border-color:#a6cec0}
+.pool-value{font-size:14px;margin:5px 0;color:var(--ink)}
+.pool-value b{font:600 clamp(14px,2.2vw,17px)/1.4 Consolas,monospace;overflow-wrap:anywhere;letter-spacing:-.02em}
+.pool-result{display:block;font-size:15px;line-height:1.3;margin-top:10px}
+@media(max-width:500px){#comparison{padding:12px}.pool-value{display:grid;grid-template-columns:minmax(0,1fr);gap:1px}.pool-meta{font-size:13px}#comparison .toolbar button{flex:1;padding:8px 6px}}
 @media(max-width:800px){
   header,main,footer{width:92%}header{padding:15px 0;gap:6px}header strong{font-size:16px}
   .intro{padding:18px 0 12px}.intro p{font-size:15px}
