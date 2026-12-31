@@ -1,0 +1,190 @@
+{
+  "utc": "2026-12-31T01:44:40.375Z",
+  "configuration": {
+    "source": "https://pay.v2.prod.heliax.app/configuration/all",
+    "status": 200,
+    "utc": "2026-12-31T01:44:38.580Z",
+    "responseSha256": "e1331360af090d4f5626553dd3bed8c9526d0dd645512d393e20cc42f2343c80",
+    "chain": "bsc",
+    "enabled": true,
+    "testnet": false,
+    "tokenCount": 35,
+    "testnetIds": [],
+    "protocolAdapter": "0x96F77C57a9fD3C3bD9fa249dEd3D81335BFD053b",
+    "erc20Forwarder": "0x4902fdf89caa9f5957892367fe6ef2fa65daa607",
+    "genericCallForwarder": "0xd6809e7fee86a353986ddda268d081559b722bcc",
+    "transferLogic": "0xbcab4a348e091a47923a602d09d79077ff8a31f227355c9acdf628b6900db9f3",
+    "genericCallLogic": "0x3f3c5332e8a24ab34a30884f6761e1cb4eca8293f991e5a3a141b8e5a3ccf09f",
+    "selected": {
+      "USDC": {
+        "address": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+        "decimals": 18,
+        "feeEnabled": true
+      },
+      "USDT": {
+        "address": "0x55d398326f99059ff775485246999027b3197955",
+        "decimals": 18,
+        "feeEnabled": true
+      }
+    }
+  },
+  "rpc": "https://bsc-dataseed.binance.org/",
+  "chainId": 56,
+  "blockTag": "finalized",
+  "blockNumber": "142473814",
+  "blockHash": "0x59ec32e713b79b8b985e0175c121aaeb6f2127b496f29ecfa611d22b0f81a1f5",
+  "blockUtc": "2026-12-31T01:44:37.000Z",
+  "contracts": {
+    "protocolAdapter": {
+      "address": "0x96F77C57a9fD3C3bD9fa249dEd3D81335BFD053b",
+      "bytecodeBytes": 100,
+      "codeKeccak256": "0xc90bc6b3c32d203afddb00042db1cd928ceca4259ec8dc188a397869a7f6cd5b",
+      "version": "2.0.2",
+      "paused": false,
+      "verifierPaused": false
+    },
+    "erc20Forwarder": {
+      "address": "0x4902fDf89CaA9F5957892367FE6ef2fa65Daa607",
+      "bytecodeBytes": 100,
+      "codeKeccak256": "0xc90bc6b3c32d203afddb00042db1cd928ceca4259ec8dc188a397869a7f6cd5b",
+      "version": "2.0.0",
+      "adapter": "0x96F77C57a9fD3C3bD9fa249dEd3D81335BFD053b",
+      "logic": "0xbcab4a348e091a47923a602d09d79077ff8a31f227355c9acdf628b6900db9f3",
+      "deniedForCreation": false,
+      "deniedForConsumption": false,
+      "adapterMatches": true,
+      "logicMatches": true
+    },
+    "genericCallForwarder": {
+      "address": "0xd6809e7FEE86A353986ddDa268D081559B722Bcc",
+      "bytecodeBytes": 3829,
+      "codeKeccak256": "0x44158fd6952d7d72489b6544a0c60592866c9880ca55ffe1dcf3b4fa62140d7d",
+      "version": "2.0.0",
+      "adapter": "0x96F77C57a9fD3C3bD9fa249dEd3D81335BFD053b",
+      "logic": "0x3f3c5332e8a24ab34a30884f6761e1cb4eca8293f991e5a3a141b8e5a3ccf09f",
+      "deniedForCreation": false,
+      "deniedForConsumption": false,
+      "adapterMatches": true,
+      "logicMatches": true
+    }
+  },
+  "tokens": {
+    "USDC": {
+      "address": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+      "bytecodeBytes": 1596,
+      "codeKeccak256": "0x56069ff2fd59ae482f7984aa894b6d3bc84cb910354dcda9cd6c828d61526914",
+      "onchainSymbol": "USDC",
+      "decimals": 18,
+      "feeEnabled": true
+    },
+    "USDT": {
+      "address": "0x55d398326f99059ff775485246999027b3197955",
+      "bytecodeBytes": 4413,
+      "codeKeccak256": "0x97a48aa4c129657440dafdacd4c836389734d28cc4a0ca7403e68da660a74a59",
+      "onchainSymbol": "USDT",
+      "decimals": 18,
+      "feeEnabled": true
+    }
+  },
+  "reads": [
+    {
+      "to": "0x96F77C57a9fD3C3bD9fa249dEd3D81335BFD053b",
+      "data": "0xffa1ad74",
+      "value": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000005322e302e32000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "to": "0x96F77C57a9fD3C3bD9fa249dEd3D81335BFD053b",
+      "data": "0x5c975abb",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "to": "0x96F77C57a9fD3C3bD9fa249dEd3D81335BFD053b",
+      "data": "0x67353122",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "to": "0x4902fDf89CaA9F5957892367FE6ef2fa65Daa607",
+      "data": "0xffa1ad74",
+      "value": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000005322e302e30000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "to": "0x4902fDf89CaA9F5957892367FE6ef2fa65Daa607",
+      "data": "0x3db8418c",
+      "value": "0x00000000000000000000000096f77c57a9fd3c3bd9fa249ded3d81335bfd053b"
+    },
+    {
+      "to": "0x4902fDf89CaA9F5957892367FE6ef2fa65Daa607",
+      "data": "0xcbad00e5",
+      "value": "0xbcab4a348e091a47923a602d09d79077ff8a31f227355c9acdf628b6900db9f3"
+    },
+    {
+      "to": "0xd6809e7FEE86A353986ddDa268D081559B722Bcc",
+      "data": "0xffa1ad74",
+      "value": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000005322e302e30000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "to": "0xd6809e7FEE86A353986ddDa268D081559B722Bcc",
+      "data": "0x3db8418c",
+      "value": "0x00000000000000000000000096f77c57a9fd3c3bd9fa249ded3d81335bfd053b"
+    },
+    {
+      "to": "0xd6809e7FEE86A353986ddDa268D081559B722Bcc",
+      "data": "0xcbad00e5",
+      "value": "0x3f3c5332e8a24ab34a30884f6761e1cb4eca8293f991e5a3a141b8e5a3ccf09f"
+    },
+    {
+      "to": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+      "data": "0x95d89b41",
+      "value": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000045553444300000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "to": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+      "data": "0x313ce567",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000012"
+    },
+    {
+      "to": "0x55d398326f99059ff775485246999027b3197955",
+      "data": "0x95d89b41",
+      "value": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000045553445400000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "to": "0x55d398326f99059ff775485246999027b3197955",
+      "data": "0x313ce567",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000012"
+    },
+    {
+      "to": "0x96F77C57a9fD3C3bD9fa249dEd3D81335BFD053b",
+      "data": "0x171eac18bcab4a348e091a47923a602d09d79077ff8a31f227355c9acdf628b6900db9f30000000000000000000000000000000000000000000000000000000000000000",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "to": "0x96F77C57a9fD3C3bD9fa249dEd3D81335BFD053b",
+      "data": "0x171eac18bcab4a348e091a47923a602d09d79077ff8a31f227355c9acdf628b6900db9f30000000000000000000000000000000000000000000000000000000000000001",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "to": "0x96F77C57a9fD3C3bD9fa249dEd3D81335BFD053b",
+      "data": "0x171eac183f3c5332e8a24ab34a30884f6761e1cb4eca8293f991e5a3a141b8e5a3ccf09f0000000000000000000000000000000000000000000000000000000000000000",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "to": "0x96F77C57a9fD3C3bD9fa249dEd3D81335BFD053b",
+      "data": "0x171eac183f3c5332e8a24ab34a30884f6761e1cb4eca8293f991e5a3a141b8e5a3ccf09f0000000000000000000000000000000000000000000000000000000000000001",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "route": {
+    "symbol": "USDC",
+    "amountAtomic": "1000000000000000000",
+    "recipientMatches": true,
+    "tokenMatches": true,
+    "contractMatches": true,
+    "sdkExactAmountMatches": true,
+    "receiptMatches": true,
+    "checksPassed": true,
+    "verdict": "HOLD",
+    "reason": "AWAITING_OBSERVATION"
+  },
+  "submitted": false,
+  "fundsMoved": false
+}

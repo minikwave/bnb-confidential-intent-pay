@@ -4,6 +4,14 @@
 
 A freelancer sends a payment request for **1 USDC on BNB Smart Chain**. The client sees a long Pay Address and a receipt. Was the address copied correctly? Has the amount changed? Can either check tell the freelancer that payment arrived?
 
+## Review the payment decision offline
+
+Open [review/index.html](review/index.html) from a local checkout, or select **Review evidence** in [the invoice demo](replay/index.html). Compare an exact amount, change and a one-unit overspend. NEAR and Privacy Pools are separate review paths. Seven examples link to the underlying JSON and require no wallet.
+
+At [BSC block 142473814](https://bscscan.com/block/142473814), a [route check](docs/ANOMAPAY-ROUTE.md) compared Heliax configuration with code at five addresses and 17 public reads. Both forwarders referenced the same active adapter. We checked the sample Pay Address against the stored receipt. The SDK exercise uses a separate synthetic payee. Neither check proves settlement. The invoice stays on **HOLD**.
+
+[Captured response](evidence/anomapay-route.json) · [Local tests · 74 passed](evidence/review-tests.txt). To regenerate the review, run `node scripts/build-review.mjs`. The optional Privacy Pools SDK has its own test command. The existing hosted lesson and recording predate this review.
+
 ### Try it without a wallet
 
 | Action | What to look for | What that tells you |

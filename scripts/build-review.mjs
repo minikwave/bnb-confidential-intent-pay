@@ -1,0 +1,101 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+const read = name => JSON.parse(readFileSync(new URL('../evidence/' + name + '.json', import.meta.url)));
+const scenario = (label, steps, verdict, why, measure) => ({label, steps, verdict, why, measure});
+export function buildCases(load = read) {
+  const a = load('anomapay-route'), sdk = load('anomapay-transfer');
+  const tokens = a.tokens, route = a.route, c = a.contracts;
+  assert.equal(a.chainId, 56);
+  assert.equal(a.configuration.status, 200);
+  assert.ok(route.checksPassed && route.tokenMatches && route.recipientMatches && route.receiptMatches);
+  assert.equal(route.verdict, 'HOLD');
+  assert.equal(route.amountAtomic, sdk.exact.inputAtomic);
+  assert.equal(route.amountAtomic, '1000000000000000000');
+  assert.ok(!a.submitted && !a.fundsMoved && !sdk.submitted && !sdk.fundsMoved);
+  assert.equal(c.protocolAdapter.paused, false);
+  for (const contract of [c.erc20Forwarder, c.genericCallForwarder]) {
+    assert.ok(contract.adapterMatches && contract.logicMatches);
+    assert.equal(contract.adapter.toLowerCase(), c.protocolAdapter.address.toLowerCase());
+  }
+  const token = tokens.USDC;
+  assert.equal(token.decimals, 18);
+  const one = BigInt(route.amountAtomic);
+  const pay = (label, r, expected) => {
+    assert.equal(r.payeeAtomic, expected);
+    assert.equal(BigInt(r.payeeAtomic) + BigInt(r.changeAtomic), one);
+    assert.equal(r.recipientFieldsMatch, true);
+    const change = BigInt(r.changeAtomic) > 0n;
+    return scenario(label, [
+      ['BSC contract check', 'At block ' + a.blockNumber + ', both forwarders pointed to adapter v' + c.protocolAdapter.version + '. The adapter was active.'],
+      ['Match the request', 'The sample recipient, USDC contract and ' + token.decimals + '-decimal amount matched the stored invoice.'],
+      [change ? 'Try a smaller payment' : 'Prepare the full amount', change
+        ? 'A separate SDK example prepares 0.75 USDC for the payee and returns 0.25 to the sender.'
+        : 'The SDK prepared one recipient output and no change from a synthetic 1 USDC input.']
+    ],'Keep it open',change ? 'This would leave 0.25 USDC of the invoice unpaid even if it settled. Neither example moved money.'
+      : 'The setup checks passed. We have no evidence the payee received funds. Wait for settlement before releasing the work.',
+      change ? '0.75 to payee + 0.25 change' : '1 USDC prepared · 0 sent');
+  };
+  assert.equal(sdk.rejected.overByOneAtomic, true);
+  const login = load('near-session').runs, publicQuote = load('near-dry').probes[0];
+  assert.equal(login.length,2);
+  for (const entry of login) {
+    assert.equal(entry.identity.status, 201);
+    assert.equal(entry.identity.partnerKeyUsed, false);
+    assert.equal(entry.observations[0].http,401);
+    assert.equal(entry.observations[0].verdict,'HOLD');
+    assert.equal(entry.observations.length,1);
+  }
+  assert.equal(publicQuote.status,201);
+  assert.equal(publicQuote.quote.amountOut,'994398');
+  const pool = load('privacy-pools-bsc');
+  assert.equal(pool.result.configs.USDC.enabled, false);
+  assert.equal(pool.result.configs.USDC.address.toLowerCase(), token.address.toLowerCase());
+  assert.equal(pool.units.preview.amountCheck,'HOLD_BELOW_MINIMUM');
+  assert.equal(pool.units.boundaries.ppUSDT.exact.amount, '10');
+  return [
+    {id:'pay', label:'AnomaPay', question:'Does a valid setup mean I was paid?',
+      files:[['BSC contracts','anomapay-route'],['SDK outputs','anomapay-transfer']],
+      boundary:'BSC contract reads and a local SDK example with a separate synthetic payee. Matching fields do not prove identity or settlement.',
+      cases:[pay('Full amount',sdk.exact,'1000000000000000000'),
+        pay('Return change',sdk.withChange,'750000000000000000'),
+        scenario('Add 1 base unit',[
+          ['Start with 1 USDC', 'The synthetic input holds 1,000,000,000,000,000,000 base units.'],
+          ['Raise the request', 'Adding a single unit asks for 1.000000000000000001 USDC.'],
+          ['Check the SDK response','The SDK rejected the request before a transfer could be prepared.']
+        ],'Amount rejected','The request exceeds the input. The invoice stays open and the payee receives nothing.','1 base unit over budget')]},
+    {id:'near',label:'NEAR quotes',question:'Did the private route return a price?',
+      files:[['User sessions','near-session'],['Public comparison','near-dry']],
+      boundary:'Separate 1Click dry quotes. An executed swap would still expose the deposit and payout on public chains.',
+      cases:[scenario('Confidential',[
+        ['Prove ownership','Two fresh test identities signed empty intents. Both login requests returned HTTP 201.'],
+        ['Ask for a basic quote','Both sessions returned HTTP 401 on the basic quote. No partner key was supplied.'],
+        ['Stop safely','The adapter stopped before advanced mode. It never switched to a public quote.']
+      ],'No private quote','The session was accepted for login only. No authenticated estimate is available.','2 logins · 0 quotes'),
+      scenario('Public control',[
+        ['Separate public request','We submitted a dry request for 1 USDC from BSC to Arbitrum using sample addresses.'],
+        ['Read the estimate','The public request returned HTTP 201. The estimated output was 0.994398 USDC.'],
+        ['Keep the comparison separate','The estimate expired. It cannot replace a private quote or confirm a payment.']
+      ],'Estimate only','The public request did not produce a deposit address or trigger a swap.','0.994398 USDC · expired')]},
+    {id:'pool',label:'Privacy Pools',question:'Can this invoice enter the pool?',
+      files:[['Pool reads','privacy-pools-bsc'],['Token catalog','privacy-pools']],
+      boundary:'A separate read-only SDK experiment. No asset is swapped or deposited.',
+      cases:[scenario('Original USDC',[
+        ['Keep the invoice asset','The invoice requests BSC USDC. Its exact contract address determines eligibility.'],
+        ['Check the entrypoint','At BSC block ' + pool.blockNumber + ', direct deposits of that token were disabled.'],
+        ['Preserve the request','The app keeps the original asset and amount.']
+      ],'Deposit blocked','The direct route was unavailable at the recorded block. A different asset needs a new payment decision.','USDC · disabled'),
+      scenario('Share preview',[
+        ['Use a separate example','Preview a deposit of ten underlying units without changing the invoice.'],
+        ['Convert to shares','The vault returned ' + pool.units.preview.shareUnits + ' ppUSDT shares.'],
+        ['Check the minimum','The pool requires ten shares. The preview is below that threshold.']
+      ],'Below minimum','Ten units of the underlying asset produce fewer than ten shares in this snapshot.','9.9340 of 10 shares')]}
+  ];
+}
+
+export const serialize = cases => '// Generated by scripts/build-review.mjs from public evidence.\nconst reviewCases = ' +
+  JSON.stringify(cases, null, 2) + ';\n';
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url)
+  writeFileSync(new URL('../review/cases.js', import.meta.url), serialize(buildCases()));
