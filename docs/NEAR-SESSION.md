@@ -22,7 +22,10 @@ Install with `npm ci --ignore-scripts --no-audit --no-fund`. Run `node --test te
 For a fresh check, choose one command in an interactive terminal.
 
 - `node scripts/near-session.mjs --session-only` repeats the user-only control. It exits with status 1 on rejection and saves a filtered summary in `out/near-session.json`.
+- `node scripts/near-session.mjs --partner-only` requests a confidential estimate using the partner header alone. It skips the NEAR RPC lookup and ownership proof. The filtered report goes to `out/near-partner-only.json`. This is an independent diagnostic, with no automatic fallback to another mode.
 - `npm run near:partner` asks for an existing **1Click partner API key** with echo disabled. It sends the key as `X-API-Key` only to the fixed quote endpoint alongside a new user session in the Authorization header. Use only a key you are authorized to use. Never paste a wallet key, seed, password, user session or API key into an issue, terminal command or chat. No key is saved. The result goes to `out/near-partner.json`.
+
+Both partner modes use a hidden terminal prompt. The local three-part check catches obvious mistakes but cannot authenticate a JWT. An accepted basic response must be HTTP 201, echo the request, contain consistent amounts and omit deposit instructions. Only then is advanced attempted. Authorization errors, throttling, transport failures and malformed estimates stop the comparison. The two partner modes have been exercised with [offline fixtures](../tests/near-session.test.mjs) only.
 
 The [official authentication guide](https://docs.near-intents.org/integration/distribution-channels/1click-api/authentication) distinguishes partner and user credentials. The [quote reference](https://docs.near-intents.org/api-reference/oneclick/request-a-swap-quote) documents the partner header. Whether the combined credentials permit this route has not been verified. No permissions or account settings change.
 

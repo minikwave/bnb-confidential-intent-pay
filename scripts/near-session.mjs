@@ -6,10 +6,13 @@ import { openDemoSession } from '../src/adapters/near/quote-session.mjs';
 import { buildNearIntent } from '../src/flows.mjs';
 import { verifySettlementReceipt, VERDICT } from '../src/domain/receipt.mjs';
 
-export async function comparePrivateEstimates(transport = globalThis.fetch, partnerKey = null) {
-  const session = await openDemoSession(transport, partnerKey);
+export async function comparePrivateEstimates(transport = globalThis.fetch, partnerKey = null, {partnerOnly = false} = {}) {
+  if (partnerOnly && !partnerKey) throw Error('Partner credential required');
+  const session = partnerOnly ? null : await openDemoSession(transport, partnerKey);
   try {
-    const adapter = new NearIntentsAdapter({ env: {}, session });
+    const adapter = partnerOnly
+      ? new NearIntentsAdapter({env:{NEAR_INTENTS_JWT:partnerKey}, fetchImpl:transport})
+      : new NearIntentsAdapter({env:{}, session});
     const now = new Date();
     const observations = [];
     for (const confidentiality of ['basic','advanced']) {
@@ -30,12 +33,18 @@ export async function comparePrivateEstimates(transport = globalThis.fetch, part
         responseSha256: run.quote.responseSha256,
       });
       observations.push(result);
-      if (run.error?.code === 'AUTH_REQUIRED') break;
+      if (!run.quote || run.error) break;
     }
-    return {schema: 'cip/near-session/v1', identity: session.meta,
+    return {schema: 'cip/near-session/v1', identity: session?.meta ?? {identity:'partner-only', partnerKeyUsed:true, intents:0},
       endpoint: 'https://1click.chaindefuser.com/v0/quote',
       capturedUTC: new Date().toISOString(), observations, executionAttempted: false};
-  } finally { session.close(); }
+  } finally { session?.close(); }
+}
+
+// Reject obvious mis-pastes before any network activity. Only the issuer validates the JWT.
+export function checkPartnerInput(key) {
+  if (typeof key !== 'string' || key.length > 4096 || !/^[A-Za-z0-9_-]+[.][A-Za-z0-9_-]+[.][A-Za-z0-9_-]+$/.test(key))
+    throw Error('Expected a 1Click partner JWT');
 }
 
 // Read only from an interactive terminal. No persistence, arguments, clipboard access or echo.
@@ -76,16 +85,17 @@ export async function promptPartner(input = process.stdin, output = process.stdo
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const mode = process.argv[2];
-    if (process.argv.length !== 3 || !['--session-only', '--partner'].includes(mode))
+    if (process.argv.length !== 3 || !['--session-only', '--partner', '--partner-only'].includes(mode))
       throw Error('Mode required');
-    const summary = await comparePrivateEstimates(globalThis.fetch,
-      mode === '--partner' ? await promptPartner() : null);
+    const key = mode === '--session-only' ? null : await promptPartner();
+    if (key !== null) checkPartnerInput(key);
+    const summary = await comparePrivateEstimates(globalThis.fetch, key, {partnerOnly:mode === '--partner-only'});
     mkdirSync(new URL('../out/', import.meta.url), {recursive:true});
-    const file = mode === '--partner' ? '../out/near-partner.json' : '../out/near-session.json';
+    const file = mode === '--partner-only' ? '../out/near-partner-only.json' : mode === '--partner' ? '../out/near-partner.json' : '../out/near-session.json';
     writeFileSync(new URL(file, import.meta.url),
       JSON.stringify(summary, null, 2) + '\n');
     console.log('Sanitized evidence saved to', file.slice(3));
-    console.log('Ownership check', summary.identity.status);
+    if (summary.identity.status) console.log('Ownership check', summary.identity.status);
     for (const row of summary.observations)
       console.log(row.level, row.http, row.code, row.quote?.amountOut ?? '-', row.verdict);
     if (summary.observations.length !== 2 || summary.observations.some(r => !r.echoMatched)) process.exitCode = 1;

@@ -111,7 +111,7 @@ test('requestQuote without a JWT returns AUTH_REQUIRED without sending a request
   const adapter = new NearIntentsAdapter({
     snapshot,
     env: {},
-    fetchImpl: async () => {
+    fetchImpl: async (_url, init) => {
       calls += 1;
       return new Response('{}', { status: 200 });
     },
@@ -132,7 +132,7 @@ test('with a JWT from the environment the token goes only into the X-API-Key hea
     fetchImpl: async (url, init) => {
       seen.push({ url, headers: init.headers, body: JSON.parse(init.body) });
       return new Response(
-        JSON.stringify({ quote: { amountOut: '994398' }, quoteRequest: { confidentiality: 'basic' } }),
+        JSON.stringify({ quote: { amountIn: '1000000000000000000', amountOut: '994398', minAmountOut: '984454' }, quoteRequest: JSON.parse(init.body) }),
         { status: 201, headers: { 'content-type': 'application/json' } }
       );
     },
@@ -175,9 +175,9 @@ test('requestLive:false never hits the network even with a JWT; requestLive:true
   const adapter = new NearIntentsAdapter({
     snapshot,
     env: { NEAR_INTENTS_JWT: 'unit-test-placeholder' },
-    fetchImpl: async () => {
+    fetchImpl: async (_url, init) => {
       calls += 1;
-      return new Response(JSON.stringify({ quote: { amountOut: '994398' }, quoteRequest: { confidentiality: 'basic' } }), {
+      return new Response(JSON.stringify({ quote: { amountIn: '1000000000000000000', amountOut: '994398', minAmountOut: '984454' }, quoteRequest: JSON.parse(init.body) }), {
         status: 201,
       });
     },

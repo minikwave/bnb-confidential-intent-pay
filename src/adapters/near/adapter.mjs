@@ -16,7 +16,8 @@ import { buildSettlementReceipt, commitmentReference } from '../../domain/receip
 import { NEAR_DISCLOSURE } from '../../domain/disclosure.mjs';
 import { loadAssetSnapshot, findAsset } from './assets.mjs';
 import { parseNearQuoteRequest, describeConfidentiality, NearQuoteRequestSchema } from './quote-schema.mjs';
-import { readJwtFromEnv, describeAuth, AUTH_HEADER, OBSERVED_401_MESSAGE, PARTNER_DASHBOARD } from './auth.mjs';
+import { checkedDryQuote } from './checked-dry-quote.mjs';
+import { readJwtFromEnv, describeAuth, OBSERVED_401_MESSAGE } from './auth.mjs';
 
 export const ONE_CLICK_BASE_URL = 'https://1click.chaindefuser.com';
 export const QUOTE_PATH = '/v0/quote';
@@ -117,8 +118,9 @@ export class NearIntentsAdapter {
         message: `1Click API requires authentication for confidential quotes (observed HTTP 401: "${OBSERVED_401_MESSAGE}"). A Partner JWT identifies the integration. Confirm user-session requirements separately.`,
       };
     }
+    if (needsAuth) return checkedDryQuote(this.fetchImpl, parsed, { partnerKey:this.jwt.token });
+    // A public comparison should not send credentials or put them in the receipt.
     const headers = { 'content-type': 'application/json', accept: 'application/json' };
-    if (this.jwt) headers[AUTH_HEADER] = this.jwt.token;
 
     let response;
     try {

@@ -1,10 +1,10 @@
 // Experimental, unfunded identity. This module owns no key after login.
 // Only an empty ERC-191 ownership challenge and private dry quotes can leave it.
-import { randomBytes, createHash } from 'node:crypto';
+import { randomBytes } from 'node:crypto';
 import { base58 } from '@scure/base';
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts';
 import { hexToBytes } from 'viem';
-import { parseNearQuoteRequest } from './quote-schema.mjs';
+import { checkedDryQuote } from './checked-dry-quote.mjs';
 
 const api = 'https://1click.chaindefuser.com/v0';
 const ttl = 300_000;
@@ -54,15 +54,6 @@ const post = (body, extra = {}) => ({
   body: JSON.stringify(body), signal: AbortSignal.timeout(20_000),
 });
 
-function hasFunding(value) {
-  return value != null && typeof value === 'object' &&
-    Object.entries(value).some(([k,v]) => (v != null && /deposit(address|memo|route)|chainDepositAddresses/i.test(k)) || hasFunding(v));
-}
-
-const problem = (status, code = 'QUOTE_FAILED') => ({
-  ok: false, attempted: true, code, httpStatus: status, message: 'No verified confidential estimate',
-});
-
 export async function openDemoSession(transport = globalThis.fetch, partnerKey = null) {
   if (partnerKey !== null && (typeof partnerKey !== 'string' || !/^[!-~]{1,4096}$/.test(partnerKey)))
     throw Error('Invalid partner credential');
@@ -84,38 +75,9 @@ export async function openDemoSession(transport = globalThis.fetch, partnerKey =
     meta,
     close() { token = null; partnerKey = null; },
     async quote(input) {
-      const q = parseNearQuoteRequest(input);
-      if (q.dry !== true || q.swapType !== 'EXACT_INPUT' || q.appFees !== undefined ||
-          q.depositType !== 'ORIGIN_CHAIN' || q.refundType !== 'ORIGIN_CHAIN' ||
-          q.recipientType !== 'DESTINATION_CHAIN' || !['basic','advanced'].includes(q.confidentiality))
-        throw Error('Only confidential dry quotes are allowed');
       if (!token || Date.now() >= now + ttl)
-        return {...problem(null, 'AUTH_REQUIRED'), attempted: false};
-      try {
-        const headers = {Authorization: 'Bearer ' + token};
-        if (partnerKey) headers['X-API-Key'] = partnerKey;
-        const response = await transport(api + '/quote', post(q, headers));
-        const status = response.status;
-        if (status === 401) {
-          const details = await response.json().catch(() => ({}));
-          const error = problem(status, 'AUTH_REQUIRED');
-          if (details?.message === 'Invalid token') error.diagnostic = 'Invalid token';
-          return error;
-        }
-        if (status !== 201) return problem(status);
-        const raw = await response.text();
-        const result = JSON.parse(raw);
-        if (hasFunding(result) || !Object.keys(q).every(k => result.quoteRequest?.[k] === q[k]))
-          return problem(status, 'UNVERIFIED_ECHO');
-        const {amountIn, amountOut, minAmountOut} = result.quote ?? {};
-        if (q.amount !== amountIn ||
-          ![amountOut, minAmountOut].every(n => typeof n === 'string' && /^[1-9]\d*$/.test(n)) ||
-          BigInt(minAmountOut) > BigInt(amountOut)) return problem(status, 'INVALID_AMOUNTS');
-        // Retain only the fields used to check the estimate. Discard response headers and session data.
-        return {ok: true, code: 'OK', attempted: true, httpStatus: status,
-          quote: {quoteRequest: q, quote: {amountIn, amountOut, minAmountOut},
-            responseSha256: createHash('sha256').update(raw).digest('hex')}};
-      } catch { return problem(null, 'TRANSPORT_ERROR'); }
+        return {ok:false, code:'AUTH_REQUIRED', httpStatus:null, attempted:false, message:'Session closed'};
+      return checkedDryQuote(transport, input, { partnerKey, userToken:token });
     },
   });
 }

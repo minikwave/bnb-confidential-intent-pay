@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { EventEmitter } from 'node:events';
 import { base58 } from '@scure/base';
 import { bytesToHex, verifyMessage } from 'viem';
-import { comparePrivateEstimates, promptPartner } from '../scripts/near-session.mjs';
+import { comparePrivateEstimates, promptPartner, checkPartnerInput } from '../scripts/near-session.mjs';
 import { openDemoSession } from '../src/adapters/near/quote-session.mjs';
 import { NearIntentsAdapter } from '../src/adapters/near/adapter.mjs';
 
@@ -160,4 +160,78 @@ test('interactive partner entry never echoes the input and restores the terminal
   await assert.rejects(cancel);
   assert.equal(input.raw,false);
   await assert.rejects(promptPartner({isTTY:false},output));
+});
+
+test('partner-only mode sends no login or user token and validates both private estimates', async () => {
+  const {transport,calls} = fixture();
+  const summary = await comparePrivateEstimates(transport,fakeKey,{partnerOnly:true});
+  assert.equal(summary.identity.identity,'partner-only');
+  assert.equal(summary.executionAttempted,false);
+  assert.equal(calls.length,2);
+  for (const {url,opts,data} of calls) {
+    assert.equal(url, 'https://1click.chaindefuser.com/v0/quote');
+    assert.equal(opts.headers['X-API-Key'],fakeKey);
+    assert.equal(opts.headers.Authorization,undefined);
+    assert.equal(opts.credentials,'omit');
+    assert.equal(opts.redirect,'error');
+    assert.equal(data.dry,true);
+  }
+  assert.deepEqual(summary.observations.map(r=>[r.level,r.echoMatched,r.verdict]),
+    [['basic',true,'HOLD'],['advanced',true,'HOLD']]);
+  for (const secret of [fakeKey, fakeAccess]) assert.ok(!JSON.stringify(summary).includes(secret));
+  await assert.rejects(comparePrivateEstimates(transport,null,{partnerOnly:true}),/credential required/);
+  assert.equal(calls.length,2);
+});
+
+test('both modes stop after a forbidden or rate-limited quote, preserving only status', async () => {
+  for (const partnerOnly of [true,false]) for (const status of [403,429,502]) {
+    const {transport} = fixture();
+    let count = 0;
+    const out = await comparePrivateEstimates((url,opts) => {
+      if (!url.endsWith('/quote')) return transport(url,opts);
+      count++;
+      return reply({message:fakeKey},status);
+    },fakeKey,{partnerOnly});
+    assert.equal(count,1);
+    assert.equal(out.observations[0].http,status);
+    assert.equal(out.observations[0].code,status === 403 ? 'AUTH_REQUIRED' : 'QUOTE_FAILED');
+    assert.equal(out.observations[0].verdict,'HOLD');
+    assert.ok(!JSON.stringify(out).includes(fakeKey));
+  }
+});
+
+test('partner-only misquoted transfers never qualify as valid receipts or trigger a retry', async () => {
+  for (const transform of [
+    body => { body.quoteRequest.recipient = 'other'; },
+    body => { body.quoteRequest.appFees = [{fee: 100}]; },
+    body => { body.quoteRequest.dry = false; },
+    body => { body.quote.amountOut = '0'; },
+    body => { body.route = {depositMemo:'unused'}; },
+  ]) {
+    const {transport,calls} = fixture({transform});
+    const report = await comparePrivateEstimates(transport,fakeKey,{partnerOnly:true});
+    assert.equal(calls.length,1);
+    assert.equal(report.observations[0].status,'quote-failed');
+    assert.equal(report.observations[0].quote,undefined);
+    assert.ok(!JSON.stringify(report).includes(fakeAccess));
+  }
+});
+
+test('mis-pasted terminal inputs are declined without echo or network', () => {
+  for (const value of ['', '0x'+'a'.repeat(64), 'one two three', 'token\n', 'abc.def.', 'a.b.c'+'x'.repeat(4096)])
+    assert.throws(() => checkPartnerInput(value), /Expected a 1Click partner JWT/);
+  assert.doesNotThrow(() => checkPartnerInput('header.placeholder.signature'));
+});
+
+test('transport errors and incomplete successful responses are absent from recorded quote fields', async () => {
+  for (const send of [
+    () => { throw Error(fakeKey); },
+    () => new Response(fakeKey,{status:201}),
+    () => reply({quoteRequest:{}},201),
+  ]) {
+    const report = await comparePrivateEstimates(send,fakeKey,{partnerOnly:true});
+    assert.equal(report.observations.length,1);
+    assert.equal(report.observations[0].quote,undefined);
+    assert.ok(!JSON.stringify(report).includes(fakeKey));
+  }
 });

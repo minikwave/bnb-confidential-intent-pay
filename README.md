@@ -10,7 +10,7 @@ Open [review/index.html](review/index.html) from a local checkout, or select **R
 
 At [BSC block 142473814](https://bscscan.com/block/142473814), a [route check](docs/ANOMAPAY-ROUTE.md) compared Heliax configuration with code at five addresses and 17 public reads. Both forwarders referenced the same active adapter. We checked the sample Pay Address against the stored receipt. The SDK exercise uses a separate synthetic payee. Neither check proves settlement. The invoice stays on **HOLD**.
 
-[Captured response](evidence/anomapay-route.json) · [Local tests · 74 passed](evidence/review-tests.txt). To regenerate the review, run `node scripts/build-review.mjs`. The separate [Privacy Pools SDK suite](evidence/privacy-pools-review.txt) passed eight tests. The existing hosted lesson and recording predate this review.
+[Captured response](evidence/anomapay-route.json) · [Local tests · 79 passed](evidence/review-tests.txt). To regenerate the review, run `node scripts/build-review.mjs`. The separate [Privacy Pools SDK suite](evidence/privacy-pools-review.txt) passed eight tests. The existing hosted lesson and recording predate this review.
 
 ### Why the pool check stays on hold
 
@@ -33,7 +33,7 @@ The [second read](evidence/privacy-pools-recheck.json) at [BSC block 142485166](
 
 | Question | Evidence | Decision |
 |---|---|---|
-| Can the contractor get a confidential NEAR estimate using a fresh user session? | [Two empty ownership proofs](docs/NEAR-SESSION.md) returned **201**. The corresponding user-only basic dry quotes returned **401**. The second reported `Invalid token`. [Recorded responses](evidence/near-session.json) | **HOLD**. No authenticated confidential quote. No advanced request after a rejected basic request. The opt-in `npm run near:partner` command can check both credentials without storing them. |
+| Can the contractor get a confidential NEAR estimate using a fresh user session? | [Two empty ownership proofs](docs/NEAR-SESSION.md) returned **201**. The corresponding user-only basic dry quotes returned **401**. The second reported `Invalid token`. [Recorded responses](evidence/near-session.json) | **HOLD**. No authenticated confidential quote. No advanced request after a rejected basic request. The [two opt-in checks](docs/NEAR-SESSION.md#reproduce) keep partner-only and combined credentials separate. Neither has a live partner result. |
 | Can the invoice's BSC USDC go directly into Privacy Pools v2? | The [official SDK example](examples/privacy-pools/README.md) reads the vault, asset configuration, units and a share preview. [Thirteen returned values](evidence/privacy-pools-bsc.json) at [block 142400218](https://bscscan.com/block/142400218) show that direct USDC and USDT deposits were disabled. | **HOLD**. The 1 USDC invoice stays unchanged. The separate share preview returned about 9.934 ppUSDT for ten underlying units, below the minimum of ten shares. |
 
 The [offline test results](evidence/session-tests.txt) include both suites. See the separate installation step for the [optional SDK](examples/privacy-pools/README.md). No live deposit, token substitution, proof submission or settlement was attempted.
