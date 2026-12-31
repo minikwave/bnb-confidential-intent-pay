@@ -31,7 +31,7 @@ The relayer snapshot and on-chain read occurred at different times. USDT can app
 
 ## How the share check changes a decision
 
-The [ppUSDT share contract](https://bscscan.com/address/0x6C17bE9c864254CA4b2d36223f31AdE94B4d64c2#readContract) returned **9.934045684178308331 shares** for a read-only `previewDeposit(10 × 10¹⁸)` at this block. The input is expressed in raw vault asset units. The ppUSDT minimum is 10 shares, so the example returns `HOLD_BELOW_MINIMUM`. Multiplying ten by the decimal scale alone would miss the [share conversion](https://docs.privacypools.com/protocol/contracts/pp-yield-token). This is an ERC-4626 preview only. A router quote, fees and deposit eligibility beyond these checks remain unverified.
+The [ppUSDT share contract](https://bscscan.com/address/0x6C17bE9c864254CA4b2d36223f31AdE94B4d64c2#readContract) returned **9.934045684178308331 shares** for a read-only `previewDeposit(10 × 10¹⁸)` at this block. The input is expressed in raw vault asset units. The ppUSDT minimum is 10 shares, so the example returns `HOLD_BELOW_MINIMUM`. Multiplying ten by the decimal scale alone would miss the [share conversion](https://docs.privacypools.com/protocol/contracts/pp-yield-token). This earlier SDK run covered the ERC-4626 preview only. The separate router comparison below uses a later block.
 
 An earlier optional `aspRegistry()` call returned RPC error code 3. ASP configuration and attestations remain unverified and are outside the thirteen captured reads. No account, proof, signature, transfer, deposit, withdrawal, transaction broadcast or settlement was involved.
 
@@ -58,3 +58,24 @@ The [PPYieldToken documentation](https://docs.privacypools.com/protocol/contract
 All three decimal getters returned 18. Both boundary reads use the same block as the configuration and asset identity. The [13 recorded results](../../evidence/pool-boundary.json) include the request data and the block hashes read before and after. The offline verifier checks their internal consistency. The [ERC-4626 preview methods](https://eips.ethereum.org/EIPS/eip-4626) do not establish account limits, asset ownership or execution. The original invoice is 1 BSC USDC. It was never converted or deposited.
 
 From the project root, run `node scripts/pool-boundary.mjs` and `node --test tests/pool-boundary.test.mjs`. This standalone check uses Node built-ins. It complements the earlier SDK example. The optional `--live` flag reads the fixed contracts at a new finalized block, prints a separate observation and stops if the expected asset links or deposit settings have changed. The original snapshot stays intact.
+
+## Compare the router and vault for ten shares
+
+The [BNB deployment list](https://docs.privacypools.com/deployments/bnb) and [PPRouter documentation](https://docs.privacypools.com/protocol/contracts/pp-router) identify the route. At [block 142538162](https://bscscan.com/block/142538162), we captured [15 direct RPC reads](../../evidence/pool-router.json) with the same block hash before and after. This check uses Node built-ins. We did not rerun the separate SDK suite.
+
+| Call for ten ppUSDT shares | Result |
+| --- | --- |
+| PPRouter `quote` and Zap `quoteBuy` | 10.066638075812999285 USDT |
+| Vault `previewMint` | 10.066638075812999283 aTokens |
+| Vault `previewRedeem` | 10.066638075812999282 aTokens |
+
+The quoted USDT input exceeds the vault mint preview by two atomic units when comparing the two 18-decimal figures. They describe different assets. The gap alone cannot establish a fee. The direct USDC flag remained off, so the **1 USDC invoice stays on HOLD**. A separate `NATIVE_MODE()` query returned an error and is outside the recorded 15 reads. Native routing and account eligibility remain unverified. No conversion or deposit took place.
+
+From the repository root, replay the snapshot and test the checks offline.
+
+```sh
+node scripts/pool-router.mjs
+node --test tests/pool-router.test.mjs
+```
+
+The optional `node scripts/pool-router.mjs --live` reads a new finalized block and prints JSON without replacing the snapshot. It stops if the contract links, deposit flags or quote relationships fail the recorded checks.

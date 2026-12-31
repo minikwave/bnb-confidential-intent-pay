@@ -1,3 +1,4 @@
+import {inspectQuote} from './pool-router.mjs';
 import {inspectBoundary} from './pool-boundary.mjs';
 import assert from 'node:assert/strict';
 import {reviewPartner} from './check-near-partner.mjs';
@@ -79,6 +80,7 @@ export function buildCases(load = read) {
   assert.equal(identity.data,'0x38d52e0f');
   assert.match(identity.value,/^0x0{24}[0-9a-f]{40}$/);
   assert.notEqual('0x' + identity.value.slice(-40),again.result.configs.USDT.address.toLowerCase());
+  const price = inspectQuote(load('pool-router'),load('pool-boundary'));
   const edge = inspectBoundary(load('pool-boundary'));
   assert.equal(edge.atInputShares, '10.000000000000000000');
   assert.equal(edge.asset, '0x'+identity.value.slice(-40));
@@ -114,7 +116,7 @@ export function buildCases(load = read) {
         ['Keep the comparison separate','The estimate expired. It cannot replace a private quote or confirm a payment.']
       ],'Estimate only','The public request did not produce a deposit address or trigger a swap.','0.994398 USDC · expired')]},
     {id:'pool',label:'Privacy Pools',question:'Can this invoice enter the pool?',
-      files:[['Pool reads','privacy-pools-bsc'],['Recheck','privacy-pools-recheck'],['Share boundary','pool-boundary'],['Vault asset','privacy-pools-asset'],['Token catalog','privacy-pools']],
+      files:[['Pool reads','privacy-pools-bsc'],['Recheck','privacy-pools-recheck'],['Share boundary','pool-boundary'],['Router quote','pool-router'],['Vault asset','privacy-pools-asset'],['Token catalog','privacy-pools']],
       boundary:'Saved SDK checks and public contract reads. No asset is swapped or deposited.',
       cases:[scenario('Original USDC',[
         ['Keep the invoice asset','The invoice requests BSC USDC. Its exact contract address determines eligibility.'],
@@ -125,7 +127,12 @@ export function buildCases(load = read) {
         ['Identify the asset','At block ' + edge.block + ', ppUSDT wrapped the Aave aToken backed by USDT. The 1 USDC invoice stays separate.'],
         ['Preview ten shares','Ten aTokens returned ' + edge.tenInputShares + ' shares. The vault quoted ' + edge.previewMintInput + ' aTokens for ten shares.'],
         ['Check one unit below','One atomic unit less returned ' + edge.oneAtomicBelowShares + ' shares. The quoted input returned exactly ten.']
-      ],'Preview only','The share minimum is met only in the second boundary check. No deposit or swap ran.','Original invoice · HOLD')]}
+      ],'Preview only','The share minimum is met only in the second boundary check. No deposit or swap ran.','Original invoice · HOLD'),
+      scenario('Router quote',[
+        ['Keep the two assets separate','A separate yield example asks for ten ppUSDT shares. The original invoice still requests USDC.'],
+        ['Compare the same block','At BSC block ' + price.block + ', the router and zap both quoted ' + price.routerQuoteUSDT + ' USDT.'],
+        ['Account for rounding','That is ' + price.zapBufferAtomic + ' atomic units above the share mint preview. No approvals, proof or deposit followed.']
+      ],'Estimate only','This saved USDT quote cannot settle the 1 USDC invoice.','Original invoice · HOLD')]}
   ];
 }
 

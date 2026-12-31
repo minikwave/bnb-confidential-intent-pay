@@ -198,6 +198,10 @@ const reviewCases = [
         "pool-boundary"
       ],
       [
+        "Router quote",
+        "pool-router"
+      ],
+      [
         "Vault asset",
         "privacy-pools-asset"
       ],
@@ -246,6 +250,26 @@ const reviewCases = [
         ],
         "verdict": "Preview only",
         "why": "The share minimum is met only in the second boundary check. No deposit or swap ran.",
+        "measure": "Original invoice · HOLD"
+      },
+      {
+        "label": "Router quote",
+        "steps": [
+          [
+            "Keep the two assets separate",
+            "A separate yield example asks for ten ppUSDT shares. The original invoice still requests USDC."
+          ],
+          [
+            "Compare the same block",
+            "At BSC block 142538162, the router and zap both quoted 10.066638075812999285 USDT."
+          ],
+          [
+            "Account for rounding",
+            "That is 2 atomic units above the share mint preview. No approvals, proof or deposit followed."
+          ]
+        ],
+        "verdict": "Estimate only",
+        "why": "This saved USDT quote cannot settle the 1 USDC invoice.",
         "measure": "Original invoice · HOLD"
       }
     ]
