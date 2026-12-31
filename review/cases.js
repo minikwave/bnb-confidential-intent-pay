@@ -84,6 +84,10 @@ const reviewCases = [
     "question": "Did the private route return a price?",
     "files": [
       [
+        "Partner quotes",
+        "near-partner-only"
+      ],
+      [
         "User sessions",
         "near-session"
       ],
@@ -92,10 +96,50 @@ const reviewCases = [
         "near-dry"
       ]
     ],
-    "boundary": "Separate 1Click dry quotes. An executed swap would still expose the deposit and payout on public chains.",
+    "boundary": "Recorded on 30–31 Dec 2026 UTC. The partner quotes are historical. Deposits and payouts would be public on their respective chains.",
     "cases": [
       {
-        "label": "Confidential",
+        "label": "Basic",
+        "steps": [
+          [
+            "Quote 1 USDC",
+            "BNB Smart Chain to Arbitrum, using the 1Click partner key only. No user login or signature was needed for this check."
+          ],
+          [
+            "Basic · HTTP 201 in 816 ms",
+            "The response matched the dry request. The estimate was 0.994398 USDC with a minimum of 0.984454 USDC."
+          ],
+          [
+            "Keep the invoice open",
+            "25 local receipt checks passed. No deposit address was returned and no swap was started."
+          ]
+        ],
+        "verdict": "HOLD · Quote only",
+        "why": "This recorded estimate cannot release work or prove payment. The key stays out of the demo.",
+        "measure": "0.994398 USDC · 816 ms"
+      },
+      {
+        "label": "Advanced",
+        "steps": [
+          [
+            "Quote 1 USDC",
+            "BNB Smart Chain to Arbitrum, using the 1Click partner key only. No user login or signature was needed for this check."
+          ],
+          [
+            "Advanced · HTTP 201 in 640 ms",
+            "The response matched the dry request. The estimate was 0.994398 USDC with a minimum of 0.984454 USDC."
+          ],
+          [
+            "Keep the invoice open",
+            "25 local receipt checks passed. No deposit address was returned and no swap was started."
+          ]
+        ],
+        "verdict": "HOLD · Quote only",
+        "why": "This recorded estimate cannot release work or prove payment. The key stays out of the demo.",
+        "measure": "0.994398 USDC · 640 ms"
+      },
+      {
+        "label": "User only",
         "steps": [
           [
             "Prove ownership",
@@ -111,7 +155,7 @@ const reviewCases = [
           ]
         ],
         "verdict": "No private quote",
-        "why": "The session was accepted for login only. No authenticated estimate is available.",
+        "why": "Both user-only logins succeeded, but those sessions produced no private estimate.",
         "measure": "2 logins · 0 quotes"
       },
       {

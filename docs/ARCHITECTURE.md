@@ -27,6 +27,8 @@ src/
     assets.mjs                 1Click asset snapshot loader
     quote-schema.mjs           1Click quote request schema (confidentiality, deposit/recipient/refund types)
     auth.mjs                   env JWT reader (NEAR_INTENTS_JWT), auth description, 401 evidence constants
+    checked-dry-quote.mjs      validates confidential responses and retains only a filtered estimate
+    quote-session.mjs          optional user login with an unfunded, temporary identity
     adapter.mjs                Workflow B dry-run: build/validate quote request, requestQuote (auth-gated)
   flows.mjs                    scenario A / scenario B orchestration used by CLI, demo server, tests
   guard.mjs                    repo text guard (forbidden claims, secrets, required disclosures)
@@ -34,6 +36,7 @@ src/
 scripts/
   serve-demo.mjs               localhost HTTP server: static demo + /api/bootstrap /api/run /api/verify
   live-probes.mjs              read-only live probes (1Click tokens, public dry quote, 401 probes, Anoma config)
+  near-session.mjs             separate partner-only, session-only and combined dry quote checks
 demo/
   index.html, app.js           single-page DRY RUN demo (intent → pay → receipt)
 config/
@@ -68,12 +71,8 @@ out/                           generated: dry-run-report.json, receipt-*.json, l
 3. `buildQuoteRequest(...)` → 1Click quote body with `confidentiality`, `depositType: ORIGIN_CHAIN`,
    `recipientType: DESTINATION_CHAIN`, `refundType: ORIGIN_CHAIN`, `dry: true`, ISO deadline.
    Validated by `NearQuoteRequestSchema`.
-4. Auth gate: `NEAR_INTENTS_JWT` absent → `status: 'auth-required'`, `quote: null`,
-   error code `AUTH_REQUIRED` (the live API answers HTTP 401 for confidential quotes). A Partner JWT alone remains unverified. With explicit partner configuration,
-   `requestQuote()` may be called (`requestLive: true`); the token goes only into `X-API-Key` and is
-   never logged or serialised.
-5. `buildSettlementReceipt({ mode: 'dry-run', status: 'auth-required' | 'quote-ready' | 'quote-received' })`
-   → verdict `HOLD`; the NEAR §7.1 disclosure is attached.
+4. Without a partner key or user session, the adapter returns `auth-required` and a null quote without calling 1Click. The [user-only control](NEAR-SESSION.md) received HTTP 401 on basic. The [partner-only run](../evidence/near-partner-only.json) sent `X-API-Key` and received HTTP 201 on basic and advanced. Combined credentials remain untested against the live API.
+5. Before accepting a confidential estimate, the adapter checks the echoed request, amounts and absence of deposit instructions. A failed check stops the comparison. All dry receipts retain `HOLD` and the NEAR §7.1 disclosure, even when the status is `quote-received`.
 
 ## Live-mode boundary
 

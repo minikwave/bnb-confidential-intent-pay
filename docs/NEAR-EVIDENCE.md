@@ -1,10 +1,19 @@
 # NEAR Intents · 1Click verification
 
-The [authenticated control](NEAR-SESSION.md) records two later logins and the quote results separately.
+NEAR is a separate cross-chain quote example in Confidential Intent Pay. The AnomaPay flow never sends a Pay Address to 1Click.
 
-NEAR is the separate cross-chain quote example in Confidential Intent Pay. The AnomaPay flow never sends a Pay Address to 1Click. This check measures the public API and the app's response to missing authentication. A confidential quote and settlement remain unverified.
+## Partner-only quotes · 31 Dec 2026, 08:49 UTC
 
-## Recorded run · 30 Dec 2026, 15:47 UTC
+The [filtered report](../evidence/near-partner-only.json) records two `dry: true` requests for 1 USDC from BSC to Arbitrum. Both used `X-API-Key` without a user session.
+
+| Level | HTTP | Time | Output (USDC) | Minimum (USDC) | Receipt |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Basic | 201 | 816 ms | 0.994398 | 0.984454 | 25 checks, HOLD |
+| Advanced | 201 | 640 ms | 0.994398 | 0.984454 | 25 checks, HOLD |
+
+Both responses matched the submitted fields and omitted deposit instructions. The estimates are historical. No funds moved and no settlement was observed. The [user-only control](NEAR-SESSION.md) received 401 on basic. Combined authentication remains untested live.
+
+## Unauthenticated control · 30 Dec 2026, 15:47 UTC
 
 The [sanitized capture](../evidence/near-dry.json) repeats the [earlier BSC to Arbitrum route](../evidence/live-probes.json). All three quote requests used the same synthetic addresses, 1 USDC input, 1% slippage tolerance, deadline and `dry: true`. Only the confidentiality level changed. No credentials, signing, deposits or transfers were involved.
 
@@ -21,9 +30,11 @@ The public estimate has expired. No deposit address was observed. The capture in
 
 The [adapter](../src/adapters/near/adapter.mjs) ran both private scenarios with an empty credential environment and a transport that rejects any request. Each made **zero calls**, returned `auth-required`, and produced an unsigned HOLD receipt that passed all 25 local consistency checks. The network comparisons above run separately in the diagnostic script. There is no automatic public retry.
 
-[1Click documents dry requests](https://docs.near-intents.org/integration/distribution-channels/1click-api/quickstart/making-a-request) and [distinguishes a partner key from a user session](https://docs.near-intents.org/integration/distribution-channels/1click-api/authentication). The two 401 responses do not establish whether a partner key alone would suffice. No authenticated flow, on-chain privacy or eligibility for a separate award is claimed.
+[1Click documents dry requests](https://docs.near-intents.org/integration/distribution-channels/1click-api/quickstart/making-a-request) and [distinguishes a partner key from a user session](https://docs.near-intents.org/integration/distribution-channels/1click-api/authentication). An estimate cannot establish how a swap would settle on-chain.
 
-## Reproduce with Node.js 22+
+## Reproduce the unauthenticated control with Node.js 22+
+
+For partner-only quotes, follow the [separate instructions](NEAR-SESSION.md#reproduce).
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund

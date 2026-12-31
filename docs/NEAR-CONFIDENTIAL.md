@@ -1,10 +1,8 @@
-# NEAR Confidential Intents — what the 1Click API accepts, verified 2026-12-26
+# NEAR Confidential Intents · 1Click quote checks
 
-For later user authentication results and the opt-in command see [session checks](NEAR-SESSION.md).
+On 31 December 2026, the [partner-only run](../evidence/near-partner-only.json) returned HTTP 201 for both basic and advanced confidential estimates. The 1 USDC BSC → Arbitrum example remained on HOLD. See the [comparison and reproduction steps](NEAR-SESSION.md).
 
-Sources: `docs.near-intents.org` — Confidential Swaps, Confidential Intents, Making a Request,
-API Keys (Authentication). Live probes were run read-only on 2026-12-26 (`npm run probe:live`,
-raw output in `out/live-probes.json`). **No deposit, no swap, no JWT was used or invented.**
+The original December 26 probes used `npm run probe:live` without a JWT. All captures are dry requests. No deposit or swap occurred.
 
 ## Integration path used here (foreign-to-foreign)
 
@@ -25,11 +23,11 @@ by this adapter's schema (`quote-schema.mjs`).
 | `POST /v0/quote` · `confidentiality: "public"` · `dry: true` · no auth | **201** — quote returned, `quoteRequest.confidentiality: "public"`, `amountOut 994398` (1 USDC BSC → 0.994398 USDC Arbitrum) |
 | `POST /v0/quote` · `confidentiality: "basic"` · `dry: true` · **no auth** | **401** `{"message":"User authentication is required for confidential intent quotes","error":"Unauthorized","statusCode":401}` |
 | `POST /v0/quote` · `confidentiality: "advanced"` · `dry: true` · **no auth** | **401** (same message) |
-| Authenticated confidential quote | **not attempted** — `NEAR_INTENTS_JWT` is not set and no token was fabricated |
+| Authenticated confidential quote | Not attempted on December 26 |
 
-Consequences reflected in the code:
+### Behavior without credentials
 
-- `NearIntentsAdapter.requestQuote()` never sends a confidential request without a JWT; it returns
+- Without a partner key or a session, `NearIntentsAdapter.requestQuote()` returns
   `{ ok: false, code: "AUTH_REQUIRED", attempted: false }`.
 - `dryRunPay()` returns `status: "auth-required"`, `quote: null`, receipt verdict `HOLD` /
   `AWAITING_OBSERVATION`.
@@ -38,9 +36,9 @@ Consequences reflected in the code:
 
 ## Authentication and follow-up
 
-The [2026-12-27 original-route repeat](../evidence/live-probes.json) again found 235 token entries, a public 201, and 401 for both private levels. The plain 201 contained no deposit address. Neither probe nor demo sends a partner token. The adapter supports an explicitly configured partner header for dry requests. It does not implement user login.
+The [December 27 repeat](../evidence/live-probes.json) again found 235 token entries, a public 201, and 401 for both private levels. The public response contained no deposit address. The hosted lesson replays saved data without credentials.
 
-The observed 401 requested user authentication. A Partner JWT identifies the app. Whether it suffices here is unverified. See the [partner checklist](../PARTNER-JWT.md) and [1Click authentication guide](https://docs.near-intents.org/integration/distribution-channels/1click-api/authentication).
+On December 30, two [user-only sessions](../evidence/near-session.json) authenticated, but 1Click declined both basic quotes. The December 31 request used the partner header alone. Success applies only to these dry estimates. The combined mode remains untested live. See the [partner checklist](../PARTNER-JWT.md) and [1Click authentication guide](https://docs.near-intents.org/integration/distribution-channels/1click-api/authentication).
 
 ## Terms of Service §7.1 disclosure
 

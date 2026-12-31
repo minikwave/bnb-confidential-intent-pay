@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {reviewPartner} from './check-near-partner.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
@@ -49,6 +50,20 @@ export function buildCases(load = read) {
   }
   assert.equal(publicQuote.status,201);
   assert.equal(publicQuote.quote.amountOut,'994398');
+  const partner = reviewPartner(load);
+  const usdc = value => {
+    const padded = value.padStart(7,'0');
+    return padded.slice(0,-6) + '.' + padded.slice(-6);
+  };
+  const partnerCase = row => {
+    const name = row.level === 'basic' ? 'Basic' : 'Advanced';
+    const amount = usdc(row.quote.amountOut);
+    return scenario(name,[
+      ['Quote 1 USDC','BNB Smart Chain to Arbitrum, using the 1Click partner key only. No user login or signature was needed for this check.'],
+      [name + ' · HTTP ' + row.http + ' in ' + row.elapsedMs + ' ms','The response matched the dry request. The estimate was ' + amount + ' USDC with a minimum of ' + usdc(row.quote.minAmountOut) + ' USDC.'],
+      ['Keep the invoice open',row.verifiedChecks + ' local receipt checks passed. No deposit address was returned and no swap was started.']
+    ],'HOLD · Quote only','This recorded estimate cannot release work or prove payment. The key stays out of the demo.',amount + ' USDC · ' + row.elapsedMs + ' ms');
+  };
   const pool = load('privacy-pools-bsc');
   const again = load('privacy-pools-recheck'), identity = load('privacy-pools-asset');
   assert.equal(again.chainId,56);
@@ -79,13 +94,14 @@ export function buildCases(load = read) {
           ['Check the SDK response','The SDK rejected the request before a transfer could be prepared.']
         ],'Amount rejected','The request exceeds the input. The invoice stays open and the payee receives nothing.','1 base unit over budget')]},
     {id:'near',label:'NEAR quotes',question:'Did the private route return a price?',
-      files:[['User sessions','near-session'],['Public comparison','near-dry']],
-      boundary:'Separate 1Click dry quotes. An executed swap would still expose the deposit and payout on public chains.',
-      cases:[scenario('Confidential',[
+      files:[['Partner quotes','near-partner-only'],['User sessions','near-session'],['Public comparison','near-dry']],
+      boundary:'Recorded on 30–31 Dec 2026 UTC. The partner quotes are historical. Deposits and payouts would be public on their respective chains.',
+      cases:[...partner.observations.map(partnerCase),
+      scenario('User only',[
         ['Prove ownership','Two fresh test identities signed empty intents. Both login requests returned HTTP 201.'],
         ['Ask for a basic quote','Both sessions returned HTTP 401 on the basic quote. No partner key was supplied.'],
         ['Stop safely','The adapter stopped before advanced mode. It never switched to a public quote.']
-      ],'No private quote','The session was accepted for login only. No authenticated estimate is available.','2 logins · 0 quotes'),
+      ],'No private quote','Both user-only logins succeeded, but those sessions produced no private estimate.','2 logins · 0 quotes'),
       scenario('Public control',[
         ['Separate public request','We submitted a dry request for 1 USDC from BSC to Arbitrum using sample addresses.'],
         ['Read the estimate','The public request returned HTTP 201. The estimated output was 0.994398 USDC.'],
