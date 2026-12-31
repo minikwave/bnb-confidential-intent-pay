@@ -4,6 +4,8 @@
 
 A freelancer sends a payment request for **1 USDC on BNB Smart Chain**. The client sees a long Pay Address and a receipt. Was the address copied correctly? Has the amount changed? Can either check tell the freelancer that payment arrived?
 
+**BSC testnet** · [Our verifier](https://testnet.bscscan.com/address/0x248a8f0c5aeffe694b985b38cf2bea47d39e117a) · [Deployment](https://testnet.bscscan.com/tx/0xc2ffa60a000d35417e6a4a2b82d0ff2994b90309c30302c1a844bb367bd74855) · [Reproduce the two calls](docs/TESTNET.md). The verifier distinguishes the original receipt from a one-unit change. Both results keep the work on hold.
+
 ## Review the payment decision offline
 
 Open [review/index.html](review/index.html) from a local checkout, or select **Review evidence** in [the invoice demo](replay/index.html). Compare an exact amount, change and a one-unit overspend. NEAR and Privacy Pools are separate review paths. Ten examples link to the underlying JSON and require no wallet.
