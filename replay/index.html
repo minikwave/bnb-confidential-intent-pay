@@ -15,7 +15,11 @@
 <div class="intro">
 <div class="eyebrow">ANOMAPAY &nbsp; / &nbsp; SAMPLE INVOICE</div>
 <h1>Can I trust this payment request?</h1>
-<p>Check a 1 USDC invoice on BNB Smart Chain. No wallet required.<br><a class="near-link" href="../review/index.html#near">NEAR 1Click · Replay both HTTP 201 quotes ↗</a></p>
+<p>Check a 1 USDC invoice on BNB Smart Chain. No wallet required.</p>
+<nav class="review-links" aria-label="Recorded checks">
+<a class="near-link" href="../review/index.html#near">NEAR 1Click · Replay both HTTP 201 quotes ↗</a>
+<a href="../review/index.html#pool">Privacy Pools · Check USDC eligibility ↗</a>
+</nav>
 </div>
 <div id="onboard">
 <article class="paper">
@@ -84,7 +88,15 @@
 <h3 id="privacy-title">What a confidential quote would cover</h3>
 <p>Confidential swap: the swap settles on the NEAR private shard, while the deposit on the origin chain and the payout on the destination chain remain public transactions. They usually happen close in time and carry similar value, so an observer can often pair them and follow the swap end to end.</p>
 </section>
-<footer><span id="date"></span><span id="network"></span><a class="repo-link" href="https://github.com/minikwave/bnb-confidential-intent-pay" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></footer>
+<section class="paper pools" aria-labelledby="pool-title">
+<div class="row"><h2 id="pool-title"><span class="step">04</span> Can this invoice enter Privacy Pools?</h2><span class="tag hold">HOLD</span></div>
+<p><a href="../review/index.html#pool">Direct USDC deposits were disabled</a> in the recorded BSC checks. The invoice stays at 1 USDC. These two separate examples use historical values for ten ppUSDT shares.</p>
+<div class="pool-comparisons">
+<a href="../review/index.html#pool-boundary"><span>Test the share minimum ↗</span>See how one base unit of an Aave aToken changes the result.</a>
+<a href="../review/index.html#pool-router"><span>Compare Router and Zap ↗</span>Check both USDT quotes at the same block. No conversion or deposit took place.</a>
+</div>
+</section>
+<footer><span id="date"></span><span id="network"></span><a class="repo-link" href="https://github.com/minikwave/bnb-confidential-intent-pay/tree/evidence/20261231-integration" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></footer>
 </main>
 </body>
 </html>

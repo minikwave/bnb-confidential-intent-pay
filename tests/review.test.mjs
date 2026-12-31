@@ -1,10 +1,74 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
 import {buildCases,serialize} from '../scripts/build-review.mjs';
 
 const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const load = name => JSON.parse(read('evidence/'+name+'.json'));
+
+// Exercise the exact shipped review without a wallet, browser, or network API.
+function openReview(hash) {
+  const element = () => ({
+    children: [],
+    setAttribute(k, v) { this[k] = v; },
+    append(...nodes) { this.children.push(...nodes); },
+    replaceChildren(...nodes) { this.children = nodes; },
+    addEventListener(k, f) { this[k] = f; },
+  });
+  const html = read('review/index.html');
+  const elements = Object.fromEntries([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>[m[1],element()]));
+  const location = {hash};
+  const window = element();
+  const context = {
+    window, location,
+    document:{getElementById:key=>elements[key],createElement:element},
+    history:{replaceState:(_data, _title, value)=>{location.hash = value;}},
+  };
+  runInNewContext(read('review/cases.js')+'\n'+read('review/review.js'),context);
+  return {elements,location,window};
+}
+
+test('pool links open the right read-only case and the one-unit change leaves the invoice on hold',()=>{
+  const home = read('replay/index.html');
+  for (const slug of ['pool','pool-boundary','pool-router']) assert(home.includes('../review/index.html#'+slug));
+  const {elements:e,location} = openReview('#pool-boundary');
+  const [context,selectors,values] = e.comparison.children;
+  assert.equal(context.children[1].href,'https://bscscan.com/block/142535842');
+  assert.equal(values.children[0].children[1].textContent,'10.066633963881061395');
+  assert.equal(values.children[1].children[1].textContent,'9.999999999999999999');
+  selectors.children[1].click();
+  assert.equal(values.children[0].children[1].textContent,'10.066633963881061396');
+  assert.equal(values.children[1].children[1].textContent,'10.000000000000000000');
+  assert.equal(e.measure.textContent,'Original invoice · HOLD');
+  assert.equal(e.verdict.textContent,'Preview only');
+  e.choices.children[0].click();
+  assert.equal(location.hash,'#pool');
+  assert.equal(e.comparison.hidden,true);
+  assert.equal(e.verdict.textContent,'Deposit blocked');
+  e.choices.children[2].click();
+  assert.equal(location.hash,'#pool-router');
+});
+
+test('router and Zap compare the saved quotes at one block, without leaking state into NEAR',()=>{
+  const {elements:e,location,window} = openReview('#pool-router');
+  const [context,router,zap] = e.comparison.children;
+  assert.equal(context.children[1].href,'https://bscscan.com/block/142538162');
+  assert.equal(router.children[1].textContent,'10.066638075812999285');
+  assert.equal(zap.children[1].textContent,router.children[1].textContent);
+  assert.equal(e.verdict.textContent,'Estimate only');
+  assert.equal(e.measure.textContent,'Original invoice · HOLD');
+  for (const slug of ['pool-router','pool-boundary']) {
+    assert(e.sources.children.some(link=>link.href==='../evidence/'+slug+'.json'));
+  }
+  location.hash='#near';
+  window.hashchange();
+  assert.equal(e.comparison.hidden,true);
+  assert.equal(e.comparison.children.length,0);
+  assert.equal(e.measure.textContent,'0.994398 USDC · 816 ms');
+  e.groups.children[0].click();
+  assert.equal(e.question.textContent,'Does a valid setup mean I was paid?');
+});
 
 test('the offline review matches the captures, with traceable sources for each decision',()=>{
   const groups = buildCases();

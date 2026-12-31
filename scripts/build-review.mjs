@@ -80,9 +80,16 @@ export function buildCases(load = read) {
   assert.equal(identity.data,'0x38d52e0f');
   assert.match(identity.value,/^0x0{24}[0-9a-f]{40}$/);
   assert.notEqual('0x' + identity.value.slice(-40),again.result.configs.USDT.address.toLowerCase());
-  const price = inspectQuote(load('pool-router'),load('pool-boundary'));
+  const router = load('pool-router');
+  const price = inspectQuote(router,load('pool-boundary'));
   const edge = inspectBoundary(load('pool-boundary'));
   assert.equal(edge.atInputShares, '10.000000000000000000');
+  const format18 = n => n / 10n**18n + '.' + String(n % 10n**18n).padStart(18, '0');
+  const belowInputDecimal = format18(BigInt(edge.previewMintInput.replace('.', '')) - 1n);
+  // inspectQuote checks the Zap request and independently compares it with the router.
+  const zapInput = format18(BigInt(router.reads[13].value));
+  assert.equal(zapInput, price.routerQuoteUSDT);
+  const blockLabel = value => value.toLocaleString('en-US');
   assert.equal(edge.asset, '0x'+identity.value.slice(-40));
   assert.equal(edge.reserve, again.result.configs.USDT.address.toLowerCase());
   assert.ok(BigInt(edge.block)>BigInt(identity.blockNumber));
@@ -117,22 +124,29 @@ export function buildCases(load = read) {
       ],'Estimate only','The public request did not produce a deposit address or trigger a swap.','0.994398 USDC · expired')]},
     {id:'pool',label:'Privacy Pools',question:'Can this invoice enter the pool?',
       files:[['Pool reads','privacy-pools-bsc'],['Recheck','privacy-pools-recheck'],['Share boundary','pool-boundary'],['Router quote','pool-router'],['Vault asset','privacy-pools-asset'],['Token catalog','privacy-pools']],
-      boundary:'Saved SDK checks and public contract reads. No asset is swapped or deposited.',
+      boundary:'Historical BSC mainnet reads. These examples leave the 1 USDC invoice unchanged. No approval, conversion or deposit took place.',
       cases:[scenario('Original USDC',[
         ['Keep the invoice asset','The invoice requests BSC USDC. Its exact contract address determines eligibility.'],
-        ['Check the entrypoint','Direct deposits were disabled at blocks ' + pool.blockNumber + ', ' + again.blockNumber + ' and ' + edge.block + '.'],
-        ['Preserve the request','The app keeps the original asset and amount.']
-      ],'Deposit blocked','The direct route was unavailable at the recorded block. A different asset needs a new payment decision.','USDC · disabled'),
-      scenario('Share preview',[
-        ['Identify the asset','At block ' + edge.block + ', ppUSDT wrapped the Aave aToken backed by USDT. The 1 USDC invoice stays separate.'],
-        ['Preview ten shares','Ten aTokens returned ' + edge.tenInputShares + ' shares. The vault quoted ' + edge.previewMintInput + ' aTokens for ten shares.'],
-        ['Check one unit below','One atomic unit less returned ' + edge.oneAtomicBelowShares + ' shares. The quoted input returned exactly ten.']
-      ],'Preview only','The share minimum is met only in the second boundary check. No deposit or swap ran.','Original invoice · HOLD'),
-      scenario('Router quote',[
-        ['Keep the two assets separate','A separate yield example asks for ten ppUSDT shares. The original invoice still requests USDC.'],
-        ['Compare the same block','At BSC block ' + price.block + ', the router and zap both quoted ' + price.routerQuoteUSDT + ' USDT.'],
-        ['Account for rounding','That is ' + price.zapBufferAtomic + ' atomic units above the share mint preview. No approvals, proof or deposit followed.']
-      ],'Estimate only','This saved USDT quote cannot settle the 1 USDC invoice.','Original invoice · HOLD')]}
+        ['Check the entrypoint','Direct USDC deposits were disabled in all four snapshots, most recently at BSC block ' + blockLabel(price.block) + '.'],
+        ['Explore a separate asset','Choose Share preview to test a minimum of ten ppUSDT shares, or Router quote to compare two USDT estimates.']
+      ],'Deposit blocked','The original invoice stays on HOLD. The app cannot substitute another asset or treat a preview as payment.','USDC · disabled'),
+      {...scenario('Share preview',[
+        ['Identify the backing','The vault takes an Aave aToken backed by USDT. The 1 USDC invoice stays separate.'],
+        ['Preview ten shares','Ten aTokens produced only ' + edge.tenInputShares + ' shares in the preview. The vault quoted a higher input to reach ten.'],
+        ['Change one base unit','Compare the two saved inputs above. A single base unit is one quintillionth of an aToken.']
+      ],'Preview only','The threshold applies to ppUSDT shares. No deposit or swap ran, and the invoice remains unpaid.','Original invoice · HOLD'),
+      anchor:'pool-boundary',block:edge.block,question:'What changes at the ten-share minimum?',
+      preview:[
+        {label:'One unit below',input:belowInputDecimal,shares:edge.oneAtomicBelowShares,result:'Below minimum'},
+        {label:'Quoted input',input:edge.previewMintInput,shares:edge.atInputShares,result:'Minimum reached'}
+      ]},
+      {...scenario('Router quote',[
+        ['Start with the target','This separate example asks for ten ppUSDT shares. Both USDT quotes come from the same BSC block.'],
+        ['Account for rounding','The vault preview required ' + price.previewMint + ' aTokens. The Zap added a buffer of ' + price.zapBufferAtomic + ' base units to the quoted input.'],
+        ['Keep the invoice open','Direct USDC deposits were still disabled. The app did not approve, convert or deposit any tokens.']
+      ],'Estimate only','These historical USDT quotes cannot settle the 1 USDC invoice.','Original invoice · HOLD'),
+      anchor:'pool-router',block:price.block,question:'Do Router and Zap agree on ten shares?',
+      quotes:[['Router',price.routerQuoteUSDT],['Zap',zapInput]]}]}
   ];
 }
 

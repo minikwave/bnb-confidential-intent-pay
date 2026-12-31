@@ -19,13 +19,51 @@
   function mark(target, index) {
     Array.from(target.children).forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
   }
-  function showGroup(index) {
+  function renderComparison(item) {
+    const panel = id('comparison');
+    panel.replaceChildren();
+    panel.hidden = !item.anchor;
+    if (panel.hidden) return;
+    const context = make('div', null, 'pool-meta');
+    const block = make('a', 'BSC block ' + item.block.toLocaleString('en-US') + ' ↗');
+    block.href = 'https://bscscan.com/block/' + item.block;
+    block.target = '_blank';
+    block.rel = 'noopener noreferrer';
+    context.append(make('strong', 'Saved reads'), block);
+    panel.append(context);
+    const amount = (unit, value) => {
+      const row = make('div', null, 'pool-value');
+      row.append(make('span', unit), make('b', value));
+      return row;
+    };
+    if (item.preview) {
+      const options = make('div', null, 'toolbar');
+      options.setAttribute('role', 'group');
+      options.setAttribute('aria-label', 'Compare recorded aToken inputs');
+      const values = make('div');
+      values.setAttribute('aria-live', 'polite');
+      function preview(i) {
+        mark(options, i);
+        const row = item.preview[i];
+        values.replaceChildren(amount('aTokens in', row.input), amount('ppUSDT shares', row.shares),
+          make('strong', row.result, 'pool-result'));
+      }
+      choices(options, item.preview, preview);
+      preview(0);
+      panel.append(options, values);
+    } else {
+      for (const [name, value] of item.quotes) panel.append(amount(name + ' · USDT', value));
+      panel.append(make('strong', 'Both quote the same input for 10 ppUSDT shares', 'pool-result'));
+    }
+  }
+  function showGroup(index, initial = 0) {
     const group = reviewCases[index];
     mark(id('groups'), index);
-    id('question').textContent = group.question;
     function showCase(selected) {
       const item = group.cases[selected];
+      id('question').textContent = item.question || group.question;
       mark(id('choices'), selected);
+      renderComparison(item);
       id('steps').replaceChildren(...item.steps.map(([title, detail], i) => {
         const line = make('div', null, 'step');
         const number = make('span', '0' + (i + 1), 'num');
@@ -46,14 +84,21 @@
       id('measure').textContent = item.measure;
       id('detail').textContent = group.boundary;
     }
-    choices(id('choices'), group.cases, showCase);
-    showCase(0);
+    choices(id('choices'), group.cases, i => {
+      if (group.id === 'pool') history.replaceState(null, '', '#' + (group.cases[i].anchor || group.id));
+      showCase(i);
+    });
+    showCase(initial);
   }
   choices(id('groups'), reviewCases, i => {
     history.replaceState(null, '', '#' + reviewCases[i].id);
     showGroup(i);
   });
-  const fromURL = () => showGroup(Math.max(0, reviewCases.findIndex(g => g.id === location.hash.slice(1))));
+  function fromURL() {
+    const slug = location.hash.slice(1);
+    const index = Math.max(0, reviewCases.findIndex(g => g.id === slug || g.cases.some(c => c.anchor === slug)));
+    showGroup(index, Math.max(0, reviewCases[index].cases.findIndex(c => c.anchor === slug)));
+  }
   window.addEventListener('hashchange', fromURL);
   fromURL();
 })();

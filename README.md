@@ -10,7 +10,7 @@ Open [review/index.html](review/index.html) from a local checkout, or select **R
 
 At [BSC block 142473814](https://bscscan.com/block/142473814), a [route check](docs/ANOMAPAY-ROUTE.md) compared Heliax configuration with code at five addresses and 17 public reads. Both forwarders referenced the same active adapter. We checked the sample Pay Address against the stored receipt. The SDK exercise uses a separate synthetic payee. Neither check proves settlement. The invoice stays on **HOLD**.
 
-[Captured response](evidence/anomapay-route.json) · [Original review · 82 passed](evidence/review-tests.txt) · [Share boundary · 87 passed](evidence/pool-boundary-tests.txt) · [Current branch · 91 passed](evidence/pool-router-tests.txt). To regenerate the review, run `node scripts/build-review.mjs`. The separate [Privacy Pools SDK suite](evidence/privacy-pools-review.txt) passed eight tests in an earlier run. The [hosted review](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#near) replays the NEAR evidence. Select **01:08** in the [two-minute recording](https://minikwave.github.io/bnb-confidential-intent-pay/video/) to compare the authentication methods.
+[Captured response](evidence/anomapay-route.json) · [Original review · 82 passed](evidence/review-tests.txt) · [Share boundary · 87 passed](evidence/pool-boundary-tests.txt) · [Router checks · 91 passed](evidence/pool-router-tests.txt). To regenerate the review, run `node scripts/build-review.mjs`. The separate [Privacy Pools SDK suite](evidence/privacy-pools-review.txt) passed eight tests in an earlier run. The [hosted review](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#near) replays the NEAR evidence. Select **01:08** in the [two-minute recording](https://minikwave.github.io/bnb-confidential-intent-pay/video/) to compare the authentication methods.
 
 ### Why the pool check stays on hold
 
@@ -20,7 +20,12 @@ At [block 142535842](https://bscscan.com/block/142535842), the [same-block compa
 
 At [block 142538162](https://bscscan.com/block/142538162), the [router and Zap](evidence/pool-router.json) both quoted **10.066638075812999285 USDT** for ten ppUSDT shares. The 15 direct RPC reads also confirmed that direct USDC deposits remained disabled. The quote applies only to the USDT example. No asset was converted or deposited.
 
-Run `node scripts/pool-boundary.mjs` and `node scripts/pool-router.mjs` offline. Both comparisons are available in this draft's [local review](review/index.html#pool). The public demo retains the earlier pool checks.
+Try the saved examples in the [public review](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#pool) or open the [local copy](review/index.html#pool). The examples use different assets and blocks. Both leave the original invoice on HOLD.
+
+1. [Check the share minimum](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#pool-boundary). Switch between the quoted aToken input and one atomic unit less. Compare the share count with the ten-share threshold. [Recorded calls](evidence/pool-boundary.json) · `node scripts/pool-boundary.mjs`
+2. [Compare Router and Zap](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#pool-router). Compare the two recorded USDT inputs for the same number of shares. These are historical quotes only. [Recorded calls](evidence/pool-router.json) · `node scripts/pool-router.mjs`
+
+Both commands run offline by default. The new comparisons are interactive supplements to the AnomaPay and NEAR video.
 
 ### Try it without a wallet
 

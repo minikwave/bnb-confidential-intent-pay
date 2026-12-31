@@ -210,7 +210,7 @@ const reviewCases = [
         "privacy-pools"
       ]
     ],
-    "boundary": "Saved SDK checks and public contract reads. No asset is swapped or deposited.",
+    "boundary": "Historical BSC mainnet reads. These examples leave the 1 USDC invoice unchanged. No approval, conversion or deposit took place.",
     "cases": [
       {
         "label": "Original USDC",
@@ -221,56 +221,86 @@ const reviewCases = [
           ],
           [
             "Check the entrypoint",
-            "Direct deposits were disabled at blocks 142400218, 142485166 and 142535842."
+            "Direct USDC deposits were disabled in all four snapshots, most recently at BSC block 142,538,162."
           ],
           [
-            "Preserve the request",
-            "The app keeps the original asset and amount."
+            "Explore a separate asset",
+            "Choose Share preview to test a minimum of ten ppUSDT shares, or Router quote to compare two USDT estimates."
           ]
         ],
         "verdict": "Deposit blocked",
-        "why": "The direct route was unavailable at the recorded block. A different asset needs a new payment decision.",
+        "why": "The original invoice stays on HOLD. The app cannot substitute another asset or treat a preview as payment.",
         "measure": "USDC · disabled"
       },
       {
         "label": "Share preview",
         "steps": [
           [
-            "Identify the asset",
-            "At block 142535842, ppUSDT wrapped the Aave aToken backed by USDT. The 1 USDC invoice stays separate."
+            "Identify the backing",
+            "The vault takes an Aave aToken backed by USDT. The 1 USDC invoice stays separate."
           ],
           [
             "Preview ten shares",
-            "Ten aTokens returned 9.933807105612319764 shares. The vault quoted 10.066633963881061396 aTokens for ten shares."
+            "Ten aTokens produced only 9.933807105612319764 shares in the preview. The vault quoted a higher input to reach ten."
           ],
           [
-            "Check one unit below",
-            "One atomic unit less returned 9.999999999999999999 shares. The quoted input returned exactly ten."
+            "Change one base unit",
+            "Compare the two saved inputs above. A single base unit is one quintillionth of an aToken."
           ]
         ],
         "verdict": "Preview only",
-        "why": "The share minimum is met only in the second boundary check. No deposit or swap ran.",
-        "measure": "Original invoice · HOLD"
+        "why": "The threshold applies to ppUSDT shares. No deposit or swap ran, and the invoice remains unpaid.",
+        "measure": "Original invoice · HOLD",
+        "anchor": "pool-boundary",
+        "block": 142535842,
+        "question": "What changes at the ten-share minimum?",
+        "preview": [
+          {
+            "label": "One unit below",
+            "input": "10.066633963881061395",
+            "shares": "9.999999999999999999",
+            "result": "Below minimum"
+          },
+          {
+            "label": "Quoted input",
+            "input": "10.066633963881061396",
+            "shares": "10.000000000000000000",
+            "result": "Minimum reached"
+          }
+        ]
       },
       {
         "label": "Router quote",
         "steps": [
           [
-            "Keep the two assets separate",
-            "A separate yield example asks for ten ppUSDT shares. The original invoice still requests USDC."
-          ],
-          [
-            "Compare the same block",
-            "At BSC block 142538162, the router and zap both quoted 10.066638075812999285 USDT."
+            "Start with the target",
+            "This separate example asks for ten ppUSDT shares. Both USDT quotes come from the same BSC block."
           ],
           [
             "Account for rounding",
-            "That is 2 atomic units above the share mint preview. No approvals, proof or deposit followed."
+            "The vault preview required 10.066638075812999283 aTokens. The Zap added a buffer of 2 base units to the quoted input."
+          ],
+          [
+            "Keep the invoice open",
+            "Direct USDC deposits were still disabled. The app did not approve, convert or deposit any tokens."
           ]
         ],
         "verdict": "Estimate only",
-        "why": "This saved USDT quote cannot settle the 1 USDC invoice.",
-        "measure": "Original invoice · HOLD"
+        "why": "These historical USDT quotes cannot settle the 1 USDC invoice.",
+        "measure": "Original invoice · HOLD",
+        "anchor": "pool-router",
+        "block": 142538162,
+        "question": "Do Router and Zap agree on ten shares?",
+        "quotes": [
+          [
+            "Router",
+            "10.066638075812999285"
+          ],
+          [
+            "Zap",
+            "10.066638075812999285"
+          ]
+        ]
       }
     ]
   }
