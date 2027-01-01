@@ -1,12 +1,50 @@
 import {inspectQuote} from './pool-router.mjs';
 import {inspectBoundary} from './pool-boundary.mjs';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import {reviewPartner} from './check-near-partner.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const read = name => JSON.parse(readFileSync(new URL('../evidence/' + name + '.json', import.meta.url)));
 const scenario = (label, steps, verdict, why, measure) => ({label, steps, verdict, why, measure});
+function testnetGroup(load) {
+  const saved = load('hold-testnet');
+  // Pin the full public record, including both replies, explorer URLs and bytecode hashes.
+  // The static site builder can run without installing the verification toolchain.
+  assert.equal(createHash('sha256').update(JSON.stringify(saved)).digest('hex'),
+    '15d1eff27972efe33f6c3ca88221a32df068d24f0b2888ed3520eedd7ab223ee', 'Unexpected testnet capture');
+  const sample = load('receipt-anomapay');
+  assert.equal(sample.clearingDigest.value, saved.original.clearingDigest);
+  const quantity = sample.settlement.clearingRecord.quantity;
+  assert.equal(quantity, '1000000000000000000');
+  const replay = (row, altered) => ({
+    ...scenario(altered ? '+1 base unit' : 'Original', [
+      ['Start with an unsigned sample', 'The synthetic AnomaPay receipt describes a 1 USDC invoice on BSC (chain 56).'],
+      ['Compare three hashes', altered
+        ? 'Changing only the amount changed the clearing digest. The criteria hash and evidence root stayed fixed.'
+        : 'The clearing digest, criteria hash and evidence root matched the public sample stored as a commitment.'],
+      ['Check the deployment', 'Two BSC testnet nodes agreed on the ' + saved.runtimeBytes + '-byte contract and both read-only responses.']
+    ], 'HOLD · No release', altered
+      ? 'The new digest failed the comparison. No payment took place. Keep the work on hold.'
+      : 'The receipt matches the example. A match cannot prove payment. Keep the work on hold.',
+    (altered ? 'Mismatch' : 'Awaiting observation') + ' · ' + row.reasonCode),
+    anchor: altered ? 'testnet-plus-one' : 'testnet',
+    block:saved.readBlock,
+    hold:{...row, quantity:altered ? String(BigInt(quantity) + 1n) : quantity},
+  });
+  return {
+    id:'testnet', label:'BSC testnet', question:'Can the verifier spot a one-unit change?',
+    files:[['Two-node check','hold-testnet']],
+    links:[
+      [saved.contract + ' · BscScan Exact Match ↗', saved.contractUrl + '#code'],
+      ['Deployment · ' + saved.deploymentBlock.toLocaleString('en-US') + ' ↗', saved.transactionUrl],
+      ['Reproduce the checks ↗', 'https://github.com/minikwave/bnb-confidential-intent-pay/blob/287fa150de5f1a03c0974b7c0da254fb92028151/docs/TESTNET.md'],
+    ],
+    boundary:'Recorded ' + saved.checkedUTC.slice(0,10) + ' UTC. Only the verifier was deployed on chain 97. No payment or settlement was submitted.',
+    cases:[replay(saved.original, false),replay(saved.plusOne, true)]
+  };
+}
 export function buildCases(load = read) {
   const a = load('anomapay-route'), sdk = load('anomapay-transfer');
   const tokens = a.tokens, route = a.route, c = a.contracts;
@@ -146,7 +184,8 @@ export function buildCases(load = read) {
         ['Keep the invoice open','Direct USDC deposits were still disabled. The app did not approve, convert or deposit any tokens.']
       ],'Estimate only','These historical USDT quotes cannot settle the 1 USDC invoice.','Original invoice · HOLD'),
       anchor:'pool-router',block:price.block,question:'Do Router and Zap agree on ten shares?',
-      quotes:[['Router',price.routerQuoteUSDT],['Zap',zapInput]]}]}
+      quotes:[['Router',price.routerQuoteUSDT],['Zap',zapInput]]}]},
+    testnetGroup(load)
   ];
 }
 

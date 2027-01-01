@@ -26,17 +26,24 @@
     if (panel.hidden) return;
     const context = make('div', null, 'pool-meta');
     const block = make('a', 'BSC block ' + item.block.toLocaleString('en-US') + ' ↗');
-    block.href = 'https://bscscan.com/block/' + item.block;
+    block.href = (item.hold ? 'https://testnet.bscscan.com/block/' : 'https://bscscan.com/block/') + item.block;
     block.target = '_blank';
     block.rel = 'noopener noreferrer';
-    context.append(make('strong', 'Saved reads'), block);
+    context.append(make('strong', item.hold ? 'Testnet · Saved reads' : 'Saved reads'), block);
     panel.append(context);
     const amount = (unit, value) => {
       const row = make('div', null, 'pool-value');
       row.append(make('span', unit), make('b', value));
       return row;
     };
-    if (item.preview) {
+    if (item.hold) {
+      const row = item.hold;
+      panel.append(amount('USDC · base units',row.quantity),
+        make('div','Clearing digest · SHA-256','hash-label'),
+        make('code',row.clearingDigest,'digest'),
+        make('strong',(row.matchesFixture ? 'Match' : 'Mismatch') + ' · HOLD (' + row.verdict + ') · Release denied',
+          row.matchesFixture ? 'pool-result' : 'pool-result mismatch'));
+    } else if (item.preview) {
       const options = make('div', null, 'toolbar');
       options.setAttribute('role', 'group');
       options.setAttribute('aria-label', 'Compare recorded aToken inputs');
@@ -58,6 +65,15 @@
   }
   function showGroup(index, initial = 0) {
     const group = reviewCases[index];
+    id('network').textContent = (group.id === 'testnet' ? 'BSC testnet · 97' : 'BSC · 56') + '  /  Recorded evidence';
+    id('deployment').hidden = !group.links;
+    id('deployment').replaceChildren(...(group.links || []).map(([label, href]) => {
+      const link = make('a', label);
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      return link;
+    }));
     mark(id('groups'), index);
     function showCase(selected) {
       const item = group.cases[selected];
@@ -85,7 +101,7 @@
       id('detail').textContent = group.boundary;
     }
     choices(id('choices'), group.cases, i => {
-      if (group.id === 'pool') history.replaceState(null, '', '#' + (group.cases[i].anchor || group.id));
+      if (group.id === 'pool' || group.id === 'testnet') history.replaceState(null, '', '#' + (group.cases[i].anchor || group.id));
       showCase(i);
     });
     showCase(initial);

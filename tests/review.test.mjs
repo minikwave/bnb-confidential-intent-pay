@@ -70,11 +70,58 @@ test('router and Zap compare the saved quotes at one block, without leaking stat
   assert.equal(e.question.textContent,'Does a valid setup mean I was paid?');
 });
 
+test('the testnet tab replays both recorded HOLD results and isolates chain 97 from pool reads',()=>{
+  const saved=load('hold-testnet');
+  assert(read('replay/index.html').includes('../review/index.html#testnet'));
+  const {elements:e,location,window}=openReview('#testnet');
+  assert.match(e.network.textContent,/BSC testnet · 97/);
+  assert.equal(e.comparison.hidden,false);
+  assert.equal(e.comparison.children[0].children[1].href,'https://testnet.bscscan.com/block/'+saved.readBlock);
+  assert.equal(e.comparison.children[3].textContent,saved.original.clearingDigest);
+  assert.equal(e.measure.textContent,'Awaiting observation · 14');
+  assert.equal(e.verdict.textContent,'HOLD · No release');
+  assert.equal(e.deployment.children[0].href,saved.contractUrl+'#code');
+  assert.match(e.deployment.children[0].textContent,/BscScan Exact Match/);
+  assert.equal(e.deployment.children[1].href,saved.transactionUrl);
+  assert.equal(e.deployment.children[2].href,'https://github.com/minikwave/bnb-confidential-intent-pay/blob/287fa150de5f1a03c0974b7c0da254fb92028151/docs/TESTNET.md');
+  assert.equal(e.sources.children[1].href,'../evidence/hold-testnet.json');
+  e.choices.children[1].click();
+  assert.equal(location.hash,'#testnet-plus-one');
+  for(const tab of [e,openReview(location.hash).elements]){
+    assert.equal(tab.comparison.children[1].children[1].textContent,'1000000000000000001');
+    assert.equal(tab.comparison.children[3].textContent,saved.plusOne.clearingDigest);
+    assert.equal(tab.measure.textContent,'Mismatch · 2');
+    assert.equal(tab.verdict.textContent,'HOLD · No release');
+  }
+  e.choices.children[0].click();
+  assert.equal(location.hash,'#testnet');
+  location.hash='#pool-router';
+  window.hashchange();
+  assert.match(e.network.textContent,/BSC · 56/);
+  assert.equal(e.deployment.hidden,true);
+  assert.equal(e.deployment.children.length,0);
+  assert.equal(e.comparison.children[0].children[1].href,'https://bscscan.com/block/142538162');
+});
+
+test('a different network, explorer, response or extra field cannot enter the public testnet replay',()=>{
+  for (const edit of [
+    row=>{ row.chainId=56; },
+    row=>{ row.contractUrl='https://example.org'; },
+    row=>{ row.plusOne.releaseAllowed=true; },
+    row=>{ row.original.matchesFixture=false; },
+    row=>{ row.rawResponse='unexpected'; },
+  ]) assert.throws(()=>buildCases(name=>{
+    const capture=load(name);
+    if(name==='hold-testnet') edit(capture);
+    return capture;
+  }),/Unexpected testnet capture/);
+});
+
 test('the offline review matches the captures, with traceable sources for each decision',()=>{
   const groups = buildCases();
   assert.equal(serialize(groups), read('review/cases.js'));
-  assert.equal(groups.length,3);
-  assert.equal(groups.flatMap(g=>g.cases).length,10);
+  assert.equal(groups.length,4);
+  assert.equal(groups.flatMap(g=>g.cases).length,12);
   for (const group of groups) {
     for (const [,name] of group.files) {
       assert.match(name,/^[a-z0-9-]+$/);

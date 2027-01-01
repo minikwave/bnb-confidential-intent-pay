@@ -1,0 +1,28 @@
+{
+  "language": "Solidity",
+  "sources": {
+    "contracts/AnomaHoldVerifier.sol": {
+      "content": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.28;\n\n/// @notice Replays the public synthetic invoice on BSC testnet.\n/// @dev A matching commitment is not payment evidence. No signature or finality is inferred.\ncontract AnomaHoldVerifier {\n    error WrongNetwork();\n    bytes32 private constant DOMAIN = keccak256(\"CIP_ANOMAPAY_HOLD_V1\");\n    // Derived from evidence/receipt-anomapay.json in scripts/verify-hold.mjs.\n    bytes32 public constant FIXTURE = 0xcab4d4ff7c6c585362b4e0b10aa6b9fac8e1ada2afbb71a9f781a5bfc1ace210;\n    uint8 private constant HOLD = 6;\n    uint8 private constant MISMATCH = 2;\n    uint8 private constant AWAITING_OBSERVATION = 14;\n\n    constructor() {\n        if (block.chainid != 97) revert WrongNetwork();\n    }\n\n    /// @notice Compare three public digests, never raw invoice fields or a private pay address.\n    function review(bytes32 criteriaHash, bytes32 clearingDigest, bytes32 evidenceRoot)\n        external\n        pure\n        returns (bool matchesFixture, uint8 verdict, uint8 reasonCode, bool releaseAllowed)\n    {\n        matchesFixture = keccak256(abi.encode(DOMAIN, criteriaHash, clearingDigest, evidenceRoot)) == FIXTURE;\n        return (matchesFixture, HOLD, matchesFixture ? AWAITING_OBSERVATION : MISMATCH, false);\n    }\n}\n"
+    }
+  },
+  "settings": {
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "evmVersion": "paris",
+    "metadata": {
+      "bytecodeHash": "none"
+    },
+    "outputSelection": {
+      "*": {
+        "*": [
+          "abi",
+          "evm.bytecode.object",
+          "evm.deployedBytecode.object",
+          "metadata"
+        ]
+      }
+    }
+  }
+}

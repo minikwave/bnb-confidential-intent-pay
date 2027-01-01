@@ -303,5 +303,93 @@ const reviewCases = [
         ]
       }
     ]
+  },
+  {
+    "id": "testnet",
+    "label": "BSC testnet",
+    "question": "Can the verifier spot a one-unit change?",
+    "files": [
+      [
+        "Two-node check",
+        "hold-testnet"
+      ]
+    ],
+    "links": [
+      [
+        "AnomaHoldVerifier · BscScan Exact Match ↗",
+        "https://testnet.bscscan.com/address/0x248a8F0c5aeffe694B985B38CF2bEa47d39e117A#code"
+      ],
+      [
+        "Deployment · 151,733,624 ↗",
+        "https://testnet.bscscan.com/tx/0xc2ffa60a000d35417e6a4a2b82d0ff2994b90309c30302c1a844bb367bd74855"
+      ],
+      [
+        "Reproduce the checks ↗",
+        "https://github.com/minikwave/bnb-confidential-intent-pay/blob/287fa150de5f1a03c0974b7c0da254fb92028151/docs/TESTNET.md"
+      ]
+    ],
+    "boundary": "Recorded 2026-12-31 UTC. Only the verifier was deployed on chain 97. No payment or settlement was submitted.",
+    "cases": [
+      {
+        "label": "Original",
+        "steps": [
+          [
+            "Start with an unsigned sample",
+            "The synthetic AnomaPay receipt describes a 1 USDC invoice on BSC (chain 56)."
+          ],
+          [
+            "Compare three hashes",
+            "The clearing digest, criteria hash and evidence root matched the public sample stored as a commitment."
+          ],
+          [
+            "Check the deployment",
+            "Two BSC testnet nodes agreed on the 404-byte contract and both read-only responses."
+          ]
+        ],
+        "verdict": "HOLD · No release",
+        "why": "The receipt matches the example. A match cannot prove payment. Keep the work on hold.",
+        "measure": "Awaiting observation · 14",
+        "anchor": "testnet",
+        "block": 151733678,
+        "hold": {
+          "clearingDigest": "0xe01942a4b9709ba3fb7fc0fff8b29c25be88525e1cdbec04d4e15a0df7a3e173",
+          "matchesFixture": true,
+          "verdict": 6,
+          "reasonCode": 14,
+          "releaseAllowed": false,
+          "quantity": "1000000000000000000"
+        }
+      },
+      {
+        "label": "+1 base unit",
+        "steps": [
+          [
+            "Start with an unsigned sample",
+            "The synthetic AnomaPay receipt describes a 1 USDC invoice on BSC (chain 56)."
+          ],
+          [
+            "Compare three hashes",
+            "Changing only the amount changed the clearing digest. The criteria hash and evidence root stayed fixed."
+          ],
+          [
+            "Check the deployment",
+            "Two BSC testnet nodes agreed on the 404-byte contract and both read-only responses."
+          ]
+        ],
+        "verdict": "HOLD · No release",
+        "why": "The new digest failed the comparison. No payment took place. Keep the work on hold.",
+        "measure": "Mismatch · 2",
+        "anchor": "testnet-plus-one",
+        "block": 151733678,
+        "hold": {
+          "clearingDigest": "0xa1621c50b43a8501995f6f75d56566607c2c5b3cc76fc3b1b5dde51f86ead4ef",
+          "matchesFixture": false,
+          "verdict": 6,
+          "reasonCode": 2,
+          "releaseAllowed": false,
+          "quantity": "1000000000000000001"
+        }
+      }
+    ]
   }
 ];

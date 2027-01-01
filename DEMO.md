@@ -13,7 +13,7 @@ A freelancer needs to decide when to release a file. The browser checks an Anoma
 | 00:27 | Local SDK | Expand the Anoma SDK 2.0.1 results and inspect the local mint preparation. |
 | 00:44 | Receipt integrity | Add one base unit, inspect the digest mismatch and reset the amount. |
 | 01:08 | NEAR 1Click | Open NEAR quotes in the evidence review. Compare User only, Basic and Advanced. |
-| 01:45 | Release decision | Check HOLD and go back to AnomaPay. The synthetic transfer prepared 1 USDC and sent zero. |
+| 01:45 | BSC testnet · HOLD | [Compare the original and altered samples](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#testnet). Both deny release. |
 
 ## What the quote test establishes
 
@@ -43,6 +43,8 @@ Now compare the original unsigned receipt with the invoice amount on BNB Smart C
 
 Now replay two live NEAR 1Click quote tests. Start with user login alone. Both logins succeeded. Both Basic quote requests returned HTTP 401. Use the partner key alone. Basic returned HTTP 201 in 816 ms for a dry quote of 1 USDC from BSC to Arbitrum. The estimate was 0.994398 USDC. The minimum was 0.984454 USDC. Switch to Advanced. Advanced returned HTTP 201 in 640 ms with the same estimate and minimum. Both quotes passed 25 local checks each. Neither yielded a deposit address.
 
-**01:45 · Release decision**
+**01:45 · BSC testnet · HOLD**
 
-The invoice stays on HOLD. No swap ran. Deposits and payouts would be public. Return to AnomaPay. The SDK prepared 1 USDC and sent zero. Wait for settlement before releasing the work.
+Open the BSC testnet replay. We deployed AnomaHoldVerifier at block 151,733,624. The sample digest matches. Add one base unit. The changed digest fails. Both results say HOLD. Wait for payment before releasing the work.
+
+On screen from 01:47 · [BscScan · Exact Match](https://testnet.bscscan.com/address/0x248a8F0c5aeffe694B985B38CF2bEa47d39e117A#code) for the deployed contract source.

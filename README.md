@@ -4,11 +4,11 @@
 
 A freelancer sends a payment request for **1 USDC on BNB Smart Chain**. The client sees a long Pay Address and a receipt. Was the address copied correctly? Has the amount changed? Can either check tell the freelancer that payment arrived?
 
-**BSC testnet** · [Our verifier](https://testnet.bscscan.com/address/0x248a8f0c5aeffe694b985b38cf2bea47d39e117a) · [Deployment](https://testnet.bscscan.com/tx/0xc2ffa60a000d35417e6a4a2b82d0ff2994b90309c30302c1a844bb367bd74855) · [Reproduce the two calls](docs/TESTNET.md). The verifier distinguishes the original receipt from a one-unit change. Both results keep the work on hold.
+**BSC testnet** · [Replay the evidence](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#testnet) · [Watch at 01:45](https://minikwave.github.io/bnb-confidential-intent-pay/video/#testnet) · [AnomaHoldVerifier · BscScan Exact Match](https://testnet.bscscan.com/address/0x248a8f0c5aeffe694b985b38cf2bea47d39e117a#code) · [Deployment](https://testnet.bscscan.com/tx/0xc2ffa60a000d35417e6a4a2b82d0ff2994b90309c30302c1a844bb367bd74855) · [Reproduce the two calls](docs/TESTNET.md). The verifier distinguishes the original receipt from a one-unit change. Both results keep the work on hold.
 
 ## Review the payment decision offline
 
-Open [review/index.html](review/index.html) from a local checkout, or select **Review evidence** in [the invoice demo](replay/index.html). Compare an exact amount, change and a one-unit overspend. NEAR and Privacy Pools are separate review paths. Ten examples link to the underlying JSON and require no wallet.
+Open [review/index.html](review/index.html) from a local checkout, or select **Review evidence** in [the invoice demo](replay/index.html). Compare an exact amount, change and a one-unit overspend. NEAR and Privacy Pools are separate review paths. Twelve examples link to the underlying JSON and require no wallet.
 
 At [BSC block 142473814](https://bscscan.com/block/142473814), a [route check](docs/ANOMAPAY-ROUTE.md) compared Heliax configuration with code at five addresses and 17 public reads. Both forwarders referenced the same active adapter. We checked the sample Pay Address against the stored receipt. The SDK exercise uses a separate synthetic payee. Neither check proves settlement. The invoice stays on **HOLD**.
 

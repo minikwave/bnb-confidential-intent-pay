@@ -17,6 +17,7 @@
 <h1>Can I trust this payment request?</h1>
 <p>Check a 1 USDC invoice on BNB Smart Chain. No wallet required.</p>
 <nav class="review-links" aria-label="Recorded checks">
+<a href="../review/index.html#testnet">BSC testnet · Compare two verifier reads ↗</a>
 <a class="near-link" href="../review/index.html#near">NEAR 1Click · Replay both HTTP 201 quotes ↗</a>
 <a href="../review/index.html#pool">Privacy Pools · Check USDC eligibility ↗</a>
 </nav>
@@ -63,6 +64,10 @@
 </div>
 </div>
 <p class="boundary">Both unsigned drafts stay on HOLD. A matching hash cannot prove payment. This page checks one clearing record at a time. The local app runs all 25 checks per receipt.</p>
+<div id="testnet-review">
+<span>We deployed AnomaHoldVerifier on BSC testnet (97). BscScan shows an exact source match. Both checks denied release.</span>
+<a id="testnet-link" href="../review/index.html#testnet">Replay the original check ↗</a>
+</div>
 </section>
 <div class="layout">
 <section class="paper">
@@ -81,7 +86,7 @@
 <aside><h2>What changes with a quote?</h2>
 <div class="story"><span>1</span><div><h3>Which route used a partner key?</h3><p>The 100 USDT example used no key. For 1 USDC from BSC to Arbitrum, <a href="../review/index.html#near">Basic and Advanced both returned HTTP 201 ↗</a>. Each estimated 0.994398 USDC. No funds moved.</p></div></div>
 <div class="story"><span>2</span><div><h3>Quote provider</h3><p id="risk"></p></div></div>
-<div class="story"><span>3</span><div><h3>Public chain</h3><p>No transaction was signed. No funds moved. The BSC testnet check was a separate block read.</p></div></div>
+<div class="story"><span>3</span><div><h3>Public chain</h3><p>Neither quote triggered a transfer. The separate AnomaPay verifier on BSC testnet checks a sample receipt only.</p></div></div>
 </aside>
 </div>
 <section class="disclosure" aria-labelledby="privacy-title">
