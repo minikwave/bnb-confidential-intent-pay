@@ -1,0 +1,6 @@
+node_modules/
+.probe/
+.npm-logs/
+.env*
+*.key
+*.pem

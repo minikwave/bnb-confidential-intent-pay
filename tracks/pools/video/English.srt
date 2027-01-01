@@ -1,0 +1,68 @@
+1
+00:00:00,000 --> 00:00:07,000
+Can you spot a failed BNB deposit before you pay gas?
+Pool Entry lets you rehearse without a wallet.
+
+2
+00:00:07,000 --> 00:00:15,000
+Our first view uses recorded responses from two BNB Chain nodes.
+Both started at block 142,753,452 with root index 3.
+
+3
+00:00:15,000 --> 00:00:23,000
+The Privacy Pools v2 SDK prepared a 0.02 BNB deposit.
+We verified the Groth16 proof locally.
+
+4
+00:00:23,000 --> 00:00:30,000
+We gave a synthetic caller a temporary balance.
+Inside the simulation, the root index advanced to 4.
+
+5
+00:00:30,000 --> 00:00:39,000
+Both nodes returned Note and Deposited events.
+They agreed on the new root and the commitment from the proof.
+
+6
+00:00:39,000 --> 00:00:47,000
+Read the original block again. The index is still 3.
+A zero timestamp means this commitment was never stored there.
+
+7
+00:00:47,000 --> 00:00:54,000
+Switch to five checks from a separate run at block 142,742,433.
+The minimum amount passed with a matching call value.
+
+8
+00:00:54,000 --> 00:01:01,000
+Reduce the request by one wei.
+The SDK stops before generating a proof.
+
+9
+00:01:01,000 --> 00:01:09,000
+Keep the proof and send one wei less in the simulated call.
+Now the contract rejects the mismatch.
+
+10
+00:01:09,000 --> 00:01:15,000
+An empty balance fails even when the proof is valid.
+
+11
+00:01:15,000 --> 00:01:21,000
+Direct USDT deposits were disabled in this capture.
+The SDK stopped before the call.
+
+12
+00:01:21,000 --> 00:01:29,000
+The RPC nodes saw the synthetic caller, value and calldata.
+The published records omit private note inputs.
+
+13
+00:01:29,000 --> 00:01:37,000
+We repeated the test at block 142,756,887 with a new commitment.
+Both nodes reproduced the same index sequence.
+
+14
+00:01:37,000 --> 00:01:44,000
+No transaction was signed or broadcast.
+No funds moved and no spendable note was created.

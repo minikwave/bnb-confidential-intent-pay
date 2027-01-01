@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "sdk": "@0xbow/privacy-pools-v2-sdk@1.1.0",
+  "operation": "PoolSessionDeposit.prepareDepositFor",
+  "availability": {
+    "aspChainIds": [
+      1,
+      4114,
+      56,
+      10,
+      8453,
+      42161,
+      4663
+    ],
+    "bnb": {
+      "poolId": "3",
+      "chainId": "56",
+      "entrypoint": "0xca1e072236d231130059eea6bfceb7f4e9a1f0c3",
+      "poolVault": "0x0eb42804bf897662af851370eaeadcdbec1b97ed",
+      "keystore": "0x6e463391c79b7e1a88ef26e0b023f9a6c9938a71",
+      "fromBlock": 119614738
+    },
+    "publicKeyMatched": true,
+    "npmLatest": "1.1.0",
+    "sdkPresetIds": [
+      11155111
+    ]
+  },
+  "chainId": 56,
+  "entrypoint": "0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3",
+  "vault": "0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed",
+  "block": 142756887,
+  "blockHash": "0xa3df82be350b62686af95c6dac9a8438341e674da3fea838fb19de7c5dae3328",
+  "blockTime": "2027-01-01T13:08:44.000Z",
+  "capturedAt": "2027-01-01T13:09:03.071Z",
+  "minimumWei": "20000000000000000",
+  "feeBps": "0",
+  "checks": [
+    {
+      "asset": "BNB",
+      "valueWei": "19999999999999999",
+      "rejected": "BelowMinimumAmount"
+    },
+    {
+      "asset": "USDT",
+      "valueWei": "20000000000000000",
+      "rejected": "AssetNotEnabled"
+    }
+  ],
+  "proofVerified": true,
+  "calldataHash": "0xac792b6a8970ffefec71ab1e6af2c5fde7dc02ba151bc50575afe27fedfed938",
+  "valueWei": "20000000000000000",
+  "method": "eth_simulateV1",
+  "override": "synthetic caller balance only",
+  "snapshots": [
+    {
+      "url": "https://bsc-dataseed.binance.org/",
+      "indexBefore": 3,
+      "indexSimulated": 4,
+      "indexReadAgain": 3,
+      "rootBefore": "7295288137606844505954755664616319631588664244263331642020952865363527172538",
+      "rootSimulated": "8753437747259007195778218532010022896372183456849162994151593745541840532861",
+      "commitment": "17703101268720784685554896582455689368047498754620665413597023049960534452640",
+      "commitmentSimulatedTimestamp": 1798808925,
+      "simulationTimestamp": 1798808925,
+      "commitmentReadAgain": "0",
+      "events": [
+        "Note",
+        "Deposited"
+      ],
+      "noteHintMatches": true,
+      "simulatedGasUsed": 605430,
+      "publicSignalIndex": 0,
+      "asset": "0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+      "valueWei": "20000000000000000"
+    },
+    {
+      "url": "https://bsc-rpc.publicnode.com/",
+      "indexBefore": 3,
+      "indexSimulated": 4,
+      "indexReadAgain": 3,
+      "rootBefore": "7295288137606844505954755664616319631588664244263331642020952865363527172538",
+      "rootSimulated": "8753437747259007195778218532010022896372183456849162994151593745541840532861",
+      "commitment": "17703101268720784685554896582455689368047498754620665413597023049960534452640",
+      "commitmentSimulatedTimestamp": 1798808925,
+      "simulationTimestamp": 1798808925,
+      "commitmentReadAgain": "0",
+      "events": [
+        "Note",
+        "Deposited"
+      ],
+      "noteHintMatches": true,
+      "simulatedGasUsed": 605430,
+      "publicSignalIndex": 0,
+      "asset": "0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+      "valueWei": "20000000000000000"
+    }
+  ],
+  "signed": false,
+  "broadcast": false
+}
