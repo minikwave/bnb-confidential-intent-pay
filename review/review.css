@@ -51,6 +51,12 @@ footer p{max-width:68ch}
 .pool-value{font-size:14px;margin:5px 0;color:var(--ink)}
 .pool-value b{font:600 clamp(14px,2.2vw,17px)/1.4 Consolas,monospace;overflow-wrap:anywhere;letter-spacing:-.02em}
 .pool-result{display:block;font-size:15px;line-height:1.3;margin-top:10px}
+.hash-label{font-size:13px;margin-top:8px}
+.digest{display:block;overflow-wrap:anywhere;color:var(--ink);font:14px/1.4 Consolas,monospace}
+.mismatch{color:#8a400b}
+#deployment{margin:0 0 20px;border-top:1px solid #ffffff3d;padding-top:6px}
+#deployment a{display:block;font-size:15px;color:var(--bright);padding:6px 0}
+@media(max-width:480px){.work .toolbar button{flex:1}.pay .tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}}
 @media(max-width:500px){#comparison{padding:12px}.pool-value{display:grid;grid-template-columns:minmax(0,1fr);gap:1px}.pool-meta{font-size:13px}#comparison .toolbar button{flex:1;padding:8px 6px}}
 @media(max-width:800px){
   header,main,footer{width:92%}header{padding:15px 0;gap:6px}header strong{font-size:16px}

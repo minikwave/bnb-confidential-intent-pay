@@ -54,6 +54,9 @@ async function checkReceipt(index, altered = false) {
     ? 'The simulator recorded a pool transfer. No proof was submitted.'
     : 'Authentication was required. The simulator stopped before requesting a quote.';
   el('receipt-amount').textContent = record.quantity;
+  el('testnet-review').hidden = index !== 0;
+  el('testnet-link').href = './review/index.html#' + (altered ? 'testnet-plus-one' : 'testnet');
+  el('testnet-link').textContent = altered ? 'Replay the +1 check ↗' : 'Replay the original check ↗';
   el('alter').disabled = altered;
   el('reset').disabled = !altered;
   el('receipt-disclosures').replaceChildren(...sample.disclosures.map(line => {

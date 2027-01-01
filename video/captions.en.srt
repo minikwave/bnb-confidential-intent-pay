@@ -108,15 +108,23 @@ Both quotes passed 25 local checks each.
 Neither yielded a deposit address.
 
 25
-00:01:45,000 --> 00:01:50,920
-The invoice stays on HOLD. No swap ran.
-Deposits and payouts would be public.
+00:01:45,000 --> 00:01:46,920
+Open the BSC testnet replay.
 
 26
-00:01:51,000 --> 00:01:52,920
-Return to AnomaPay.
+00:01:47,000 --> 00:01:51,920
+We deployed AnomaHoldVerifier at block 151,733,624.
+The sample digest matches.
 
 27
-00:01:53,000 --> 00:01:59,920
-The SDK prepared 1 USDC and sent zero.
-Wait for settlement before releasing the work.
+00:01:52,000 --> 00:01:53,920
+Add one base unit.
+
+28
+00:01:54,000 --> 00:01:56,920
+The changed digest fails.
+Both results say HOLD.
+
+29
+00:01:57,000 --> 00:01:59,920
+Wait for payment before releasing the work.
