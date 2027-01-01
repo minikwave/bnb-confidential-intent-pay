@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veil Invoice · Confidential quote review</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#163d36"/><path d="M7 11h9l6 18h-6z" fill="#fff"/><path d="M17 11h6l3 8-3 8zM27 11h6l-9 18h-6z" fill="#c7f592"/></svg>Veil Invoice</div>
+  <div class="topline"><span id="connection">Checking local server</span><b>Read only</b></div>
+</header>
+<main>
+  <div class="intro"><div><div class="kicker">NEAR Intents &nbsp; / &nbsp; Confidential quotes</div>
+    <h1>Will the invoice be covered?</h1>
+    <p>Compare the amount due with the lowest quoted payout before committing funds.</p>
+  </div><button id="reset" class="subtle">Reset example</button></div>
+  <div class="workspace">
+    <form id="invoice" autocomplete="off">
+      <div class="sectionTitle"><h2>Invoice details</h2><span>USDC</span></div>
+      <div class="route">
+        <div><i class="bnb">◆</i><span>BNB Smart Chain</span></div><span class="arrow">⟶</span>
+        <div><i class="arb">A</i>Arbitrum</div>
+      </div>
+      <div class="two">
+        <label>Budget on BSC<input id="amount" name="amount" value="1" inputmode="decimal" maxlength="28" required readonly></label>
+        <label>Due on Arbitrum<input id="due" name="due" value="1" inputmode="decimal" maxlength="16" required></label>
+      </div>
+      <div class="presets"><span>Try a different invoice</span><button type="button" data-due="0.98">0.98</button><button type="button" data-due="1">1.00</button></div>
+      <fieldset><legend>Confidentiality</legend><div class="choices">
+        <label><input type="radio" name="mode" value="basic" checked><span>Basic</span></label>
+        <label><input type="radio" name="mode" value="advanced"><span>Advanced</span></label>
+      </div></fieldset>
+      <label>Quote source<select id="source" name="source">
+        <option value="recorded">Recorded · 31 Dec 2026</option><option value="fresh">Fresh · NEAR 1Click</option>
+      </select></label>
+      <div id="archived">
+        <p class="note">The saved quote fixes the budget at 1 USDC. Change the amount due to test coverage.</p>
+        <details id="lab"><summary>Test a rejected quote</summary><div class="examples">
+          <button type="button" data-test="changed">Alter input by one unit</button>
+          <button type="button" data-test="expired">Move past deadline</button></div></details>
+      </div>
+      <div id="live" hidden>
+        <p id="liveNotice" class="note"></p>
+        <label id="consentBox"><input type="checkbox" id="consent">Send the budget and privacy mode once. The amount due stays on this computer.</label>
+      </div>
+      <button class="primary" id="run" type="submit">Check saved quote</button>
+    </form>
+    <section id="review" aria-live="polite">
+      <div class="panelHead"><span id="stamp">Recorded review</span><span class="hold">Payment on hold</span></div>
+      <div id="result">
+        <h2 id="decision"></h2>
+        <div class="number"><span id="gap"></span> <span>USDC</span></div>
+        <p id="explain"></p>
+        <div class="chart"><div class="progress"><div id="fill"></div></div>
+          <div class="under"><span id="minimum"></span><span id="target"></span></div></div>
+        <dl>
+          <div><dt>Expected payout</dt><dd id="expected"></dd></div>
+          <div><dt>Input minus estimate</dt><dd id="spread"></dd></div>
+          <div><dt>Estimate minus minimum</dt><dd id="buffer"></dd></div>
+          <div><dt>Privacy mode returned</dt><dd id="echo"></dd></div>
+        </dl>
+        <p class="footnote">Differences include the quoted exchange terms. They are not itemized fees or a gas estimate.</p>
+        <details id="audit"><summary>Inspect the quote checks</summary>
+          <p id="checks"></p><p id="timing"></p>
+          <p>Response fingerprint · SHA-256</p><code id="digest"></code>
+        </details>
+      </div>
+      <div id="empty" hidden><div class="seal">V</div><h2 id="problem"></h2><p id="reason"></p></div>
+      <div class="export"><button type="button" id="save" disabled>↓ &nbsp; Export review</button><small>JSON · No amounts, addresses or invoice ID</small></div>
+    </section>
+  </div>
+  <section class="paired" aria-label="January verification">
+    <div><div class="kicker">Independent check · 1 Jan 2027 · 11:20 UTC</div>
+    <h2>Two confidential quotes. One minimum.</h2>
+    <p>Both partner requests returned HTTP 201 for a 1 USDC budget. The invoice target stayed local. Changing that target explains the different outcomes. These samples have expired.</p></div>
+    <dl><div><dt>Basic · due 1.00</dt><dd>0.015546 short</dd></div>
+      <div><dt>Advanced · due 0.98</dt><dd>0.004454 spare</dd></div>
+      <div><dt>Minimum in both</dt><dd>0.984454 USDC</dd></div></dl>
+    <a href="./evidence/paired.json" target="_blank" rel="noreferrer">Inspect both dry runs ↗</a>
+  </section>
+  <aside>
+    <div><strong>What stays private?</strong><p>Fresh checks send your budget, route, mode and two public placeholder addresses to NEAR 1Click. Both modes request confidential swap handling. A dry quote cannot establish stronger protection in Advanced.</p></div>
+    <div><strong>Where the checks stop</strong><p>Deposits and payouts would be public and potentially linkable. Veil requests no deposit address, never falls back to public routing and cannot pay an invoice.</p></div>
+  </aside>
+  <footer><span>Veil Invoice &nbsp;·&nbsp; Quote review only</span><div>
+    <a href="https://minikwave.github.io/bnb-confidential-intent-pay/evidence/near-partner-only.json" rel="noreferrer" target="_blank">Saved evidence ↗</a>
+    <a href="https://docs.near-intents.org/integration/distribution-channels/1click-api/quickstart/confidential-swaps" rel="noreferrer" target="_blank">Privacy limits ↗</a>
+  </div></footer>
+</main></body></html>

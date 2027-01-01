@@ -1,0 +1,45 @@
+1
+00:00:00,000 --> 00:00:07,000
+An operator is preparing a private deposit on BNB Chain.
+Pool Entry checks whether it would clear before any wallet is connected.
+
+2
+00:00:07,000 --> 00:00:15,000
+Privacy Pools v2 prepared a 0.02 BNB deposit.
+Its SDK generated and verified a Groth16 proof.
+
+3
+00:00:15,000 --> 00:00:24,000
+At BSC block 142,742,433, the deployed Entrypoint accepted an eth_call.
+Only the synthetic caller balance was overridden.
+
+4
+00:00:24,000 --> 00:00:31,000
+Reduce the amount by one wei.
+The SDK stops before proof generation because the minimum is 0.02 BNB.
+
+5
+00:00:31,000 --> 00:00:38,000
+Keep the amount and set the simulated balance to zero.
+The same call now fails for insufficient funds.
+
+6
+00:00:38,000 --> 00:00:46,000
+Keep the proof and reduce only the call value by one wei.
+The deployed contract reverts.
+
+7
+00:00:46,000 --> 00:00:53,000
+Try a direct USDT deposit.
+The recorded configuration blocks this route before it can proceed.
+
+8
+00:00:53,000 --> 00:01:01,000
+The public record retains the proof result and calldata fingerprint.
+A real deposit would reveal its sender and amount on chain.
+
+9
+00:01:01,000 --> 00:01:08,000
+This replay exercises the deposit path without broadcasting.
+No BNB moved and no spendable note exists.
+
