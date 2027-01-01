@@ -16,17 +16,34 @@ details{padding:18px 25px}summary{font-weight:bold;cursor:pointer}summary span{f
 @media(max-width:870px){.orb{right:-145px;opacity:.32}.grid{grid-template-columns:1fr}.hero p{max-width:85%}.box{padding:19px}header span{display:none}}
 @media(max-width:570px){header,main,footer{padding-left:15px;padding-right:15px}header{height:68px}.network{display:none}.hero{padding:25px 21px}.hero p{font-size:15px;max-width:100%}.orb{right:-220px;opacity:.25}h1{font-size:44px}.grid{margin-top:14px;gap:14px}.row{gap:8px}summary span{display:none}.evidence .line{display:grid;gap:3px}.evidence code{text-align:left}footer{flex-wrap:wrap;padding-top:16px}h3{font-size:26px}button small{font-size:11px}}
 </style>
+<link rel="stylesheet" href="./replay.css">
 </head>
 <body>
-<header><strong><i class="logo" aria-hidden="true"></i>Pool Entry</strong><div class="row"><div class="network">BNB Chain · 56</div><a href="./evidence.json">View evidence ↗</a></div></header>
+<header><strong><i class="logo" aria-hidden="true"></i>Pool Entry</strong><div class="row"><div class="network">BNB Chain · 56</div><a href="./video/">Watch demo ↗</a></div></header>
 <main>
 <section class="hero">
 <svg class="orb" aria-hidden="true" viewBox="0 0 410 310"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#d6ff85"/><stop offset="1" stop-color="#58adb1"/></linearGradient></defs>
 <g transform="rotate(-16 202 151)" fill="none" stroke="url(#g)" stroke-width="1.4" id="waves"></g></svg>
 <div class="label">Privacy Pools v2 &nbsp; / &nbsp; Recorded simulation</div>
-<h1>Can this deposit clear?</h1>
-<p>Compare five deposit checks before putting funds at risk. No wallet connection, signature or transfer.</p>
+<h1>Before you deposit</h1>
+<p>Trace a 0.02 BNB deposit through two simulations. See what the pool would record and why a call might fail.</p>
 </section>
+<nav aria-label="Choose replay"><button aria-pressed="true" id="showTrace" aria-controls="trace">State changes</button><button aria-pressed="false" id="showCases" aria-controls="cases">Five deposit checks</button></nav>
+<section id="trace">
+ <div class="row lead"><div><h2>What would change?</h2><small id="capture"></small></div><a id="ref" class="meta"></a></div>
+ <div id="traceBody" hidden>
+ <div id="stages" role="group" aria-label="Root index at each stage"></div>
+ <div id="reading" aria-live="polite"><div><div id="phase" class="label"></div><h3 id="headline"></h3><p id="explain"></p></div><div id="markers"></div></div>
+ <details id="compare"><summary>Compare both RPC responses <span id="match"></span></summary>
+ <div id="nodes"></div><div id="shared"></div>
+ <p>The SDK verified the proof locally during capture. Both nodes used the same reference block and the same simulated next second. We overrode only the synthetic caller’s balance. No signature, broadcast, funded note or ASP approval.</p>
+ </details>
+ <div class="links"><a href="./state/receipt.json">Simulation record ↗</a><a href="./state/repeat.json">Repeat at block 142,756,887 ↗</a><a href="https://github.com/minikwave/bnb-confidential-intent-pay/tree/draft/pool-entry/tracks/pools/state">Reproduce with Node 24 ↗</a></div>
+ </div>
+ <p id="stateError" role="alert">Loading the saved simulation…</p>
+</section>
+<section id="cases" hidden>
+<div class="row lead"><h2>Where would the call stop?</h2><small id="callBlock"></small></div>
 <section class="grid">
 <div class="box"><div class="row"><h2>Choose a case</h2><small>01 — 05</small></div>
 <div id="choices" role="group" aria-label="Deposit examples"></div></div>
@@ -35,14 +52,16 @@ details{padding:18px 25px}summary{font-weight:bold;cursor:pointer}summary span{f
 <div id="steps"></div>
 </div>
 </section>
-<details id="technical"><summary>Inspect the recorded run <span id="block"></span></summary>
+<details id="technical"><summary>Inspect the five eth_call cases <span id="block"></span></summary>
 <div id="facts" class="evidence"></div>
 <p>Only the synthetic caller’s balance was overridden. Every contract call used the same finalized BNB Chain block. The capture verified the SDK’s deposit proof locally. An empty return from the deployed Entrypoint meant the simulation completed without a revert.</p>
 <p>No transaction was submitted. The pool received no funds and created no note. A real deposit would be publicly visible and would need ASP review before private spending.</p>
 <p><a href="./evidence.json">Raw checks</a> · <a href="https://docs.privacypools.com/deployments/bnb">BNB deployment</a> · <a href="https://docs.privacypools.com/operations/deposit">Deposit lifecycle</a></p>
 </details>
+</section>
 </main>
-<footer><div id="stamp">Replay only · No network transaction</div><a href="./README.md">Reproduce locally ↗</a></footer>
+<footer><div>No wallet connected · No funds moved</div><a href="https://github.com/minikwave/bnb-confidential-intent-pay/tree/draft/pool-entry/tracks/pools">Source &amp; setup ↗</a></footer>
+<script type="module" src="./replay.mjs"></script>
 <script type="module">
 import {checkRun} from './check.mjs';
 const $=id=>document.getElementById(id);
@@ -74,7 +93,7 @@ function replay(r){
   row('steps','05   Broadcast','Never sent','skip')
  }
  cases.forEach(([title,hint],i)=>{const b=document.createElement('button'),label=document.createElement('span'),t=document.createElement('strong'),h=document.createElement('small');t.textContent=title;h.textContent=hint;label.append(t,h);b.append(label);b.onclick=()=>choose(i);$('choices').append(b)});
- choose(0);$('block').textContent='Block '+r.block.toLocaleString('en-US');$('stamp').textContent='Recorded '+r.capturedAt.slice(0,16).replace('T',' ')+' UTC · BNB Chain block '+r.block.toLocaleString('en-US');
+ choose(0);$('block').textContent='Block '+r.block.toLocaleString('en-US');$('callBlock').textContent='eth_call · Block '+r.block.toLocaleString('en-US');
  for(const [k,v] of Object.entries({'SDK':r.sdk,'Method':r.operation,'Entrypoint':r.entrypoint,'Runtime code':r.runtimeCodeBytes+' bytes','Block hash':r.blockHash,'Calldata hash':r.calldataHash,'Deposit selector':r.selector,'Call value':value+' BNB','Vetting fee':r.feeBps+' bps','Changed value':r.mismatch.selector||r.mismatch.error}))row('facts',k,v)
 }
 fetch('./evidence.json').then(r=>r.json()).then(replay).catch(()=>{$('badge').textContent='EVIDENCE UNAVAILABLE';$('reason').textContent='Serve this folder over HTTP with the original evidence.json file.'})
