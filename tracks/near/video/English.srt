@@ -1,0 +1,45 @@
+1
+00:00:00,000 --> 00:00:07,000
+A supplier expects 1 USDC on Arbitrum.
+The payer has 1 USDC on BNB Smart Chain. Will it be enough?
+
+2
+00:00:07,000 --> 00:00:15,000
+Veil Invoice checks a confidential NEAR 1Click quote.
+The 0.984454 USDC minimum leaves a 0.015546 shortfall.
+
+3
+00:00:15,000 --> 00:00:23,000
+Change the local invoice to 0.98. The minimum now covers it.
+The invoice target stays on this device.
+
+4
+00:00:23,000 --> 00:00:30,000
+Choose Advanced. The response must echo the requested mode.
+A failed confidential check never falls back to a public quote.
+
+5
+00:00:30,000 --> 00:00:38,000
+Inspect the recorded response, request deadline and route.
+Export a review without amounts, addresses or the invoice ID.
+
+6
+00:00:38,000 --> 00:00:45,000
+Change the input by one atomic unit.
+Veil rejects the mismatched quote and disables export.
+
+7
+00:00:45,000 --> 00:00:52,000
+Advance the review clock beyond the deadline.
+The expired quote cannot be associated with the invoice.
+
+8
+00:00:52,000 --> 00:01:01,000
+Two new partner requests returned HTTP 201 on January 1.
+Both modes had the same minimum. Only the invoice targets differed.
+
+9
+00:01:01,000 --> 00:01:09,000
+The provider sees the budget and synthetic routing data.
+This checks quotes only. No deposit or payment was made.
+
