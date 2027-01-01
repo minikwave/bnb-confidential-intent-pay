@@ -1,6 +1,27 @@
 # Confidential Intent Pay · AnomaPay onboarding
 
-**[Try the invoice demo](https://minikwave.github.io/bnb-confidential-intent-pay/) · [Watch the two-minute video](https://minikwave.github.io/bnb-confidential-intent-pay/video/) · [Inspect the AnomaPay receipt](evidence/receipt-anomapay.json)**
+**[Try the invoice](https://minikwave.github.io/bnb-confidential-intent-pay/) · [Compare both calls](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#testnet) · [Two-minute video](https://minikwave.github.io/bnb-confidential-intent-pay/video/) · [BscScan Exact Match](https://testnet.bscscan.com/address/0x248a8f0c5aeffe694b985b38cf2bea47d39e117a#code)**
+
+## Can a freelancer release the work?
+
+**Keep the work on hold.** Our standalone verifier checks a synthetic 1 USDC AnomaPay receipt. Matching the sample does not establish that anyone paid.
+
+| BSC testnet · chain 97 | Evidence |
+| --- | --- |
+| `AnomaHoldVerifier` | [`0x248a8f0c5aeffe694b985b38cf2bea47d39e117a`](https://testnet.bscscan.com/address/0x248a8f0c5aeffe694b985b38cf2bea47d39e117a#code) |
+| [Deployment · block 151,733,624](https://testnet.bscscan.com/tx/0xc2ffa60a000d35417e6a4a2b82d0ff2994b90309c30302c1a844bb367bd74855) | Two nodes confirmed the 404-byte runtime and [both read-only calls](evidence/hold-testnet.json). |
+| [Original receipt](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#testnet) | The digests match. HOLD (6), awaiting observation (14). |
+| [Add one base unit](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#testnet-plus-one) | The digest changes. HOLD (6), mismatch (2). Neither call authorizes release. |
+
+[Reproduce the checks](https://github.com/minikwave/bnb-confidential-intent-pay/blob/b43e4618d4dd05f4330d1c63c0fe077d3dd8bf17/docs/TESTNET.md) · [Solidity source](https://github.com/minikwave/bnb-confidential-intent-pay/blob/b43e4618d4dd05f4330d1c63c0fe077d3dd8bf17/contracts/AnomaHoldVerifier.sol) · [Compiler input](https://github.com/minikwave/bnb-confidential-intent-pay/blob/b43e4618d4dd05f4330d1c63c0fe077d3dd8bf17/docs/AnomaHoldVerifier.standard.json) · [Demo source at b43e4618](https://github.com/minikwave/bnb-confidential-intent-pay/tree/b43e4618d4dd05f4330d1c63c0fe077d3dd8bf17) · [Draft PR](https://github.com/minikwave/bnb-confidential-intent-pay/pull/1)
+
+[Watch the verifier at 01:45](https://minikwave.github.io/bnb-confidential-intent-pay/video/#testnet). The sample describes a payment on chain 56. Only our digest verifier runs on chain 97. The [AnomaPay SDK exercise](https://github.com/minikwave/bnb-confidential-intent-pay/blob/b43e4618d4dd05f4330d1c63c0fe077d3dd8bf17/docs/ANOMAPAY-TRANSFER.md) uses an in-memory pool. The browser replays saved results without a wallet.
+
+### Separate NEAR and Privacy Pools checks
+
+On 31 December 2026, the [partner-only 1 USDC dry quotes](evidence/near-partner-only.json) returned HTTP 201 for Basic (816 ms) and Advanced (640 ms). Neither produced a deposit address or a swap. [Compare the authentication methods](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#near) or review the [Privacy Pools share threshold](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#pool-boundary) and [Router and Zap estimates](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#pool-router).
+
+## Local AnomaPay walkthrough
 
 A freelancer sends a payment request for **1 USDC on BNB Smart Chain**. The client sees a long Pay Address and a receipt. Was the address copied correctly? Has the amount changed? Can either check tell the freelancer that payment arrived?
 
@@ -13,9 +34,9 @@ A freelancer sends a payment request for **1 USDC on BNB Smart Chain**. The clie
 | **Add 1 base unit** to the original invoice record, then **Reset amount** | Match → Mismatch → Match | The browser computes SHA-256 and compares it with two saved fields. The original unsigned receipt stays on **HOLD**. |
 | In the separate NEAR example, switch from **Standard** to **Confidential** | An expired estimate becomes an authentication prompt | A public quote cannot stand in for a confidential quote. |
 
-**The payment decision** · Keep the invoice open. The demo prepared two mint resources with the Anoma SDK, simulated a pool transfer in memory and never submitted a proof or transaction. Payment needs independent settlement evidence.
+**The payment decision** · Keep the invoice open. The local SDK prepared two mint resources and simulated a pool transfer in memory. It sent no payment. The separate testnet deployment above checks only the public sample.
 
-[Architecture](docs/ARCHITECTURE.md) · [Privacy model](docs/PRIVACY-MODEL.md) · [Onboarding source](replay/) · [Recording script](DEMO.md) · [NEAR partner checklist](PARTNER-JWT.md)
+[Architecture](https://github.com/minikwave/bnb-confidential-intent-pay/blob/b43e4618d4dd05f4330d1c63c0fe077d3dd8bf17/docs/ARCHITECTURE.md) · [Privacy model](https://github.com/minikwave/bnb-confidential-intent-pay/blob/b43e4618d4dd05f4330d1c63c0fe077d3dd8bf17/docs/PRIVACY-MODEL.md) · [Sample receipt](evidence/receipt-anomapay.json) · [Video transcript](https://github.com/minikwave/bnb-confidential-intent-pay/blob/b43e4618d4dd05f4330d1c63c0fe077d3dd8bf17/DEMO.md) · [NEAR partner checklist](https://github.com/minikwave/bnb-confidential-intent-pay/blob/b43e4618d4dd05f4330d1c63c0fe077d3dd8bf17/PARTNER-JWT.md)
 
 ## Run the app
 
@@ -32,11 +53,11 @@ npm run verify -- out/receipt-near.json
 npm run demo
 ```
 
-Choose **AnomaPay**, select **Create intent & pay (dry run)**, then **Verify digests**. Repeat with **NEAR Confidential Intents**. The first flow builds an SDK payload locally and simulates a pool transfer. The second validates a private quote request locally and stops at `auth-required`. The server ignores partner credentials for both demo flows.
+Choose **AnomaPay**, select **Create intent & pay (dry run)**, then **Verify digests**. Repeat with **NEAR Confidential Intents**. The first flow builds an SDK payload locally and simulates a pool transfer. The offline NEAR lesson validates a private quote request locally and stops at `auth-required`. The server ignores partner credentials for both demo flows.
 
 For the offline lesson, open `replay/index.html` in a browser with Web Crypto support. Run `npm run replay` to rebuild the example from reviewed evidence. The separate app in `demo/` requires the local server. The full verifier runs all 25 consistency checks on each receipt.
 
-## Architecture
+## Local architecture
 
 ```mermaid
 flowchart LR
@@ -44,7 +65,7 @@ flowchart LR
   C --> A["AnomaPay SDK 2.0.1 · local ARM preview"]
   A --> P["Simulated shield and transfer"]
   C --> B["1Click dry quote schema · BSC to Arbitrum"]
-  B --> G["Auth required · no confidential quote"]
+  B --> G["Local lesson · credentials omitted"]
   P --> R["Unsigned draft receipt · HOLD"]
   G --> R
   R --> V["Verify 25 consistency checks"]
@@ -61,13 +82,15 @@ flowchart LR
 |---|---|---|
 | AnomaPay | Real SDK keyrings, Pay Address validation, ARM mint resources and action-tree witness. A fresh unfunded signer creates a local Permit2 typed-data signature | No wallet connection, approval, proof job, deposit or chain transaction |
 | Pool | In-memory `DryRunShieldedPool` with `sim:anomapay:*` identifiers | No live shielded transfer or real balance |
-| NEAR | Offline asset and request validation. The adapter tests use mock transports. Separate public API probes are archived below | No user session, partner-authenticated quote, deposit, settlement or silent public fallback |
+| NEAR | Local request validation and fixture tests. Real partner-only dry estimates for basic and advanced are archived above | The 100 USDT example shows the earlier unauthenticated route. The 1 USDC review uses saved partner quotes. No deposit, settlement or automatic fallback |
 | Receipts | [AnomaPay](evidence/receipt-anomapay.json) and [NEAR](evidence/receipt-near.json) each passed 25 local checks. The verdict is HOLD and each draft is unsigned | No independent attestation, settled funds or on-chain proof |
 | AnomaPay address lesson | `npm run local` checks a disposable Pay Address and encrypts and reopens a sample invoice using a saved estimate | The example does not route a Pay Address into a 1Click recipient field |
 
 The original [35 tests](evidence/original.tap) passed before integration. The [combined 45 tests](evidence/tests.tap) cover the original scenarios plus eight verification checks and two integration checks. The [48-test onboarding suite](evidence/onboarding.tap) adds three [regression tests](tests/onboarding.test.mjs) for Pay Address compatibility with the SDK, receipt changes and the NEAR authentication boundary. The refreshed suite uses ephemeral test inputs and expects the reviewed Heliax public reference. Legacy fallback has a separate test. Test-only simulated passkey PRF data and synthetic EVM addresses never represent a customer. Never fund any demo address. The serialized reports omit the raw resource payload, witness signature, seeds and private keys. The sample receipt contains terms and public identifiers in clear text. Only share synthetic examples.
 
-## Read-only API evidence · 27 December 2026 UTC
+## Earlier API checks without credentials · 27 December 2026 UTC
+
+The table and local checklist document the original unauthenticated run. For the subsequent HTTP 201 responses, see the [partner authentication results](https://github.com/minikwave/bnb-confidential-intent-pay/blob/b43e4618d4dd05f4330d1c63c0fe077d3dd8bf17/docs/NEAR-EVIDENCE.md) and [updated checklist](https://github.com/minikwave/bnb-confidential-intent-pay/blob/b43e4618d4dd05f4330d1c63c0fe077d3dd8bf17/PARTNER-JWT.md).
 
 | Route or check | Recorded result | Interpretation |
 |---|---|---|
@@ -78,7 +101,7 @@ The original [35 tests](evidence/original.tap) passed before integration. The [c
 | [Secondary standard](evidence/quote-standard.json) and [basic](evidence/quote-basic.json) | 100 BSC USDT → 99.609804 Ethereum USDC in 609 ms. Basic returned 401 in 269 ms | Same request with one added confidentiality field. See the [token snapshot](evidence/tokens.json) |
 | [Offline SDK](evidence/sdk-local.json) | Seven checks passed including WASM initialization and sample invoice round trip | Included in the test suite |
 
-These estimates have expired. The captured 401 requested **user authentication**. A partner JWT identifies the integration. Whether partner authorization alone can unlock this route remains unverified. The [checklist](PARTNER-JWT.md) separates both credentials.
+These estimates have expired. The captured 401 requested **user authentication**. A partner JWT identifies the integration. The [later 1 USDC partner-only test](evidence/near-partner-only.json) succeeded at both confidentiality levels. The 100 USDT lesson is a separate route. The [checklist](PARTNER-JWT.md) separates both credentials.
 
 Run `npm run probe:live` for the original route and `npm run config:check` to compare the public BSC configuration against the reviewed reference. Results go to `out/`. Run `npm run live` for the secondary route, health and BSC RPC checks in `runs/<UTC>/`. All three commands omit credentials and leave `evidence/` untouched. Captures store selected fields. Response hashes refer to the received bytes before filtering. Prices, asset lists and block heights vary.
 
@@ -92,9 +115,9 @@ Run `npm run probe:live` for the original route and `npm run config:check` to co
 
 ## Privacy and track fit
 
-In a cross-chain swap, the deposit and payout remain public transactions. Similar timestamps and amounts can allow observers to link them. The quote provider sees the assets, amount and synthetic addresses. The offline demo does not submit an invoice to any provider. See the [privacy model](docs/PRIVACY-MODEL.md), [NEAR disclosure](docs/NEAR-CONFIDENTIAL.md) and [official confidential swaps guide](https://docs.near-intents.org/integration/distribution-channels/1click-api/quickstart/confidential-swaps).
+In a cross-chain swap, the deposit and payout remain public transactions. Similar timestamps and amounts can allow observers to link them. The quote provider sees the assets, amount and synthetic addresses. The offline demo does not submit an invoice to any provider. See the [privacy model](https://github.com/minikwave/bnb-confidential-intent-pay/blob/b43e4618d4dd05f4330d1c63c0fe077d3dd8bf17/docs/PRIVACY-MODEL.md), [NEAR disclosure](https://github.com/minikwave/bnb-confidential-intent-pay/blob/b43e4618d4dd05f4330d1c63c0fe077d3dd8bf17/docs/NEAR-CONFIDENTIAL.md) and [official confidential swaps guide](https://docs.near-intents.org/integration/distribution-channels/1click-api/quickstart/confidential-swaps).
 
-The [AnomaPay onboarding track](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) fits a working SDK rehearsal. A NEAR Confidential Intents entry still needs a working confidential user flow. Review the [remaining checks](docs/E2E-CHECKLIST.md) before publication.
+The [AnomaPay onboarding track](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) fits a working SDK rehearsal. The NEAR experiment demonstrates dry estimates only. A complete confidential payment flow remains out of scope for this demonstration. Review the [remaining checks](docs/E2E-CHECKLIST.md) before publication.
 
 ## ERC-XXXX linkage (BWL standards work)
 
@@ -122,8 +145,16 @@ the bytes it covers; `tx_hash` is accepted only in lowercase canonical form (no 
 
 ## Prior work and license
 
-See the [prior-work declaration](docs/PRIOR_WORK.md) and [MIT license](LICENSE). The ERC-XXXX reference is a BWL draft.
+See the [prior-work declaration](https://github.com/minikwave/bnb-confidential-intent-pay/blob/b43e4618d4dd05f4330d1c63c0fe077d3dd8bf17/docs/PRIOR_WORK.md) and [MIT license](LICENSE). The ERC-XXXX reference is a BWL draft.
 
 ## Rebuild the hosted demo
 
-From a fresh checkout, run `node scripts/build-pages.mjs` and serve `site/` as static files over HTTPS or localhost. The published `gh-pages` branch contains this output. No API keys, backend or wallet are required.
+The [hosted version](https://minikwave.github.io/bnb-confidential-intent-pay/) was built from [`b43e4618`](https://github.com/minikwave/bnb-confidential-intent-pay/tree/b43e4618d4dd05f4330d1c63c0fe077d3dd8bf17). The default checkout contains the earlier local demo. To reproduce the hosted files, start in a fresh clone of this repository and select the recorded revision.
+
+```sh
+git fetch origin evidence/20261231-integration
+git switch --detach b43e4618d4dd05f4330d1c63c0fe077d3dd8bf17
+node scripts/build-pages.mjs
+```
+
+Serve `site/` over HTTPS or localhost. Playback requires no wallet, backend or API credentials.

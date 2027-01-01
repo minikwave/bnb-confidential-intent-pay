@@ -1,0 +1,51 @@
+{
+  "contract": "AnomaHoldVerifier",
+  "chainId": 97,
+  "txHash": "0xc2ffa60a000d35417e6a4a2b82d0ff2994b90309c30302c1a844bb367bd74855",
+  "valueWei": "0",
+  "finalized": true,
+  "contractAddress": "0x248a8F0c5aeffe694B985B38CF2bEa47d39e117A",
+  "deploymentBlock": 151733624,
+  "deploymentBlockHash": "0xa1fb4b587bb068eddd3f24ac378fe9d97d8f4eb8d0bef82eb43d8354ea0b024a",
+  "readBlock": 151733678,
+  "readBlockHash": "0x452b6b3a036dd95aae2259c95bbe4035c7fa97ec58c16d828afab7482d1b4995",
+  "original": {
+    "clearingDigest": "0xe01942a4b9709ba3fb7fc0fff8b29c25be88525e1cdbec04d4e15a0df7a3e173",
+    "matchesFixture": true,
+    "verdict": 6,
+    "reasonCode": 14,
+    "releaseAllowed": false
+  },
+  "plusOne": {
+    "clearingDigest": "0xa1621c50b43a8501995f6f75d56566607c2c5b3cc76fc3b1b5dde51f86ead4ef",
+    "matchesFixture": false,
+    "verdict": 6,
+    "reasonCode": 2,
+    "releaseAllowed": false
+  },
+  "finalizedHeads": [
+    {
+      "number": 151733678,
+      "hash": "0x452b6b3a036dd95aae2259c95bbe4035c7fa97ec58c16d828afab7482d1b4995"
+    },
+    {
+      "number": 151733678,
+      "hash": "0x452b6b3a036dd95aae2259c95bbe4035c7fa97ec58c16d828afab7482d1b4995"
+    }
+  ],
+  "rpc": [
+    "https://bsc-testnet-dataseed.bnbchain.org",
+    "https://bsc-testnet.bnbchain.org"
+  ],
+  "creationKeccak256": "0x9dd281f7cd3e0d52581acf9f69451523860896d66e9c98bf790ae47f5a751589",
+  "runtimeKeccak256": "0x8cc1a39331ec4dca80eb6c44f3fae602767bdd42445a013da028f2a848257efc",
+  "runtimeBytes": 404,
+  "fixture": "0xcab4d4ff7c6c585362b4e0b10aa6b9fac8e1ada2afbb71a9f781a5bfc1ace210",
+  "localChecks": 25,
+  "transactionUrl": "https://testnet.bscscan.com/tx/0xc2ffa60a000d35417e6a4a2b82d0ff2994b90309c30302c1a844bb367bd74855",
+  "contractUrl": "https://testnet.bscscan.com/address/0x248a8F0c5aeffe694B985B38CF2bEa47d39e117A",
+  "checkedUTC": "2026-12-31T18:34:59.579Z",
+  "verdict": "HOLD",
+  "settlementProven": false,
+  "scope": "Testnet verifier of a synthetic AnomaPay dry run. A matching digest does not prove payment."
+}
