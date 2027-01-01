@@ -1,0 +1,41 @@
+{
+  "utc": "2026-12-30T15:47:40.293Z",
+  "node": "v22.14.0",
+  "sdk": "@anomaorg/anoma-app-sdk@2.0.1",
+  "configuration": {
+    "path": "evidence/anomapay-bsc-recheck.json",
+    "sha256": "3d07c93bb1462d93a77782184806d7192dc122d9057183c9ff66a55195b6712a",
+    "checkedUtc": "2026-12-30T15:43:12.744Z",
+    "chainId": 56
+  },
+  "scope": "offline private transfer parameters from synthetic SDK resources",
+  "token": "USDC",
+  "decimals": 18,
+  "exact": {
+    "inputAtomic": "1000000000000000000",
+    "payeeAtomic": "1000000000000000000",
+    "changeAtomic": "0",
+    "persistentOutputs": 1,
+    "recipientFieldsMatch": true,
+    "authorizationPresent": true,
+    "quantitiesConserved": true
+  },
+  "withChange": {
+    "inputAtomic": "1000000000000000000",
+    "payeeAtomic": "750000000000000000",
+    "changeAtomic": "250000000000000000",
+    "persistentOutputs": 2,
+    "recipientFieldsMatch": true,
+    "authorizationPresent": true,
+    "quantitiesConserved": true
+  },
+  "rejected": {
+    "overByOneAtomic": true,
+    "zeroQuantity": true,
+    "wrongToken": true
+  },
+  "blockedFetches": 0,
+  "submitted": false,
+  "fundsMoved": false,
+  "settlementVerified": false
+}

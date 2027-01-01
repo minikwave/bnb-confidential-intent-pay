@@ -1,0 +1,48 @@
+{
+  "utc": "2026-12-30T15:49:56.882Z",
+  "endpoint": "https://relayer-v2-prod-149184580131.us-east1.run.app/v1/details",
+  "method": "GET",
+  "status": 200,
+  "responseSha256": "0e85f60cfe3926ada915ebc3d9814183512329d6b0010d67bae08e7903e36095",
+  "catalog": {
+    "chainId": 56,
+    "network": "bsc",
+    "entrypoint": "0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3",
+    "assets": [
+      {
+        "address": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "ticker": "BNB"
+      },
+      {
+        "address": "0x55d398326f99059ff775485246999027b3197955",
+        "ticker": "USDT"
+      },
+      {
+        "address": "0xc5f0f7b66764f6ec8c8dff7ba683102295e16409",
+        "ticker": "FDUSD"
+      },
+      {
+        "address": "0xce24439f2d9c6a2289f741120fe202248b666666",
+        "ticker": "U"
+      },
+      {
+        "address": "0x6c17be9c864254ca4b2d36223f31ade94b4d64c2",
+        "ticker": "ppUSDT"
+      }
+    ],
+    "sample": {
+      "quantity": "1000000000000000000",
+      "token": {
+        "symbol": "USDC",
+        "network": "bsc",
+        "contract": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+        "decimals": 18
+      }
+    },
+    "addressListed": false,
+    "decision": "HOLD_ASSET_NOT_LISTED",
+    "depositEligibility": "unchecked",
+    "proofGenerated": false,
+    "fundsMoved": false
+  }
+}

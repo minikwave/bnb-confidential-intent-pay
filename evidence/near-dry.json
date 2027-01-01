@@ -1,0 +1,138 @@
+{
+  "schema": "cip/near-dry-evidence/v1",
+  "tokens": {
+    "utc": "2026-12-30T15:46:59.866Z",
+    "method": "GET",
+    "url": "https://1click.chaindefuser.com/v0/tokens",
+    "authSent": false,
+    "status": 200,
+    "serverDate": "Wed, 30 Dec 2026 15:47:00 GMT",
+    "elapsedMs": 905,
+    "responseBytes": 59974,
+    "responseSha256": "c9e7056d17b6ca425aaec59a46dd6683a463bf7a613719d6b4804c82888d71a4",
+    "count": 235,
+    "matched": [
+      {
+        "assetId": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+        "blockchain": "bsc",
+        "symbol": "USDC",
+        "decimals": 18,
+        "contractAddress": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d"
+      },
+      {
+        "assetId": "nep141:arb-0xaf88d065e77c8cc2239327c5edb3a432268e5831.omft.near",
+        "blockchain": "arb",
+        "symbol": "USDC",
+        "decimals": 6,
+        "contractAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831"
+      }
+    ]
+  },
+  "localGates": [
+    {
+      "confidentiality": "basic",
+      "calls": 0,
+      "status": "auth-required",
+      "verdict": "HOLD",
+      "verifiedChecks": 25
+    },
+    {
+      "confidentiality": "advanced",
+      "calls": 0,
+      "status": "auth-required",
+      "verdict": "HOLD",
+      "verifiedChecks": 25
+    }
+  ],
+  "probes": [
+    {
+      "utc": "2026-12-30T15:47:00.824Z",
+      "method": "POST",
+      "url": "https://1click.chaindefuser.com/v0/quote",
+      "authSent": false,
+      "status": 201,
+      "serverDate": "Wed, 30 Dec 2026 15:47:01 GMT",
+      "elapsedMs": 635,
+      "responseBytes": 1142,
+      "responseSha256": "59adbc7fccc900429e1231f36f2cd228eff01097c9346b93cee8f900fa7f8166",
+      "request": {
+        "dry": true,
+        "swapType": "EXACT_INPUT",
+        "slippageTolerance": 100,
+        "originAsset": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+        "destinationAsset": "nep141:arb-0xaf88d065e77c8cc2239327c5edb3a432268e5831.omft.near",
+        "amount": "1000000000000000000",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "refundTo": "0x2222222222222222222222222222222222222222",
+        "depositType": "ORIGIN_CHAIN",
+        "refundType": "ORIGIN_CHAIN",
+        "recipientType": "DESTINATION_CHAIN",
+        "deadline": "2026-12-30T15:52:00.779Z",
+        "confidentiality": "public"
+      },
+      "depositRoutePresent": false,
+      "echoMatched": true,
+      "quote": {
+        "amountIn": "1000000000000000000",
+        "amountOut": "994398",
+        "minAmountOut": "984454"
+      }
+    },
+    {
+      "utc": "2026-12-30T15:47:01.460Z",
+      "method": "POST",
+      "url": "https://1click.chaindefuser.com/v0/quote",
+      "authSent": false,
+      "status": 401,
+      "serverDate": "Wed, 30 Dec 2026 15:47:01 GMT",
+      "elapsedMs": 316,
+      "responseBytes": 174,
+      "responseSha256": "353c924f803da86b633ce0ff18067472768a54bd46d54f9100737e8ad81404ad",
+      "request": {
+        "dry": true,
+        "swapType": "EXACT_INPUT",
+        "slippageTolerance": 100,
+        "originAsset": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+        "depositType": "ORIGIN_CHAIN",
+        "destinationAsset": "nep141:arb-0xaf88d065e77c8cc2239327c5edb3a432268e5831.omft.near",
+        "amount": "1000000000000000000",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "recipientType": "DESTINATION_CHAIN",
+        "refundTo": "0x2222222222222222222222222222222222222222",
+        "refundType": "ORIGIN_CHAIN",
+        "deadline": "2026-12-30T15:52:00.779Z",
+        "confidentiality": "basic"
+      },
+      "depositRoutePresent": false,
+      "message": "User authentication is required for confidential intent quotes"
+    },
+    {
+      "utc": "2026-12-30T15:47:01.776Z",
+      "method": "POST",
+      "url": "https://1click.chaindefuser.com/v0/quote",
+      "authSent": false,
+      "status": 401,
+      "serverDate": "Wed, 30 Dec 2026 15:47:02 GMT",
+      "elapsedMs": 260,
+      "responseBytes": 174,
+      "responseSha256": "3d9056c8a3f6f32dfed251e02a81fb3b143be7696c6d6e909d6ee7734da11e71",
+      "request": {
+        "dry": true,
+        "swapType": "EXACT_INPUT",
+        "slippageTolerance": 100,
+        "originAsset": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+        "depositType": "ORIGIN_CHAIN",
+        "destinationAsset": "nep141:arb-0xaf88d065e77c8cc2239327c5edb3a432268e5831.omft.near",
+        "amount": "1000000000000000000",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "recipientType": "DESTINATION_CHAIN",
+        "refundTo": "0x2222222222222222222222222222222222222222",
+        "refundType": "ORIGIN_CHAIN",
+        "deadline": "2026-12-30T15:52:00.779Z",
+        "confidentiality": "advanced"
+      },
+      "depositRoutePresent": false,
+      "message": "User authentication is required for confidential intent quotes"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-30T15:43:12.744Z",
+  "url": "https://pay.v2.prod.heliax.app/configuration/all",
+  "method": "GET",
+  "status": 200,
+  "responseSha256": "e1331360af090d4f5626553dd3bed8c9526d0dd645512d393e20cc42f2343c80",
+  "chainIds": [
+    1,
+    8453,
+    42161,
+    56,
+    143
+  ],
+  "testnets": [],
+  "bsc": {
+    "chainId": 56,
+    "tokenCount": 35,
+    "matches": {
+      "protocolAdapter": true,
+      "forwarder": true,
+      "genericForwarder": true,
+      "tokens": true
+    },
+    "transferLogicVerifyingKey": "bcab4a348e091a47923a602d09d79077ff8a31f227355c9acdf628b6900db9f3"
+  },
+  "differsFromLegacy": true,
+  "reviewedReferenceCurrent": true
+}
