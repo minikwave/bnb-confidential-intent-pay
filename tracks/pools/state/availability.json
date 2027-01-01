@@ -1,0 +1,29 @@
+{
+  "at": "2027-01-01T12:42:57.036Z",
+  "source": "https://api-v2.0xbow.io/global/public/entrypoints",
+  "productionChainIds": [
+    1,
+    4114,
+    56,
+    10,
+    8453,
+    42161,
+    4663
+  ],
+  "productionLists97": false,
+  "bnb": {
+    "poolId": "3",
+    "chainId": "56",
+    "entrypoint": "0xca1e072236d231130059eea6bfceb7f4e9a1f0c3",
+    "poolVault": "0x0eb42804bf897662af851370eaeadcdbec1b97ed",
+    "keystore": "0x6e463391c79b7e1a88ef26e0b023f9a6c9938a71",
+    "fromBlock": 119614738
+  },
+  "sdkMetadata": "https://registry.npmjs.org/@0xbow%2fprivacy-pools-v2-sdk/latest",
+  "registryLatest": "1.1.0",
+  "sdkInstalled": "1.1.0",
+  "presetIds": [
+    11155111
+  ],
+  "sdkPreset97": false
+}
