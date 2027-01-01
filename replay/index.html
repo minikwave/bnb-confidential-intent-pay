@@ -10,12 +10,17 @@
 <script defer src="demo.js"></script>
 </head>
 <body>
-<header><div class="brand"><i></i>Confidential Intent Pay</div><div class="row"><a href="https://minikwave.github.io/bnb-confidential-intent-pay/video/">Watch 2 min ↗</a><span class="tag">DRY RUN</span></div></header>
+<header><div class="brand"><i></i>Confidential Intent Pay</div><div class="row"><a class="audit-link" href="../review/index.html">Review evidence</a><a href="https://minikwave.github.io/bnb-confidential-intent-pay/video/">Watch 2 min ↗</a><span class="tag">DRY RUN</span></div></header>
 <main>
 <div class="intro">
 <div class="eyebrow">ANOMAPAY &nbsp; / &nbsp; SAMPLE INVOICE</div>
 <h1>Can I trust this payment request?</h1>
-<p>Check a sample recipient and a 1 USDC receipt on BNB Smart Chain. No wallet or funds needed.</p>
+<p>Check a 1 USDC invoice on BNB Smart Chain. No wallet required.</p>
+<nav class="review-links" aria-label="Recorded checks">
+<a href="../review/index.html#testnet">BSC testnet · Compare two verifier reads ↗</a>
+<a class="near-link" href="../review/index.html#near">NEAR 1Click · Replay both HTTP 201 quotes ↗</a>
+<a href="../review/index.html#pool">Privacy Pools · Check USDC eligibility ↗</a>
+</nav>
 </div>
 <div id="onboard">
 <article class="paper">
@@ -42,7 +47,7 @@
 <p class="receipt-intro">This 1 USDC sample uses the original Pay Address. Change one base unit to test the receipt.</p>
 <div class="receipt-grid">
 <div>
-<div class="tabs" role="group" aria-label="Sample receipt"><button id="receipt-anoma" aria-pressed="true">AnomaPay</button><button id="receipt-near" aria-pressed="false">NEAR</button></div>
+<div class="tabs" role="group" aria-label="Sample receipt"><button id="receipt-anoma" aria-pressed="true">AnomaPay</button><button id="receipt-near" aria-pressed="false">NEAR · No key</button></div>
 <p id="receipt-state"></p>
 <div class="label">USDC amount in base units</div>
 <div id="receipt-amount"></div>
@@ -59,10 +64,14 @@
 </div>
 </div>
 <p class="boundary">Both unsigned drafts stay on HOLD. A matching hash cannot prove payment. This page checks one clearing record at a time. The local app runs all 25 checks per receipt.</p>
+<div id="testnet-review">
+<span>We deployed AnomaHoldVerifier on BSC testnet (97). BscScan shows an exact source match. Both checks denied release.</span>
+<a id="testnet-link" href="../review/index.html#testnet">Replay the original check ↗</a>
+</div>
 </section>
 <div class="layout">
 <section class="paper">
-<div class="row"><h2><span class="step">03</span> Compare quotes</h2><span class="small">NEAR 1Click</span></div>
+<div class="row"><h2><span class="step">03</span> Compare earlier quotes</h2><span class="small">NEAR 1Click</span></div>
 <div class="tabs" role="group" aria-label="Recorded quote mode"><button id="standard" aria-pressed="true">Standard</button><button id="basic" aria-pressed="false">Confidential</button></div>
 <div aria-live="polite">
 <div class="label">You specify <span>BNB Smart Chain</span></div>
@@ -75,16 +84,24 @@
 <details><summary>Inspect recorded request</summary><pre id="record"></pre><a id="raw">Open JSON ↗</a></details>
 </section>
 <aside><h2>What changes with a quote?</h2>
-<div class="story"><span>1</span><div><h3>A separate NEAR example</h3><p>Compare two saved requests for 100 USDT. Only the confidentiality field changes.</p></div></div>
+<div class="story"><span>1</span><div><h3>Which route used a partner key?</h3><p>The 100 USDT example used no key. For 1 USDC from BSC to Arbitrum, <a href="../review/index.html#near">Basic and Advanced both returned HTTP 201 ↗</a>. Each estimated 0.994398 USDC. No funds moved.</p></div></div>
 <div class="story"><span>2</span><div><h3>Quote provider</h3><p id="risk"></p></div></div>
-<div class="story"><span>3</span><div><h3>Public chain</h3><p>No transaction was signed. No funds moved. The BSC testnet check was a separate block read.</p></div></div>
+<div class="story"><span>3</span><div><h3>Public chain</h3><p>Neither quote triggered a transfer. The separate AnomaPay verifier on BSC testnet checks a sample receipt only.</p></div></div>
 </aside>
 </div>
 <section class="disclosure" aria-labelledby="privacy-title">
 <h3 id="privacy-title">What a confidential quote would cover</h3>
 <p>Confidential swap: the swap settles on the NEAR private shard, while the deposit on the origin chain and the payout on the destination chain remain public transactions. They usually happen close in time and carry similar value, so an observer can often pair them and follow the swap end to end.</p>
 </section>
-<footer><span id="date"></span><span id="network"></span><a class="repo-link" href="https://github.com/minikwave/bnb-confidential-intent-pay" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></footer>
+<section class="paper pools" aria-labelledby="pool-title">
+<div class="row"><h2 id="pool-title"><span class="step">04</span> Can this invoice enter Privacy Pools?</h2><span class="tag hold">HOLD</span></div>
+<p><a href="../review/index.html#pool">Direct USDC deposits were disabled</a> in the recorded BSC checks. The invoice stays at 1 USDC. These two separate examples use historical values for ten ppUSDT shares.</p>
+<div class="pool-comparisons">
+<a href="../review/index.html#pool-boundary"><span>Test the share minimum ↗</span>See how one base unit of an Aave aToken changes the result.</a>
+<a href="../review/index.html#pool-router"><span>Compare Router and Zap ↗</span>Check both USDT quotes at the same block. No conversion or deposit took place.</a>
+</div>
+</section>
+<footer><span id="date"></span><span id="network"></span><a class="repo-link" href="https://github.com/minikwave/bnb-confidential-intent-pay/tree/evidence/20261231-integration" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></footer>
 </main>
 </body>
 </html>

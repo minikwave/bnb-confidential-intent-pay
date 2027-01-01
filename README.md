@@ -4,6 +4,31 @@
 
 A freelancer sends a payment request for **1 USDC on BNB Smart Chain**. The client sees a long Pay Address and a receipt. Was the address copied correctly? Has the amount changed? Can either check tell the freelancer that payment arrived?
 
+**BSC testnet** · [Replay the evidence](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#testnet) · [Watch at 01:45](https://minikwave.github.io/bnb-confidential-intent-pay/video/#testnet) · [AnomaHoldVerifier · BscScan Exact Match](https://testnet.bscscan.com/address/0x248a8f0c5aeffe694b985b38cf2bea47d39e117a#code) · [Deployment](https://testnet.bscscan.com/tx/0xc2ffa60a000d35417e6a4a2b82d0ff2994b90309c30302c1a844bb367bd74855) · [Reproduce the two calls](docs/TESTNET.md). The verifier distinguishes the original receipt from a one-unit change. Both results keep the work on hold.
+
+## Review the payment decision offline
+
+Open [review/index.html](review/index.html) from a local checkout, or select **Review evidence** in [the invoice demo](replay/index.html). Compare an exact amount, change and a one-unit overspend. NEAR and Privacy Pools are separate review paths. Twelve examples link to the underlying JSON and require no wallet.
+
+At [BSC block 142473814](https://bscscan.com/block/142473814), a [route check](docs/ANOMAPAY-ROUTE.md) compared Heliax configuration with code at five addresses and 17 public reads. Both forwarders referenced the same active adapter. We checked the sample Pay Address against the stored receipt. The SDK exercise uses a separate synthetic payee. Neither check proves settlement. The invoice stays on **HOLD**.
+
+[Captured response](evidence/anomapay-route.json) · [Original review · 82 passed](evidence/review-tests.txt) · [Share boundary · 87 passed](evidence/pool-boundary-tests.txt) · [Router checks · 91 passed](evidence/pool-router-tests.txt). To regenerate the review, run `node scripts/build-review.mjs`. The separate [Privacy Pools SDK suite](evidence/privacy-pools-review.txt) passed eight tests in an earlier run. The [hosted review](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#near) replays the NEAR evidence. Select **01:08** in the [two-minute recording](https://minikwave.github.io/bnb-confidential-intent-pay/video/) to compare the authentication methods.
+
+### Why the pool check stays on hold
+
+The [second read](evidence/privacy-pools-recheck.json) at [BSC block 142485166](https://bscscan.com/block/142485166) still showed direct USDC deposits disabled. A separate preview with the same raw input produced **9.933896417134230421** ppUSDT shares, below the ten-share minimum. The [vault asset read](evidence/privacy-pools-asset.json) at [block 142485449](https://bscscan.com/block/142485449) returned a different address from the configured USDT contract. No direct USDT deposit or router conversion has been demonstrated. [Reproduce the checks](examples/privacy-pools/README.md).
+
+At [block 142535842](https://bscscan.com/block/142535842), the [same-block comparison](evidence/pool-boundary.json) traced the ppUSDT backing to the Aave aToken and then to the configured USDT reserve. The two addresses refer to distinct assets. Both USDC and USDT were disabled for direct deposits. The separate share preview reached 10 shares with 10.066633963881061396 aTokens. One atomic unit less returned 9.999999999999999999 shares. The original 1 USDC invoice remains on **HOLD**. These are historical contract previews. No transaction ran.
+
+At [block 142538162](https://bscscan.com/block/142538162), the [router and Zap](evidence/pool-router.json) both quoted **10.066638075812999285 USDT** for ten ppUSDT shares. The 15 direct RPC reads also confirmed that direct USDC deposits remained disabled. The quote applies only to the USDT example. No asset was converted or deposited.
+
+Try the saved examples in the [public review](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#pool) or open the [local copy](review/index.html#pool). The examples use different assets and blocks. Both leave the original invoice on HOLD.
+
+1. [Check the share minimum](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#pool-boundary). Switch between the quoted aToken input and one atomic unit less. Compare the share count with the ten-share threshold. [Recorded calls](evidence/pool-boundary.json) · `node scripts/pool-boundary.mjs`
+2. [Compare Router and Zap](https://minikwave.github.io/bnb-confidential-intent-pay/review/index.html#pool-router). Compare the two recorded USDT inputs for the same number of shares. These are historical quotes only. [Recorded calls](evidence/pool-router.json) · `node scripts/pool-router.mjs`
+
+Both commands run offline by default. The new comparisons are interactive supplements to the AnomaPay and NEAR video.
+
 ### Try it without a wallet
 
 | Action | What to look for | What that tells you |
@@ -16,6 +41,43 @@ A freelancer sends a payment request for **1 USDC on BNB Smart Chain**. The clie
 **The payment decision** · Keep the invoice open. The demo prepared two mint resources with the Anoma SDK, simulated a pool transfer in memory and never submitted a proof or transaction. Payment needs independent settlement evidence.
 
 [Architecture](docs/ARCHITECTURE.md) · [Privacy model](docs/PRIVACY-MODEL.md) · [Onboarding source](replay/) · [Recording script](DEMO.md) · [NEAR partner checklist](PARTNER-JWT.md)
+
+## NEAR 1Click · two confidential dry quotes on 31 December 2026
+
+A contractor asks for **1 USDC on BNB Smart Chain → USDC on Arbitrum**. We used the partner header alone. The quote service returned both estimates without a user session or wallet signature. Each request used synthetic addresses and `dry: true`. No deposit address, transfer or settlement followed.
+
+| Confidentiality | HTTP | Time | Estimated output | Minimum output | Invoice |
+|---|---:|---:|---:|---:|---|
+| Basic | 201 | 816 ms | 0.994398 USDC | 0.984454 USDC | HOLD |
+| Advanced | 201 | 640 ms | 0.994398 USDC | 0.984454 USDC | HOLD |
+
+[Inspect the filtered report](evidence/near-partner-only.json) or open [the NEAR review](review/index.html#near) locally. The app checked the echoed request and ran 25 local receipt checks per level. Both estimates are historical. The timings describe one observation each. A confidential estimate alone does not establish private settlement or track eligibility.
+
+Run `node scripts/check-near-partner.mjs` offline without installing dependencies. It checks the two stored observations against the earlier route, amounts and controls. The response digests refer to the original bytes, which the collector discarded. The offline checks cannot independently authenticate a provider response. See [the opt-in reproduction steps](docs/NEAR-SESSION.md#reproduce) for a new estimate.
+
+## Independent checks and earlier controls
+
+| Question | Evidence | Decision |
+|---|---|---|
+| Can the contractor get a confidential NEAR estimate using a fresh user session? | [Two empty ownership proofs](docs/NEAR-SESSION.md) returned **201**. The corresponding user-only basic dry quotes returned **401**. The second reported `Invalid token`. [Recorded responses](evidence/near-session.json) | **HOLD**. These user-only tests stopped after the rejected basic request. The partner-only run above succeeded. The combined mode remains untested live. |
+| Can the invoice's BSC USDC go directly into Privacy Pools v2? | The [official SDK example](examples/privacy-pools/README.md) reads the vault, asset configuration, units and a share preview. [Thirteen returned values](evidence/privacy-pools-bsc.json) at [block 142400218](https://bscscan.com/block/142400218) show that direct USDC and USDT deposits were disabled. | **HOLD**. The 1 USDC invoice stays unchanged. The separate share preview returned about 9.934 ppUSDT for ten underlying units, below the minimum of ten shares. |
+
+The [offline test results](evidence/session-tests.txt) include both suites. See the separate installation step for the [optional SDK](examples/privacy-pools/README.md). No live deposit, token substitution, proof submission or settlement was attempted.
+
+## Integration checks · 30 December 2026 UTC
+
+[Local test run · 59/59 passed](evidence/integration-tests.txt) with Node.js 24.22.3.
+
+AnomaPay is the main invoice flow. NEAR is a separate **BSC → Arbitrum** quote experiment. The app never forwards the AnomaPay Pay Address to a quote service. Every receipt stays on **HOLD**.
+
+| Evidence | Observed result | Boundary |
+|---|---|---|
+| [AnomaPay SDK 2.0.1](docs/ANOMAPAY-TRANSFER.md) · [local output](evidence/anomapay-transfer.json) | The SDK built private transfer parameters for 1 USDC and a split of 0.75 to the payee plus 0.25 back to the sender. It rejected an overspend, zero amount and a token mismatch. | Synthetic input resource and ephemeral keys. No prover, payment or broadcast. |
+| [Heliax BSC configuration](evidence/anomapay-bsc-recheck.json) | HTTP 200. The BSC references matched our fixture. | Public configuration only. No BSC testnet in this response. |
+| [NEAR 1Click comparison](docs/NEAR-EVIDENCE.md) · [capture](evidence/near-dry.json) | 235 assets. The public dry request returned **201** with an estimated 0.994398 USDC for 1 USDC. Basic and advanced each returned **401**. | The public estimate expired. No key was used in these controls. The adapter stops without falling back to public routing. |
+| [Privacy Pools v2 asset check](docs/PRIVACY-POOLS.md) | The BSC USDC contract used by this invoice was absent from the relayer's chain 56 catalog. | Separate compatibility check. No asset substitution, SDK deposit or private transfer. |
+
+After installation, run `node --no-deprecation scripts/anomapay-transfer.mjs` locally. Run `node scripts/near-evidence.mjs` separately for public dry quotes. The [HackQuest NEAR brief](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) calls for a confidential intent in a core flow. On 30 December, only the public comparison returned 201. The 31 December partner results are separate. The [authentication guide](https://docs.near-intents.org/integration/distribution-channels/1click-api/authentication) distinguishes integration credentials from end-user authorization.
 
 ## Run the app
 
@@ -61,7 +123,7 @@ flowchart LR
 |---|---|---|
 | AnomaPay | Real SDK keyrings, Pay Address validation, ARM mint resources and action-tree witness. A fresh unfunded signer creates a local Permit2 typed-data signature | No wallet connection, approval, proof job, deposit or chain transaction |
 | Pool | In-memory `DryRunShieldedPool` with `sim:anomapay:*` identifiers | No live shielded transfer or real balance |
-| NEAR | Offline asset and request validation. The adapter tests use mock transports. Separate public API probes are archived below | No user session, partner-authenticated quote, deposit, settlement or silent public fallback |
+| NEAR | Local request validation and fixture tests. Real partner-only dry estimates for basic and advanced are archived above | The 100 USDT example shows the earlier unauthenticated route. The 1 USDC review uses saved partner quotes. No deposit, settlement or automatic fallback |
 | Receipts | [AnomaPay](evidence/receipt-anomapay.json) and [NEAR](evidence/receipt-near.json) each passed 25 local checks. The verdict is HOLD and each draft is unsigned | No independent attestation, settled funds or on-chain proof |
 | AnomaPay address lesson | `npm run local` checks a disposable Pay Address and encrypts and reopens a sample invoice using a saved estimate | The example does not route a Pay Address into a 1Click recipient field |
 
@@ -78,7 +140,7 @@ The original [35 tests](evidence/original.tap) passed before integration. The [c
 | [Secondary standard](evidence/quote-standard.json) and [basic](evidence/quote-basic.json) | 100 BSC USDT → 99.609804 Ethereum USDC in 609 ms. Basic returned 401 in 269 ms | Same request with one added confidentiality field. See the [token snapshot](evidence/tokens.json) |
 | [Offline SDK](evidence/sdk-local.json) | Seven checks passed including WASM initialization and sample invoice round trip | Included in the test suite |
 
-These estimates have expired. The captured 401 requested **user authentication**. A partner JWT identifies the integration. Whether partner authorization alone can unlock this route remains unverified. The [checklist](PARTNER-JWT.md) separates both credentials.
+These estimates have expired. The captured 401 requested **user authentication**. A partner JWT identifies the integration. The [later 1 USDC partner-only test](evidence/near-partner-only.json) succeeded at both confidentiality levels. The 100 USDT lesson is a separate route. The [checklist](PARTNER-JWT.md) separates both credentials.
 
 Run `npm run probe:live` for the original route and `npm run config:check` to compare the public BSC configuration against the reviewed reference. Results go to `out/`. Run `npm run live` for the secondary route, health and BSC RPC checks in `runs/<UTC>/`. All three commands omit credentials and leave `evidence/` untouched. Captures store selected fields. Response hashes refer to the received bytes before filtering. Prices, asset lists and block heights vary.
 
@@ -94,7 +156,7 @@ Run `npm run probe:live` for the original route and `npm run config:check` to co
 
 In a cross-chain swap, the deposit and payout remain public transactions. Similar timestamps and amounts can allow observers to link them. The quote provider sees the assets, amount and synthetic addresses. The offline demo does not submit an invoice to any provider. See the [privacy model](docs/PRIVACY-MODEL.md), [NEAR disclosure](docs/NEAR-CONFIDENTIAL.md) and [official confidential swaps guide](https://docs.near-intents.org/integration/distribution-channels/1click-api/quickstart/confidential-swaps).
 
-The [AnomaPay onboarding track](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) fits a working SDK rehearsal. A NEAR Confidential Intents entry still needs a working confidential user flow. Review the [remaining checks](docs/E2E-CHECKLIST.md) before publication.
+The [AnomaPay onboarding track](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) fits a working SDK rehearsal. The NEAR experiment demonstrates dry estimates only. A complete confidential payment flow remains out of scope for this demonstration. Review the [remaining checks](docs/E2E-CHECKLIST.md) before publication.
 
 ## ERC-XXXX linkage (BWL standards work)
 

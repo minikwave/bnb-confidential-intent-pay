@@ -1,0 +1,94 @@
+Node 24.22.3, Windows x64, 2026-12-30 UTC
+
+bnb-confidential-intent-pay · node --no-deprecation --test tests/*.test.mjs
+✔ AnomaPay SDK builds two private transfer drafts and directs the change back to the sender (0.855ms)
+✔ AnomaPay SDK rejects an overdraw, zero quantity and token mismatch (0.8552ms)
+✔ AnomaPay preview reproduces the redacted evidence offline (0.4696ms)
+✔ real SDK: keyring -> Pay Address (Base58 of 135 bytes), decode, encode round-trip (283.8667ms)
+✔ Pay Address validation rejects a mutated address (CRC32 check by the SDK) (4.0484ms)
+✔ passkey PRF derivation is deterministic and requires the PRF extension (7.5679ms)
+✔ keyring JSON round-trip preserves the Pay Address (6.0096ms)
+✔ demo accounts are deterministic and distinct per role (6.7891ms)
+✔ Scenario A dry-run: real SDK deposit payload + simulated pool -> verified HOLD receipt (66.948ms)
+✔ live AnomaPay payment is refused with an explicit prerequisite list (2.3724ms)
+✔ forbidden claim detector catches the banned terms built from parts (1.8517ms)
+✔ disclosures: NEAR §7.1 sentence is required for the NEAR workflow and present in dry-run (0.3761ms)
+✔ repository guard: no forbidden claims, no secrets, required disclosures present (234.7406ms)
+✔ repository guard flags a forbidden claim in a text file (24.0189ms)
+✔ repository guard flags a secret-looking literal (16.6495ms)
+✔ Offline SDK uses the reviewed public transfer logic reference and retains explicit legacy fallback (223.2778ms)
+✔ Original route logs only dry probes, no credentials, no deposit and no manufactured confidential quote (7.223ms)
+✔ criteriaHash is keccak256 over the exact UTF-8 criteria preimage (11.9733ms)
+✔ criteriaHash follows the BWL ERC-XXXX v2 rule (worked example from the draft) (0.4217ms)
+✔ ERC-XXXX v2 VerdictReceipt type hash matches the v2 draft constant (0.478ms)
+✔ commitment is deterministic and bound to the memo (3.0075ms)
+✔ workflow/payee combinations are validated (3.1933ms)
+✔ expired intents are rejected (1.0631ms)
+✔ summary carries both digests (1.7161ms)
+✔ archived route matches the adapter and unauthenticated private paths keep HOLD (74.2129ms)
+✔ stale token decimals stop the run before quote requests (2.3485ms)
+✔ reject a quote that does not echo a dry request (9.7691ms)
+✔ reject deposit instructions even if the response status looks correct (8.9252ms)
+✔ the throwaway identity signs only an empty, short-lived intent with the current contract salt (106.9487ms)
+✔ isolated partner and user credentials travel only to dry quote calls, both receipts stay HOLD (32.7743ms)
+✔ rejected quote stops immediately without public fallback or remote error leakage (8.8943ms)
+✔ failed login and unreadable salt block all quote calls (4.6622ms)
+✔ disable non-dry requests, public fallback, custom hosts and reuse after close (4.5527ms)
+✔ a 201 with a changed level, deposit instructions, wrong input or impossible minimum is rejected (12.3106ms)
+✔ two archived user logins returned 201, with no accepted quote or execution (0.2224ms)
+✔ interactive partner entry never echoes the input and restores the terminal (0.7018ms)
+✔ quote request carries confidentiality and real 1Click asset ids from the snapshot (13.4235ms)
+✔ the embedded-account CONFIDENTIAL_INTENTS path is rejected by the schema (2.2794ms)
+✔ advanced confidentiality is carried through (0.7764ms)
+✔ an intent whose token contract disagrees with the 1Click asset is refused (1.0391ms)
+✔ without a Partner JWT the adapter stops at auth-required and never invents a quote (12.4493ms)
+✔ requestQuote without a JWT returns AUTH_REQUIRED without sending a request (1.2711ms)
+✔ with a JWT from the environment the token goes only into the X-API-Key header (32.6776ms)
+✔ a 401 from the API maps to AUTH_REQUIRED (1.8059ms)
+✔ requestLive:false never hits the network even with a JWT; requestLive:true quotes (22.9025ms)
+✔ Scenario B dry-run flow (offline adapter) is verifiable and discloses ToS §7.1 (6.1099ms)
+✔ Browser format check agrees with the SDK on the saved Pay Address and shortened example (25.7512ms)
+✔ The receipt check detects a one-unit edit and resets independently of the address exercise (10.6148ms)
+✔ AnomaPay opens first and the independent NEAR replay keeps the 401 boundary (7.3267ms)
+✔ Fixed public catalog check matches the existing dry-run BSC USDC request (21.5397ms)
+✔ Foreign networks and same-ticker assets cannot qualify BSC USDC (1.3994ms)
+✔ A hypothetical exact match still requires separate on-chain review (0.4021ms)
+✔ Only one fixed GET is used and the result retains allowlisted public fields (52.5116ms)
+✔ dry-run receipt verifies and is honest: HOLD / AWAITING_OBSERVATION, never PASS (15.0936ms)
+✔ clearing_digest is sha256 over the canonical clearing record (2.5284ms)
+✔ tampering with the clearing record or criteriaHash breaks verification (6.0463ms)
+✔ a dry-run receipt cannot claim PASS (1.8869ms)
+✔ a live settled receipt yields PASS with a freshness window (3.654ms)
+✔ typed settlement references follow the x402 canonical rules (3.2199ms)
+✔ Snapshot has 235 tokens and dry requests differ only by confidentiality (5.4329ms)
+✔ SDK v2.0.1 runs offline, serializes checks without a keyring (103.7348ms)
+✔ Rejects missing or ambiguous token metadata and wrong precision (0.9723ms)
+✔ 201 is a historical estimate only (0.1723ms)
+✔ 401 is an authentication boundary and cannot fall back to a public estimate (0.2143ms)
+✔ Rejects a non-dry flag on either side, deposit instructions, or quote mismatch (0.5417ms)
+✔ Testnet guard rejects mainnet and RPC errors (2.2854ms)
+✔ Health check distinguishes the backend from its root and old host (2.2407ms)
+ℹ tests 67
+ℹ suites 0
+ℹ pass 67
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2367.3536
+
+privacy-pools · node --test preflight.test.mjs
+✔ SDK replays the seven recorded BSC getter responses offline (6.878ms)
+✔ The original BSC USDC request never switches to a listed asset (8.4304ms)
+✔ The supported reference assets are checked at and just below their minimum (0.6218ms)
+✔ The public transport accepts only fixed Entrypoint reads (0.4883ms)
+✔ SDK replays token decimals and the ppUSDT preview at the same BSC block (2.2216ms)
+✔ USD tokens, chain IDs and unit precision cannot be interchanged (0.3872ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1800.3885

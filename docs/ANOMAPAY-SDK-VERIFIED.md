@@ -108,5 +108,5 @@ The [same configuration request](../evidence/heliax-bsc.json) returned **HTTP 20
 
 - No backend transaction submission (`/transactions/...`), no proof requested.
 - No Permit2 approval, no ERC-20 transfer, no deposit on BSC.
-- No mainnet/testnet transaction of any kind; `AnomaPayDryRunAdapter.livePayIntent()` refuses with
+- The local SDK test sent no mainnet or testnet transaction. `AnomaPayDryRunAdapter.livePayIntent()` refuses with
   the prerequisite list until those steps are built and the user approves real funds.

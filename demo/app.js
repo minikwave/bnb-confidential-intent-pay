@@ -70,7 +70,7 @@ function renderNear(body, data) {
     el(
       'p',
       { class: 'muted' },
-      'The 1Click quote request was built from the real asset-id snapshot and validated against the quote schema. This offline demo stops here. The live dry probe returned HTTP 401 and requested user authentication. A partner token alone remains unverified.'
+      'The 1Click quote request was built from the real asset-id snapshot and validated against the quote schema. This offline demo stops here. An earlier request without a partner key returned HTTP 401. A separate 1 USDC partner-only check returned HTTP 201 for both basic and advanced. Neither estimate paid the invoice.'
     )
   );
   const kvEl = el('dl', { class: 'kv' });

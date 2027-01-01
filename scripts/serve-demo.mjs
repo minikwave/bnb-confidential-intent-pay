@@ -12,6 +12,7 @@ import { demoAccount } from '../src/adapters/anomapay/keys.mjs';
 import { loadBnbReference } from '../src/adapters/anomapay/adapter.mjs';
 import { loadAssetSnapshot, findAsset, listAssets } from '../src/adapters/near/assets.mjs';
 import { NEAR_DISCLOSURE, DRY_RUN_DISCLOSURE } from '../src/domain/disclosure.mjs';
+import { buildCases } from './build-review.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DEMO_DIR = join(ROOT, 'demo');
@@ -89,16 +90,22 @@ export async function startDemoServer({ port = 5173, host = '127.0.0.1' } = {}) 
   const payer = await demoAccount({ role: 'payer' });
   const payee = await demoAccount({ role: 'payee' });
   const usdc = chain.tokens.find((t) => t.symbol === 'USDC');
+  const staticFiles = {
+    '/replay/index.html':'text/html', '/replay/demo.js':'text/javascript',
+    '/replay/replay.js':'text/javascript', '/replay/style.css':'text/css',
+    '/evidence/sdk-local.json':'application/json', '/evidence/quote-standard.json':'application/json',
+    '/evidence/quote-basic.json':'application/json', '/evidence/live-probes.json':'application/json',
+    '/review/index.html':'text/html', '/review/review.js':'text/javascript',
+    '/review/cases.js':'text/javascript', '/review/review.css':'text/css',
+  };
+  // Expose the same reviewed evidence files as Pages, never an arbitrary local path.
+  for (const group of buildCases()) {
+    for (const [,name] of group.files) staticFiles['/evidence/' + name + '.json'] = 'application/json';
+  }
 
   const server = createServer(async (req, res) => {
     try {
       const url = new URL(req.url, `http://${req.headers.host}`);
-      const staticFiles = {
-        '/replay/index.html':'text/html', '/replay/demo.js':'text/javascript',
-        '/replay/replay.js':'text/javascript', '/replay/style.css':'text/css',
-        '/evidence/sdk-local.json':'application/json', '/evidence/quote-standard.json':'application/json',
-        '/evidence/quote-basic.json':'application/json', '/evidence/live-probes.json':'application/json'
-      };
       if (req.method === 'GET' && Object.hasOwn(staticFiles,url.pathname)) {
         const file = await readFile(join(ROOT,url.pathname.slice(1)));
         res.writeHead(200, { 'content-type':staticFiles[url.pathname] + '; charset=utf-8' });

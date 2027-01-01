@@ -5,9 +5,22 @@ import { readFileSync } from 'node:fs';
 import { createContext, runInContext } from 'node:vm';
 import { isValidPayAddress } from '@anomaorg/anoma-app-sdk';
 import { NEAR_DISCLOSURE } from '../src/domain/disclosure.mjs';
+import { startDemoServer } from '../scripts/serve-demo.mjs';
 
 const read = name => readFileSync(new URL('../replay/'+name, import.meta.url), 'utf8');
 const html=read('index.html');
+
+test('The local demo serves the review, including the public testnet check',async t=>{
+  const demo=await startDemoServer({port:0});
+  t.after(()=>demo.close());
+  for (const file of ['review/index.html#testnet','review/review.css','review/review.js','review/cases.js',
+    'evidence/hold-testnet.json','evidence/near-partner-only.json','evidence/pool-boundary.json']) {
+    const response=await fetch(demo.url+file);
+    assert.equal(response.status,200,file);
+    assert.equal(await response.text(),read('../'+file.split('#')[0]));
+  }
+  assert.equal((await fetch(demo.url+'evidence/tokens.json')).status,404);
+});
 
 // Execute the shipped scripts against the same control IDs used in the HTML.
 // Supplying no fetch or wallet API keeps this independent of external services.
@@ -54,16 +67,23 @@ test('Browser format check agrees with the SDK on the saved Pay Address and shor
 
 test('The receipt check detects a one-unit edit and resets independently of the address exercise',async()=>{
   const {elements:e}=openLesson();
+  const capture=JSON.parse(read('../evidence/hold-testnet.json'));
   await e['receipt-anoma'].onclick();
   assert.equal(e['digest-status'].textContent,'Match');
   const digest=e.computed.textContent;
+  assert.equal(digest,capture.original.clearingDigest);
+  assert.equal(e['testnet-review'].hidden,false);
+  assert.equal(e['testnet-link'].href,'../review/index.html#testnet');
   e.truncate.onclick();
   assert.equal(e.computed.textContent,digest);
   await e.alter.onclick();
   assert.equal(e['receipt-amount'].textContent,'1000000000000000001');
+  assert.equal(e.computed.textContent,capture.plusOne.clearingDigest);
+  assert.equal(e['testnet-link'].href,'../review/index.html#testnet-plus-one');
   assert.equal(e['digest-status'].textContent,'Mismatch');
   assert.equal(e.expected.textContent,digest);
   await e.reset.onclick();
+  assert.equal(e['testnet-link'].href,'../review/index.html#testnet');
   assert.equal(e.computed.textContent,digest);
   assert.equal(e['digest-status'].textContent,'Match');
   assert.match(html,/class="tag hold">HOLD/);
@@ -81,6 +101,7 @@ test('AnomaPay opens first and the independent NEAR replay keeps the 401 boundar
   assert.match(e.status.textContent,/HTTP 401/);
   assert.equal(e['receipt-anoma']['aria-pressed'],'true');
   await e['receipt-near'].onclick();
+  assert.equal(e['testnet-review'].hidden,true);
   assert.equal(e['digest-status'].textContent,'Match');
   assert.match(e['receipt-state'].textContent,/Authentication was required/);
   e.standard.onclick();

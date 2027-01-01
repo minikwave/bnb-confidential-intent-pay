@@ -1,0 +1,10 @@
+{
+  "chainId": 56,
+  "rpc": "https://bsc-dataseed.binance.org/",
+  "blockNumber": "142485449",
+  "blockHash": null,
+  "source": "Recorded public eth_call output. Block hash was compared before and after the read, but was not retained. This is independent of the two archived previews.",
+  "to": "0x6c17be9c864254ca4b2d36223f31ade94b4d64c2",
+  "data": "0x38d52e0f",
+  "value": "0x000000000000000000000000a9251ca9de909cb71783723713b21e4233fbf1b1"
+}

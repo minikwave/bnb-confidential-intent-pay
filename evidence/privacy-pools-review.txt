@@ -1,0 +1,19 @@
+Node 24.22.3, Windows x64, 2026-12-31 UTC
+node --test preflight.test.mjs
+
+✔ SDK replays the seven recorded BSC getter responses offline (14.1777ms)
+✔ The original BSC USDC request never switches to a listed asset (5.4274ms)
+✔ The supported reference assets are checked at and just below their minimum (0.5089ms)
+✔ The public transport accepts only fixed Entrypoint reads (1.0381ms)
+✔ SDK replays token decimals and the ppUSDT preview at the same BSC block (4.4651ms)
+✔ USD tokens, chain IDs and unit precision cannot be interchanged (0.9785ms)
+✔ A second block changes the share preview, while both asset checks stay on hold (7.9987ms)
+✔ The ppUSDT vault reports a different underlying address from the configured USDT (4.8524ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12911.1507
