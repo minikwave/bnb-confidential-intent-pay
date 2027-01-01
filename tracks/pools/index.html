@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pool Entry · Deposit rehearsal</title>
+<meta name="description" content="Review a Privacy Pools v2 deposit simulation on BNB Chain without connecting a wallet.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ed;color:#122d2c;font:16px/1.45 Arial,Helvetica,sans-serif}main,header,footer{max-width:1170px;margin:auto;padding:0 34px}header,footer,.row,.line{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:85px}header strong{letter-spacing:-1.1px;font-size:25px;display:flex;align-items:center;gap:10px}.logo{width:36px;height:36px;border-radius:50%;border:2px solid;box-shadow:inset 0 0 0 4px #f4f5ed,inset 0 0 0 6px #122d2c,inset 0 0 0 10px #f4f5ed,inset 0 0 0 12px #122d2c;transform:skewX(-18deg) scaleY(.82)}
+header span,small,.label,.meta,code{font:12px/1.5 'Courier New',monospace}.label,header span{font-weight:bold;letter-spacing:1.6px;text-transform:uppercase}.network{background:#e0e8dc;border:1px solid #c5d1bc;border-radius:24px;padding:7px 14px;font-size:13px;font-weight:600}a{color:inherit;text-underline-offset:4px}header a{font-size:14px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#133d3c;color:#f9fff5;padding:35px 42px 37px;border-radius:24px}.hero p{max-width:550px;margin:0;color:#d6e7e1;font-size:17px}.hero .label{color:#cbfa8c}h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-2.5px;margin:12px 0 14px;line-height:1.04;font-size:clamp(42px,5.6vw,72px)}.orb{position:absolute;right:-12px;top:-29px;width:410px;height:310px;z-index:-1}
+.grid{margin:24px 0 19px;display:grid;grid-template-columns: .85fr 1.15fr;gap:22px}.box,details{border:1px solid #d8ded0;border-radius:20px;background:#fffefa;padding:27px}h2{margin:0;font-size:22px;letter-spacing:-.7px}h3{margin:7px 0 6px;font-size:30px;letter-spacing:-1px;line-height:1.12}p{margin:5px 0 17px;color:#4c6260}button{font:inherit;cursor:pointer;border:1px solid #d4dacc;background:transparent;border-radius:12px;padding:11px 14px;width:100%;text-align:left;margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:inherit}
+button:hover{background:#eef3e9}button strong{display:block;font-size:15px}button small{display:block;color:#53695d}button[aria-pressed=true]{background:#ebf8da;border:1.5px solid #375638;box-shadow:0 0 0 1px #375638}button:after{content:"";width:13px;height:13px;border-radius:50%;border:1px solid #96a89e;flex:none}button[aria-pressed=true]:after{background:#133d3c;box-shadow:inset 0 0 0 3px #ebf8da;border-color:#133d3c}
+#result{background:#eaf5de;padding:18px 20px;border-radius:13px;min-height:158px;display:grid;align-content:center}#result p{margin:4px 0 0;line-height:1.4;color:#324d45}#result.stop{background:#fff0da;color:#793719}.status{font-size:11px;letter-spacing:1.2px;font-weight:bold}.line{padding:11px 0;border-bottom:1px solid #e5e7df;font-size:14px}.line b{font-size:13px;text-align:right}.line:last-child{border-bottom:0}.pass{color:#286439}.blocked{color:#983e12}.skip{color:#647774;font-weight:normal}#steps{margin-top:10px}
+details{padding:18px 25px}summary{font-weight:bold;cursor:pointer}summary span{font:13px monospace;float:right;color:#4c6260}details p,footer{font-size:14px}details p{margin:18px 0 0}code{overflow-wrap:anywhere;text-align:right}.evidence{margin:15px 0}footer{padding-top:20px;padding-bottom:30px;color:#52685f;align-items:flex-start}footer a{flex:none}
+@media(max-width:870px){.orb{right:-145px;opacity:.32}.grid{grid-template-columns:1fr}.hero p{max-width:85%}.box{padding:19px}header span{display:none}}
+@media(max-width:570px){header,main,footer{padding-left:15px;padding-right:15px}header{height:68px}.network{display:none}.hero{padding:25px 21px}.hero p{font-size:15px;max-width:100%}.orb{right:-220px;opacity:.25}h1{font-size:44px}.grid{margin-top:14px;gap:14px}.row{gap:8px}summary span{display:none}.evidence .line{display:grid;gap:3px}.evidence code{text-align:left}footer{flex-wrap:wrap;padding-top:16px}h3{font-size:26px}button small{font-size:11px}}
+</style>
+</head>
+<body>
+<header><strong><i class="logo" aria-hidden="true"></i>Pool Entry</strong><div class="row"><div class="network">BNB Chain · 56</div><a href="./evidence.json">View evidence ↗</a></div></header>
+<main>
+<section class="hero">
+<svg class="orb" aria-hidden="true" viewBox="0 0 410 310"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#d6ff85"/><stop offset="1" stop-color="#58adb1"/></linearGradient></defs>
+<g transform="rotate(-16 202 151)" fill="none" stroke="url(#g)" stroke-width="1.4" id="waves"></g></svg>
+<div class="label">Privacy Pools v2 &nbsp; / &nbsp; Recorded simulation</div>
+<h1>Can this deposit clear?</h1>
+<p>Compare five deposit checks before putting funds at risk. No wallet connection, signature or transfer.</p>
+</section>
+<section class="grid">
+<div class="box"><div class="row"><h2>Choose a case</h2><small>01 — 05</small></div>
+<div id="choices" role="group" aria-label="Deposit examples"></div></div>
+<div class="box" aria-live="polite" aria-atomic="true">
+<div id="result"><div class="status" id="badge">READING THE RECORDED RUN</div><h3 id="outcome"></h3><p id="reason"></p></div>
+<div id="steps"></div>
+</div>
+</section>
+<details id="technical"><summary>Inspect the recorded run <span id="block"></span></summary>
+<div id="facts" class="evidence"></div>
+<p>Only the synthetic caller’s balance was overridden. Every contract call used the same finalized BNB Chain block. The capture verified the SDK’s deposit proof locally. An empty return from the deployed Entrypoint meant the simulation completed without a revert.</p>
+<p>No transaction was submitted. The pool received no funds and created no note. A real deposit would be publicly visible and would need ASP review before private spending.</p>
+<p><a href="./evidence.json">Raw checks</a> · <a href="https://docs.privacypools.com/deployments/bnb">BNB deployment</a> · <a href="https://docs.privacypools.com/operations/deposit">Deposit lifecycle</a></p>
+</details>
+</main>
+<footer><div id="stamp">Replay only · No network transaction</div><a href="./README.md">Reproduce locally ↗</a></footer>
+<script type="module">
+import {checkRun} from './check.mjs';
+const $=id=>document.getElementById(id);
+for(let i=0;i<16;i++)$('waves').insertAdjacentHTML('beforeend','<ellipse cx="203" cy="'+(111+i*6)+'" rx="'+(40+9*i)+'" ry="'+(15+3.6*i)+'" opacity="'+(1-i*.032)+'"/>');
+const fmt=n=>BigInt(n).toString().padStart(19,'0').replace(/(\d{18})$/,'.$1').replace(/0+$/,'').replace(/\.$/,'');
+function row(parent,name,value,cls=''){
+ const d=document.createElement('div');d.className='line';const label=document.createElement('span'); label.textContent=name;
+ const item=document.createElement(parent==='facts'?'code':'b');item.className=cls;item.textContent=value;d.append(label,item);$(parent).append(d)
+}
+function replay(r){
+ if(!checkRun(r))throw Error();
+ const min=fmt(r.minimumWei), value=fmt(r.valueWei);
+ const cases=[
+ ['Meet the minimum',min+' BNB · Simulated balance '+value,'Simulation passed','The proof verified and the contract accepted the call. The temporary balance covered the deposit value. No funds moved.','Accepted'],
+ ['One wei below',fmt(r.checks[0].valueWei)+' BNB','Amount too low','The SDK stopped before proof generation. Increase the amount by one wei to reach the recorded '+min+' BNB minimum.','Below minimum'],
+ ['Empty balance',min+' BNB · Simulated balance 0','Insufficient balance','The same proof and deposit value reached the RPC. A zero balance could not cover the call value. Gas for a real transaction would be extra.','Insufficient funds'],
+ ['Value mismatch','Call value reduced by one wei','Contract reverted','The proof still describes '+min+' BNB. The simulated call supplied one wei less. The sender had enough balance, but the contract rejected the mismatch.','Reverted'],
+ ['Direct USDT',fmt(r.checks[1].valueWei)+' USDT · Plain token','Direct route disabled','The Entrypoint has disabled plain USDT deposits. The separate ppUSDT yield route uses a router. No conversion was attempted.','Asset disabled']];
+ function choose(i){
+  [...$('choices').children].forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+  const early=i===1||i===4;
+  $('result').className=i?'stop':'';
+  $('badge').textContent=early?'SDK CHECK · STOPPED':i?'ETH_CALL · REJECTED':'ETH_CALL · PASSED';
+  $('outcome').textContent=cases[i][2];$('reason').textContent=cases[i][3];$('steps').replaceChildren();
+  row('steps','01   Asset rules',early?cases[i][4]:'Eligible',early?'blocked':'pass');
+  row('steps','02   Groth16 proof',early?'Skipped':'Verified',early?'skip':'pass');
+  row('steps','03   Deposit calldata',early?'Skipped':r.calldataBytes+' bytes',early?'skip':'pass');
+  row('steps','04   BNB simulation',early?'Skipped':cases[i][4],early?'skip':i?'blocked':'pass');
+  row('steps','05   Broadcast','Never sent','skip')
+ }
+ cases.forEach(([title,hint],i)=>{const b=document.createElement('button'),label=document.createElement('span'),t=document.createElement('strong'),h=document.createElement('small');t.textContent=title;h.textContent=hint;label.append(t,h);b.append(label);b.onclick=()=>choose(i);$('choices').append(b)});
+ choose(0);$('block').textContent='Block '+r.block.toLocaleString('en-US');$('stamp').textContent='Recorded '+r.capturedAt.slice(0,16).replace('T',' ')+' UTC · BNB Chain block '+r.block.toLocaleString('en-US');
+ for(const [k,v] of Object.entries({'SDK':r.sdk,'Method':r.operation,'Entrypoint':r.entrypoint,'Runtime code':r.runtimeCodeBytes+' bytes','Block hash':r.blockHash,'Calldata hash':r.calldataHash,'Deposit selector':r.selector,'Call value':value+' BNB','Vetting fee':r.feeBps+' bps','Changed value':r.mismatch.selector||r.mismatch.error}))row('facts',k,v)
+}
+fetch('./evidence.json').then(r=>r.json()).then(replay).catch(()=>{$('badge').textContent='EVIDENCE UNAVAILABLE';$('reason').textContent='Serve this folder over HTTP with the original evidence.json file.'})
+</script>
+</body></html>

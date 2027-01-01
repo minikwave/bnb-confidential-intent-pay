@@ -1,0 +1,9 @@
+{
+  "name": "pool-entry",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": { "test": "node --test test.mjs", "capture": "node capture.mjs" },
+  "dependencies": { "@0xbow/privacy-pools-v2-sdk": "1.1.0", "viem": "2.45.3" }
+}

@@ -1,0 +1,65 @@
+{
+  "sdk": "@0xbow/privacy-pools-v2-sdk@1.1.0",
+  "operation": "PoolSessionDeposit.prepareDepositFor",
+  "chainId": 56,
+  "endpoint": "https://bsc-dataseed.binance.org/",
+  "entrypoint": "0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3",
+  "vault": "0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed",
+  "block": 142742433,
+  "blockHash": "0xef316b515c4d4906fd9f2d5a6d0c1871407c04b1d39c7b596e32c4ff352cb115",
+  "blockTime": "2027-01-01T11:20:17.000Z",
+  "capturedAt": "2027-01-01T11:20:21.187Z",
+  "minimumWei": "20000000000000000",
+  "feeBps": "0",
+  "checks": [
+    {
+      "asset": "BNB",
+      "valueWei": "19999999999999999",
+      "rejected": "BelowMinimumAmount"
+    },
+    {
+      "asset": "USDT",
+      "valueWei": "20000000000000000",
+      "rejected": "AssetNotEnabled"
+    }
+  ],
+  "runtimeCodeBytes": 141,
+  "runtimeCodeHash": "0x734d250afdad5c1a4a510abb21380a2ec435c89ffc73e805a8a8d74c5cee7568",
+  "mismatch": {
+    "balanceWei": "20000000000000000",
+    "valueWei": "19999999999999999",
+    "success": false,
+    "error": "execution reverted: 0xadd8ac22",
+    "code": 3,
+    "selector": "0xadd8ac22"
+  },
+  "manifest": {
+    "wasm": "QmbFwUiZywpkCd9AYr3xiVJN2K99ma7raz5FvAS8A8j8DD",
+    "wasmSha256": "833e7b3c44a900a95496009a36284e11f57ba0385fab6b63f92075750817550a",
+    "provingKey": "QmRmMxXerqWixoVcsGzW8ighGLWv65ZMHVeuwYFURaHT78",
+    "provingKeySha256": "e6fb5283c7b7511b0422a773d9f054925969e47e8ddf55a6b38b590c951a73a4",
+    "verificationKey": "QmexBLo5WKqq7KZAkGKHwjpFANYU74GBniPcjtShuc2nAp",
+    "verificationKeySha256": "923f71ca381d6f8ee07c18807f738c4b2617494388efc4b1f914c3253f01da86"
+  },
+  "proofVerified": true,
+  "selector": "0x5dc67ea4",
+  "calldataHash": "0xf77d5b375a66995a3157d8749a004c0e011ea1e26b56f0f9833fb55c3ad7ba76",
+  "calldataBytes": 932,
+  "valueWei": "20000000000000000",
+  "method": "eth_call",
+  "stateOverride": "synthetic caller balance only",
+  "funded": {
+    "balanceWei": "20000000000000000",
+    "success": true,
+    "output": "0x"
+  },
+  "empty": {
+    "balanceWei": "0",
+    "valueWei": "20000000000000000",
+    "success": false,
+    "error": "err: insufficient funds for gas * price + value: address [synthetic caller] have 0 want 20000000000000000 (supplied gas 80000000)",
+    "code": -32000
+  },
+  "signed": false,
+  "broadcast": false
+}
