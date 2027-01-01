@@ -1,0 +1,77 @@
+{
+  "schema": "cip/near-session/v1",
+  "identity": {
+    "identity": "partner-only",
+    "partnerKeyUsed": true,
+    "intents": 0
+  },
+  "endpoint": "https://1click.chaindefuser.com/v0/quote",
+  "capturedUTC": "2026-12-31T08:49:28.247Z",
+  "observations": [
+    {
+      "level": "basic",
+      "request": {
+        "dry": true,
+        "swapType": "EXACT_INPUT",
+        "slippageTolerance": 100,
+        "originAsset": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+        "depositType": "ORIGIN_CHAIN",
+        "destinationAsset": "nep141:arb-0xaf88d065e77c8cc2239327c5edb3a432268e5831.omft.near",
+        "amount": "1000000000000000000",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "recipientType": "DESTINATION_CHAIN",
+        "refundTo": "0x2222222222222222222222222222222222222222",
+        "refundType": "ORIGIN_CHAIN",
+        "deadline": "2026-12-31T08:54:26.772Z",
+        "confidentiality": "basic"
+      },
+      "http": 201,
+      "code": "OK",
+      "status": "quote-received",
+      "elapsedMs": 816,
+      "verifiedChecks": 25,
+      "verdict": "HOLD",
+      "quote": {
+        "amountIn": "1000000000000000000",
+        "amountOut": "994398",
+        "minAmountOut": "984454"
+      },
+      "echoMatched": true,
+      "depositRoutePresent": false,
+      "responseSha256": "3ac5d394f272964f3894e18bae3cb23bb625a5dc1361ac1c45f84050528742be"
+    },
+    {
+      "level": "advanced",
+      "request": {
+        "dry": true,
+        "swapType": "EXACT_INPUT",
+        "slippageTolerance": 100,
+        "originAsset": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+        "depositType": "ORIGIN_CHAIN",
+        "destinationAsset": "nep141:arb-0xaf88d065e77c8cc2239327c5edb3a432268e5831.omft.near",
+        "amount": "1000000000000000000",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "recipientType": "DESTINATION_CHAIN",
+        "refundTo": "0x2222222222222222222222222222222222222222",
+        "refundType": "ORIGIN_CHAIN",
+        "deadline": "2026-12-31T08:54:26.772Z",
+        "confidentiality": "advanced"
+      },
+      "http": 201,
+      "code": "OK",
+      "status": "quote-received",
+      "elapsedMs": 640,
+      "verifiedChecks": 25,
+      "verdict": "HOLD",
+      "quote": {
+        "amountIn": "1000000000000000000",
+        "amountOut": "994398",
+        "minAmountOut": "984454"
+      },
+      "echoMatched": true,
+      "depositRoutePresent": false,
+      "responseSha256": "1b9a128b57d1c7484dca9220931e5d7d0f79a9804fa9f7fba11f19c1c424bcd1"
+    }
+  ],
+  "executionAttempted": false
+}

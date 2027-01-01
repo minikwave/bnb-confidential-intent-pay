@@ -1,0 +1,52 @@
+[
+  {
+    "record": {
+      "version": "veil/1",
+      "source": "fresh",
+      "route": "BSC USDC > Arbitrum USDC",
+      "mode": "basic",
+      "coverage": "SHORT",
+      "state": "HOLD",
+      "dry": true,
+      "responseSha256": "7946603567069e6c86edbd519790ec191509261ea3ee7cc3de1b6adfa104071d",
+      "checksum": "f08f7f523bfc02b80c663431107903a5157b76a670691554407158bd48b8ba4b"
+    },
+    "received": "2027-01-01T11:20:25.021Z",
+    "deadline": "2027-01-01T11:25:24.231Z",
+    "elapsed": 790,
+    "status": 201,
+    "budget": "1",
+    "due": "1",
+    "estimate": "0.994398",
+    "floor": "0.984454",
+    "spread": "0.005602",
+    "buffer": "0.009944",
+    "gap": "0.015546",
+    "expiresAt": 1798802724231
+  },
+  {
+    "record": {
+      "version": "veil/1",
+      "source": "fresh",
+      "route": "BSC USDC > Arbitrum USDC",
+      "mode": "advanced",
+      "coverage": "COVERED",
+      "state": "HOLD",
+      "dry": true,
+      "responseSha256": "9be7f88eb1ace36e126dba98b9f8d9c10d7a5ff26df7358febd87e4ff9b0efd3",
+      "checksum": "97b47de5a52362172bfc00f8b2fcba8224c1e3ef224087d324132ab807dfb48e"
+    },
+    "received": "2027-01-01T11:20:25.823Z",
+    "deadline": "2027-01-01T11:25:25.022Z",
+    "elapsed": 801,
+    "status": 201,
+    "budget": "1",
+    "due": "0.98",
+    "estimate": "0.994398",
+    "floor": "0.984454",
+    "spread": "0.005602",
+    "buffer": "0.009944",
+    "gap": "0.004454",
+    "expiresAt": 1798802725022
+  }
+]
